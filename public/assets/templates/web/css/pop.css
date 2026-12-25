@@ -539,6 +539,26 @@ html.menu-open { overflow: hidden; }
 .guarantee__img { display: block; width: 100%; height: auto; border: 1px solid rgba(45, 36, 56, .2); }
 .guarantee__links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 700; }
 .guarantee--page { max-width: 760px; margin: 0 auto; padding: 20px; }
+/* Feedback #13: kompakt zum Aufklappen; Vorschau = Kopfzeile der EU-Grafik (Ausschnitt per object-position, kein eigenes Bild) */
+.guarantee__summary {
+    display: flex; align-items: center; gap: 14px; min-height: 44px;
+    list-style: none; cursor: pointer;
+}
+.guarantee__summary::-webkit-details-marker { display: none; }
+.guarantee__summary::after {
+    content: "+"; margin-left: auto; flex: 0 0 auto;
+    display: grid; place-items: center; width: 32px; height: 32px;
+    border: 2px solid var(--ink); border-radius: 50%; font-size: 20px; font-weight: 800; line-height: 1;
+}
+.guarantee[open] > .guarantee__summary::after { content: "–"; }
+.guarantee__summary:focus-visible { outline: 3px solid var(--color8); outline-offset: 4px; border-radius: 12px; }
+.guarantee__thumb {
+    flex: 0 0 auto; width: 112px; height: 28px;
+    object-fit: cover; object-position: top left; border: 1px solid rgba(45, 36, 56, .2);
+}
+.guarantee:not([open]) { gap: 0; }
+.guarantee[open] .guarantee__thumb, .guarantee--page .guarantee__summary::after { display: none; }
+.guarantee--page .guarantee__summary { cursor: default; pointer-events: none; }
 
 /* Lightbox */
 .lightbox {
