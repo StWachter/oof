@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'f9e1f9fcaec5e668423a5e2e1e497084',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '60dfa57a261de3f54b6076c800110fac',
+  'native_key' => 'contentblocks.defaults_allowed_inputs',
+  'object' => '{"key":"contentblocks.defaults_allowed_inputs","value":"textarea,richtext,redactor,code,blockdown","xtype":"textfield","namespace":"contentblocks","area":"Defaults","editedon":1798239686}',
+);

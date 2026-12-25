@@ -1,0 +1,16 @@
+<?php return array (
+  'class' => 'xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'contentblocks-1.15.3-pl/xPDOScriptVehicle/4fb23454addfed3477248ab8c55da37e.encryption.resolver.script',
+  ),
+  'vehicle_class' => 'xPDOScriptVehicle',
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'guid' => '7f70cab21c89c31ec3c9b67390a36a97',
+  'package' => '',
+  'signature' => '4fb23454addfed3477248ab8c55da37e',
+  'native_key' => '7f70cab21c89c31ec3c9b67390a36a97',
+);

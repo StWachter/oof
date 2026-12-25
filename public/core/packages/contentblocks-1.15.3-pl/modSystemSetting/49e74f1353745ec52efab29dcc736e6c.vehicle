@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '8f0c577b3203e6d3fd36275f09ab2200',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '49e74f1353745ec52efab29dcc736e6c',
+  'native_key' => 'contentblocks.image.create_directories',
+  'object' => '{"key":"contentblocks.image.create_directories","value":false,"xtype":"modx-combo-boolean","namespace":"contentblocks","area":"Input: Image","editedon":1798239686}',
+);

@@ -1,0 +1,157 @@
+<?php
+/**
+ * Resolve version changes
+ *
+ * @package consentfriend
+ * @subpackage build
+ *
+ * @var array $options
+ * @var xPDOTransport $transport
+ */
+
+use Jaybizzle\CrawlerDetect\CrawlerDetect;
+use TreehillStudio\ConsentFriend\Helper\IpAnonymizer;
+
+/** @var modX $modx */
+$modx = $transport->xpdo;
+
+$success = true;
+
+if (!function_exists('resolveAdvertisementPurposes')) {
+    function resolveAdvertisementPurposes($modx)
+    {
+        /** @var ConsentfriendPurposes $purpose */
+        $purpose = $modx->getObject('ConsentfriendPurposes', ['key' => 'advertisement']);
+        if ($purpose) {
+            if (!$modx->getObject('ConsentfriendPurposes', ['key' => 'advertising'])) {
+                $purpose->set('key', 'advertising');
+                $purpose->save();
+                $modx->log(xPDO::LOG_LEVEL_INFO, 'Changed purpose key advertisement to advertising.');
+            } else {
+                /** @var ConsentfriendPurposes $existingPurpose */
+                $existingPurpose = $modx->getObject('ConsentfriendPurposes', ['key' => 'advertising']);
+                /** @var ConsentfriendServicePurposes[] $servicePurposes */
+                $servicePurposes = $modx->getIterator('ConsentfriendServicePurposes', ['purpose_id' => $purpose->get('id')]);
+                foreach ($servicePurposes as $servicePurpose) {
+                    $servicePurpose->set('purpose_id', $existingPurpose->get('id'));
+                    $servicePurpose->save();
+                }
+                $purpose->remove();
+                $modx->log(xPDO::LOG_LEVEL_INFO, 'Changed the purpose of services from advertisement to advertising.');
+            }
+        }
+    }
+}
+
+if (!function_exists('resolveLogging')) {
+    function resolveLogging($modx)
+    {
+        $corePath = $modx->getOption('consentfriend.core_path', null, $modx->getOption('core_path') . 'components/consentfriend/');
+
+        // The dependencies are missing, if Composer failed. The ConsentFriend class can't be loaded without them.
+        if (file_exists($corePath . 'vendor/autoload.php')) {
+            require_once($corePath . 'vendor/autoload.php');
+        }
+        if (!class_exists(CrawlerDetect::class)) {
+            $modx->log(xPDO::LOG_LEVEL_ERROR, 'The ConsentFriend dependencies are not installed, so the crawler log entries were not removed. Please reinstall the package.');
+            return false;
+        }
+        $consentfriend = $modx->loadClass('ConsentFriend', $corePath . 'model/consentfriend/', true, true);
+
+        $crawlerDetect = new CrawlerDetect;
+
+        /** @var ConsentfriendLogs[] $logs */
+        $logs = $modx->getIterator('ConsentfriendLogs');
+        foreach ($logs as $log) {
+            if (empty($log->get('user_agent')) || $crawlerDetect->isCrawler($log->get('user_agent'))) {
+                $log->remove();
+            }
+        }
+        return true;
+    }
+}
+
+if (!function_exists('resolveIpAddresses')) {
+    function resolveIpAddresses($modx)
+    {
+        $corePath = $modx->getOption('consentfriend.core_path', null, $modx->getOption('core_path') . 'components/consentfriend/');
+        // The class has no dependencies, so it also works, if Composer failed
+        require_once($corePath . 'src/Helper/IpAnonymizer.php');
+
+        // Only IPv6 addresses were masked too weak before 1.10.1
+        $c = $modx->newQuery('ConsentfriendLogs', ['user_ip:LIKE' => '%:%']);
+        $c->distinct();
+        $c->select($modx->getSelectColumns('ConsentfriendLogs', 'ConsentfriendLogs', '', ['user_ip']));
+        if (!$c->prepare() || !$c->stmt->execute()) {
+            $modx->log(xPDO::LOG_LEVEL_ERROR, 'The IPv6 addresses of the log entries could not be anonymized.');
+            return;
+        }
+        $addresses = $c->stmt->fetchAll(PDO::FETCH_COLUMN);
+
+        // updateCollection can't be used, because it treats parts like ':XXXX' in the values as placeholders
+        $table = $modx->getTableName('ConsentfriendLogs');
+        $field = $modx->escape('user_ip');
+        $update = $modx->prepare("UPDATE {$table} SET {$field} = ? WHERE {$field} = ?");
+        $count = 0;
+        foreach ($addresses as $address) {
+            $anonymized = IpAnonymizer::anonymize($address);
+            if ($anonymized !== $address) {
+                if ($update->execute([$anonymized, $address])) {
+                    $count += $update->rowCount();
+                } else {
+                    $modx->log(xPDO::LOG_LEVEL_ERROR, 'An IPv6 address of the log entries could not be anonymized.');
+                }
+            }
+        }
+        if ($count) {
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Anonymized the IPv6 addresses of ' . $count . ' log entries.');
+        }
+    }
+}
+
+switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+    case xPDOTransport::ACTION_INSTALL:
+    case xPDOTransport::ACTION_UPGRADE:
+        $c = $modx->newQuery('transport.modTransportPackage');
+        $c->where([
+            'workspace' => 1,
+            "(SELECT
+            `signature`
+            FROM {$modx->getTableName('transport.modTransportPackage')} AS `latestPackage`
+            WHERE `latestPackage`.`package_name` = `modTransportPackage`.`package_name`
+            ORDER BY
+                `latestPackage`.`version_major` DESC,
+                `latestPackage`.`version_minor` DESC,
+                `latestPackage`.`version_patch` DESC,
+                IF(`release` = '' OR `release` = 'ga' OR `release` = 'pl','z',`release`) DESC,
+                `latestPackage`.`release_index` DESC
+                LIMIT 1,1) = `modTransportPackage`.`signature`",
+        ]);
+        $c->where([
+            'modTransportPackage.signature:LIKE' => $options['namespace'] . '-%',
+            'modTransportPackage.installed:IS NOT' => null
+        ]);
+        $c->limit(1);
+
+        /** @var modTransportPackage $oldPackage */
+        $oldPackage = $modx->getObject('transport.modTransportPackage', $c);
+
+        $modelPath = $modx->getOption('consentfriend.core_path', null, $modx->getOption('core_path') . 'components/consentfriend/') . 'model/';
+        $modx->addPackage('consentfriend', $modelPath);
+
+        if ($oldPackage && $oldPackage->compareVersion('1.2.0', '>')) {
+            resolveAdvertisementPurposes($modx);
+        }
+        $success = true;
+        if ($oldPackage && $oldPackage->compareVersion('1.8.0', '>')) {
+            $success = resolveLogging($modx);
+        }
+        if ($oldPackage && $oldPackage->compareVersion('1.10.1', '>')) {
+            resolveIpAddresses($modx);
+        }
+        break;
+    case xPDOTransport::ACTION_UNINSTALL:
+        $success = true;
+        break;
+}
+return $success;

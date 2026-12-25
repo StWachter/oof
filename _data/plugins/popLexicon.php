@@ -1,4 +1,4 @@
-id: 36
+id: 38
 name: popLexicon
 description: 'Design Pop: lädt die Texte (Namespace site) in der Sprache des Kontexts, damit [[%oo.…]] ohne Parameter funktioniert.'
 category: Template

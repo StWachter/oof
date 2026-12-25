@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '92e446f5dc119ae43287f7ed8d467a09',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'ccd4d8dcc076584a74ba273bec1c353e',
+  'native_key' => 'consentfriend.use_geoip',
+  'object' => '{"key":"consentfriend.use_geoip","value":"0","xtype":"combo-boolean","namespace":"consentfriend","area":"geoip","editedon":null}',
+);

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'fdb25f9da2a0e61910900b09037af4a0',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '4b168c03987963f4fbd8d41a625499c0',
+  'native_key' => 'contentblocks.file_template_source',
+  'object' => '{"key":"contentblocks.file_template_source","value":0,"xtype":"modx-combo-source","namespace":"contentblocks","area":"File Templates","editedon":1798239686}',
+);

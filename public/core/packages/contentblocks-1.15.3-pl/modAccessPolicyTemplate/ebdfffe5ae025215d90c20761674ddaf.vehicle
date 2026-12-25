@@ -1,0 +1,591 @@
+<?php return array (
+  'preserve_keys' => true,
+  'unique_key' => 
+  array (
+    0 => 'name',
+  ),
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Permissions' => 
+    array (
+      '78d4e3c855abf61dc27a8853db8b74f1' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_component","description":"contentblocks.permission.component","value":1}',
+        'guid' => '471dbb403248d6a79505b4d74ae110ff',
+        'native_key' => NULL,
+        'signature' => '276485429fd9043825905c7f733a4385',
+      ),
+      'b478f63635a41c1591e1c1162eaf0e32' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_rebuild_content","description":"contentblocks.permission.rebuild_content","value":1}',
+        'guid' => 'd559c1619360056d577ce5a31d34d9b7',
+        'native_key' => NULL,
+        'signature' => '683bbadf771a16ec00de31e4a291a54e',
+      ),
+      'ed5580f267000d59f71e3df4adec8efb' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields","description":"contentblocks.permission.fields","value":1}',
+        'guid' => '95d08a9d527fe9d80ab22adccd54a5e1',
+        'native_key' => NULL,
+        'signature' => 'f58287089c397193bb7fea6e67d77fcd',
+      ),
+      'b60a1fdf36f6c648d5a17e7fabc0ad82' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_new","description":"contentblocks.permission.fields_new","value":1}',
+        'guid' => '34e1b2228f0d789f4c38e10a0abd8275',
+        'native_key' => NULL,
+        'signature' => 'bfdeece92590de87a7429460b752e8ab',
+      ),
+      '63c51bf7b70ae0a923d1b17c26135d9b' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_edit","description":"contentblocks.permission.fields_edit","value":1}',
+        'guid' => '15aea37271de57b5f9b863fdc3361cf5',
+        'native_key' => NULL,
+        'signature' => 'bfc45b9a5e51f17b23c08cb0cd2a35b4',
+      ),
+      'e4958bd3e291cb7560b644356660b8c4' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_save","description":"contentblocks.permission.fields_save","value":1}',
+        'guid' => '3ab89e88102658e410fbe35d117c907f',
+        'native_key' => NULL,
+        'signature' => '611d34ed7ccd25afda24520ac14d40c9',
+      ),
+      '191dd08ccf49fb821b7a606a456085f6' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_delete","description":"contentblocks.permission.fields_delete","value":1}',
+        'guid' => '5cac78e9cc2eafe9ee5fbad27a25d51c',
+        'native_key' => NULL,
+        'signature' => '9a13e6562ba2e6538b1a243a520f604e',
+      ),
+      '56fbfdd3ed90b2145e09393ddacf0f44' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_import","description":"contentblocks.permission.fields_import","value":1}',
+        'guid' => 'a400288005d6d247a0fe83aaec336e9e',
+        'native_key' => NULL,
+        'signature' => 'ba2f8b634124288ce71c2fd61c8ab8fe',
+      ),
+      'c9c92745b206eb092ed7b25910d61316' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_fields_export","description":"contentblocks.permission.fields_export","value":1}',
+        'guid' => 'dc11e02d7bad9c62b7121cb8782a76bb',
+        'native_key' => NULL,
+        'signature' => '703915e1341518ac68c99e5a4f71ae40',
+      ),
+      'e6f03aa5e2f7d36994019ec3e194c19e' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts","description":"contentblocks.permission.layouts","value":1}',
+        'guid' => '26d99ad3a217f5f73900804aff9fb694',
+        'native_key' => NULL,
+        'signature' => '22ceea787fb5a8f43409bffbc35a403e',
+      ),
+      'fd6db4b60965b72ffdea33f3e620146c' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_new","description":"contentblocks.permission.layouts_new","value":1}',
+        'guid' => 'aca7f92dda881f5c19f8fb9c6138256a',
+        'native_key' => NULL,
+        'signature' => 'ef5fde7d107869f45c11cce61338cff9',
+      ),
+      '7e18f707d87947524973c8e235a41a07' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_edit","description":"contentblocks.permission.layouts_edit","value":1}',
+        'guid' => '33b10bb4915e83ef842e70790d341523',
+        'native_key' => NULL,
+        'signature' => 'f202c255d9a185af7aea89a2bbf52037',
+      ),
+      'ac6786cc25578641f38af583d3af30ac' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_save","description":"contentblocks.permission.layouts_save","value":1}',
+        'guid' => 'fcfae804b6e6832ca4229cdbef5ff07e',
+        'native_key' => NULL,
+        'signature' => '21d70f00d0312fd4624ca3bebcd90a9a',
+      ),
+      '4bb322eaaeca3d93af436ab14ab86ebe' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_delete","description":"contentblocks.permission.layouts_delete","value":1}',
+        'guid' => '91b8f7ec581c598322a6b0943b92c25b',
+        'native_key' => NULL,
+        'signature' => 'c099605727466226d6022e354c819128',
+      ),
+      '355e95feafb943f1c0feb2cf82e2d638' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_import","description":"contentblocks.permission.layouts_import","value":1}',
+        'guid' => 'ddf3c5fc72c64a8f2511bccd0ee8e101',
+        'native_key' => NULL,
+        'signature' => '17a74276186cf972dc3f050a87c42264',
+      ),
+      '27a97489de1b1ca41d97b5e49512c94d' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_layouts_export","description":"contentblocks.permission.layouts_export","value":1}',
+        'guid' => 'b61ccbc8fd7fe36e5e8a27400e4e7739',
+        'native_key' => NULL,
+        'signature' => 'cd99bfda997fd002524703fcec7124e0',
+      ),
+      '23c6ec6d74ba8efe90b8eda702ba8ad7' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates","description":"contentblocks.permission.templates","value":1}',
+        'guid' => '72b434adb790e6f0bd5dc2c852694f8f',
+        'native_key' => NULL,
+        'signature' => '260c06f281ef75ae4d6fb0aec57879dd',
+      ),
+      '21de74dd6ed6a682c825b2e39f13ab8b' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_new","description":"contentblocks.permission.templates_new","value":1}',
+        'guid' => '0d0c9b5164906c73d5e8c0abd1e0d954',
+        'native_key' => NULL,
+        'signature' => '4bf8b87f7856ae166c077d1adc3759bd',
+      ),
+      '2e9efe2a372c8db94f92cf602f4a4d30' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_edit","description":"contentblocks.permission.templates_edit","value":1}',
+        'guid' => 'e1c7d7b0177f7cef07bfc0f32dc7946d',
+        'native_key' => NULL,
+        'signature' => 'eec9ae8800065395f6fa7ef69f147870',
+      ),
+      'adc8e0a9084dba864f9c236f90031d32' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_save","description":"contentblocks.permission.templates_save","value":1}',
+        'guid' => '6d43f990588096627a62a2d77388456b',
+        'native_key' => NULL,
+        'signature' => '869e8950f2f184120fc7ba0933646b35',
+      ),
+      '824be59c98ec493d0f72805ce758a9e7' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_delete","description":"contentblocks.permission.templates_delete","value":1}',
+        'guid' => 'ffabd5add4ec963572aeca9b92dbb9dc',
+        'native_key' => NULL,
+        'signature' => 'eb067a698af455d48f4093eb22d09262',
+      ),
+      'ee4766ce2dc68ca208086573a7a99890' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_import","description":"contentblocks.permission.templates_import","value":1}',
+        'guid' => 'f57502892588364e6cbd7c91e57fb105',
+        'native_key' => NULL,
+        'signature' => '8c5e9ef0194b53e30c8dd845e1994efd',
+      ),
+      '3dc029776b27c0da20e64bc2b991819f' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_templates_export","description":"contentblocks.permission.templates_export","value":1}',
+        'guid' => 'a90aa0408954ce1366dc9881aea05f5e',
+        'native_key' => NULL,
+        'signature' => 'f555fa74495df3cbeac0a01434a1a15d',
+      ),
+      'd9219f6a6bb78772bb86153679ce56c0' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories","description":"contentblocks.permission.categories","value":1}',
+        'guid' => 'fdee3f6d0edef5d2d7b690d0e9eb0f03',
+        'native_key' => NULL,
+        'signature' => '355eec09feda55c541ef9f4ce30bd422',
+      ),
+      'f9988aeea1019ed94ab1e8c8bc709441' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_new","description":"contentblocks.permission.categories_new","value":1}',
+        'guid' => '1041f9f580aee56f79f78a508ccf0e1d',
+        'native_key' => NULL,
+        'signature' => '8b20dd1ac3b0f05969b037519546ef56',
+      ),
+      '56c27cbca61325380b70ae37dd5b9045' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_edit","description":"contentblocks.permission.categories_edit","value":1}',
+        'guid' => '4f644e75ca3a18e76a3e66113557abca',
+        'native_key' => NULL,
+        'signature' => '7fbfa508839fed971d6b187b77378aff',
+      ),
+      'ddc3429c442199018e6248cfa266591b' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_save","description":"contentblocks.permission.categories_save","value":1}',
+        'guid' => '4ca5f0ffd49f71c686fc5240c92e9526',
+        'native_key' => NULL,
+        'signature' => 'a6ead29bce93bc47ba0282fc9559ef78',
+      ),
+      '66d603a29d3f4c2f2c99522f536f7eb6' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_delete","description":"contentblocks.permission.categories_delete","value":1}',
+        'guid' => 'b2c1af75853928911aaa56bd77d2e664',
+        'native_key' => NULL,
+        'signature' => 'b1269b15921da1a477cdb43c86bfa152',
+      ),
+      'e0f0b45aed59bb9a968e8ed6eaed5c58' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_import","description":"contentblocks.permission.categories_import","value":1}',
+        'guid' => '52d765fcb878e65d8228c7d86bb8fe0d',
+        'native_key' => NULL,
+        'signature' => '6750fb16bdb2dd67ece66ff29b1e220a',
+      ),
+      '13b8bf7a907cad71eec353f66698c95e' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_categories_export","description":"contentblocks.permission.categories_export","value":1}',
+        'guid' => 'bad09289639553b0cabbacb6162e85c6',
+        'native_key' => NULL,
+        'signature' => '215c3672f47bb472e3003187aa91fa61',
+      ),
+      '6447343bf3ad2b14c8827d75572ed1e2' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_defaults","description":"contentblocks.permission.defaults","value":1}',
+        'guid' => '770da63077d288e6e24aed50e3d1ee09',
+        'native_key' => NULL,
+        'signature' => '55f4778f4f2dc342b34b0b8de0e52bb9',
+      ),
+      'cb4182e7e39be6558671fe768ce90e01' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_defaults_new","description":"contentblocks.permission.defaults_new","value":1}',
+        'guid' => 'b41846eff47a2143fc021db724e58ee1',
+        'native_key' => NULL,
+        'signature' => 'a0a1f9e2ef1142aa6729b85a03f57e80',
+      ),
+      '3c8d725aff35ac16910b099bf0f814f3' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_defaults_edit","description":"contentblocks.permission.defaults_edit","value":1}',
+        'guid' => '98f553ee6e40b7802e5d5e664506ddb8',
+        'native_key' => NULL,
+        'signature' => '4444a997e6ea42375949ea8b49e75fce',
+      ),
+      'ca2357c56414625efac40d8088e290e7' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_defaults_save","description":"contentblocks.permission.defaults_save","value":1}',
+        'guid' => '078257500ba36c18153f8a72b9047157',
+        'native_key' => NULL,
+        'signature' => 'c450507fd34698056d78691652110ca9',
+      ),
+      'f24af2c08d25b16ec7882f3bcbb6b5c9' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"contentblocks_defaults_delete","description":"contentblocks.permission.defaults_delete","value":1}',
+        'guid' => '9f5c28cff5f2c242b7bbe3b4ae68f6e8',
+        'native_key' => NULL,
+        'signature' => '12caabc1ebb0ea18613384ebc47b12bc',
+      ),
+    ),
+    'Policies' => 
+    array (
+      '539a17664f36436b759ca7cafc12b95a' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPolicy',
+        'object' => '{"id":null,"name":"ContentBlocks Full Access","description":"Access Policy for ContentBlocks that gives full access to the component. Overwritten on upgrade.","parent":0,"template":0,"class":"","data":"{\\"contentblocks_categories\\":true,\\"contentblocks_categories_delete\\":true,\\"contentblocks_categories_edit\\":true,\\"contentblocks_categories_export\\":true,\\"contentblocks_categories_import\\":true,\\"contentblocks_categories_new\\":true,\\"contentblocks_categories_save\\":true,\\"contentblocks_component\\":true,\\"contentblocks_defaults\\":true,\\"contentblocks_defaults_delete\\":true,\\"contentblocks_defaults_edit\\":true,\\"contentblocks_defaults_new\\":true,\\"contentblocks_defaults_save\\":true,\\"contentblocks_fields\\":true,\\"contentblocks_fields_delete\\":true,\\"contentblocks_fields_edit\\":true,\\"contentblocks_fields_export\\":true,\\"contentblocks_fields_import\\":true,\\"contentblocks_fields_new\\":true,\\"contentblocks_fields_save\\":true,\\"contentblocks_layouts\\":true,\\"contentblocks_layouts_delete\\":true,\\"contentblocks_layouts_edit\\":true,\\"contentblocks_layouts_export\\":true,\\"contentblocks_layouts_import\\":true,\\"contentblocks_layouts_new\\":true,\\"contentblocks_layouts_save\\":true,\\"contentblocks_rebuild_content\\":true,\\"contentblocks_templates\\":true,\\"contentblocks_templates_delete\\":true,\\"contentblocks_templates_edit\\":true,\\"contentblocks_templates_export\\":true,\\"contentblocks_templates_import\\":true,\\"contentblocks_templates_new\\":true,\\"contentblocks_templates_save\\":true}","lexicon":"contentblocks:permissions"}',
+        'guid' => '8123938be71caefc76c08714c7f618d5',
+        'native_key' => NULL,
+        'signature' => 'ee333e17b8d46e5f2faff3bb14e267cb',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Permissions' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'template',
+        1 => 'name',
+      ),
+    ),
+    'Policies' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'template',
+        1 => 'name',
+      ),
+    ),
+  ),
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '0408ec577bd429d9acf35962a2d50ed6',
+  'package' => 'modx',
+  'class' => 'modAccessPolicyTemplate',
+  'signature' => 'ebdfffe5ae025215d90c20761674ddaf',
+  'native_key' => NULL,
+  'object' => '{"id":null,"template_group":1,"name":"ContentBlocksTemplate","description":"Policy Template for access to the ContentBlocks manager page.","lexicon":"contentblocks:permissions"}',
+);

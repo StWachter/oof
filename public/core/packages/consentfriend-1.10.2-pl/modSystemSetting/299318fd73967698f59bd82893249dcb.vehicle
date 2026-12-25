@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'ed04ab27ae6e48b5f5fabf45577d27f3',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '299318fd73967698f59bd82893249dcb',
+  'native_key' => 'consentfriend.mmdb_refresh',
+  'object' => '{"key":"consentfriend.mmdb_refresh","value":"30","xtype":"textfield","namespace":"consentfriend","area":"geoip","editedon":null}',
+);

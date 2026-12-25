@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'redactor',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'fd8e8c71b63d9191a349abbadc535f6b',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '25277fb1ffecfca08710cd839881d2bd',
+  'native_key' => 'redactor.allow_data_uris',
+  'object' => '{"key":"redactor.allow_data_uris","value":"","xtype":"textfield","namespace":"redactor","area":"advanced","editedon":1798241801}',
+);

@@ -1,4 +1,4 @@
-id: 94
+id: 151
 name: popIcon
 description: 'Design Pop: Linien-Icon als Inline-SVG. [[popIcon? &i=`arrow` &cls=`` &size=`18`]]'
 category: Template

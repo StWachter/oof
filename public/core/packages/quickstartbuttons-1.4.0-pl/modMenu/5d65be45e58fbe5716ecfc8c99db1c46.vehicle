@@ -1,0 +1,48 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'namespace' => 'quickstartbuttons',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46\\/0\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"quickstartbuttons"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46\\/1\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"quickstartbuttons"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46.resolve.tables.resolver","type":"php","name":"resolve.tables"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46.resolve.dbchanges.resolver","type":"php","name":"resolve.dbchanges"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46.resolve.icons.resolver","type":"php","name":"resolve.icons"}',
+    ),
+    5 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"quickstartbuttons-1.4.0-pl\\/modMenu\\/5d65be45e58fbe5716ecfc8c99db1c46.resolve.records.resolver","type":"php","name":"resolve.records"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '1ed4ad2ed17b1cea385e70d8351fa61b',
+  'package' => 'modx',
+  'class' => 'modMenu',
+  'signature' => '5d65be45e58fbe5716ecfc8c99db1c46',
+  'native_key' => 'quickstartbuttons',
+  'object' => '{"text":"quickstartbuttons","parent":"components","action":"home","description":"quickstartbuttons.menu_desc","icon":"images\\/icons\\/plugin.gif","menuindex":99,"params":"","handler":"","permissions":"dashboards","namespace":"quickstartbuttons"}',
+);

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '879f7bb0d8cac7c3dcedc9213ca7ea3d',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'd1b654b3d4da4d91bedf3d3ace05d4cd',
+  'native_key' => 'consentfriend.cookie_expires_after_days',
+  'object' => '{"key":"consentfriend.cookie_expires_after_days","value":"365","xtype":"numberfield","namespace":"consentfriend","area":"cookie","editedon":null}',
+);

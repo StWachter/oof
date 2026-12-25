@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '045641f5cdcfa57c4bdad50d1005ad0c',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '88773cc3d51bd0c5c2624121df9cff30',
+  'native_key' => 'consentfriend.mmdb_database',
+  'object' => '{"key":"consentfriend.mmdb_database","value":"GeoLite2-Country","xtype":"textfield","namespace":"consentfriend","area":"geoip","editedon":null}',
+);

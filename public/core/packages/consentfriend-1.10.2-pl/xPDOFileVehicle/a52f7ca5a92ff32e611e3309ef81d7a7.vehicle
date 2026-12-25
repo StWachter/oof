@@ -1,0 +1,18 @@
+<?php return array (
+  'class' => 'xPDOFileVehicle',
+  'vehicle_class' => 'xPDOFileVehicle',
+  'object' => 
+  array (
+    'source' => 'consentfriend-1.10.2-pl/xPDOFileVehicle/a52f7ca5a92ff32e611e3309ef81d7a7/',
+    'target' => 'return MODX_CORE_PATH . "components/consentfriend_vehicle/";',
+    'name' => 'encryptvehicle.class.php',
+  ),
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'guid' => '24d8232cf65a58739e1d683a037c53e8',
+  'package' => '',
+  'signature' => 'a52f7ca5a92ff32e611e3309ef81d7a7',
+  'native_key' => NULL,
+);

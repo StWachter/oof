@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'f4f13a8c055430f7d9d77926b46a6d83',
+  'package' => 'modx',
+  'class' => 'modDashboardWidget',
+  'signature' => 'c803baec0545af2dbf09502f7279610f',
+  'native_key' => NULL,
+  'object' => '{"id":null,"name":"consentfriend.widget.statistics","description":"consentfriend.widget.statistics_desc","type":"file","content":"[[++core_path]]components\\/consentfriend\\/elements\\/widgets\\/statistics.widget.php","namespace":"consentfriend","lexicon":"consentfriend:default","size":"full","name_trans":"consentfriend.widget.statistics","description_trans":"consentfriend.widget.statistics_desc"}',
+);

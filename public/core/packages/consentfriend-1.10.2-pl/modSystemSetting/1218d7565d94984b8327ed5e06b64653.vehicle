@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '9d504a4bd243df5473d7fa0bc89a427d',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '1218d7565d94984b8327ed5e06b64653',
+  'native_key' => 'consentfriend.mmdb_license_key',
+  'object' => '{"key":"consentfriend.mmdb_license_key","value":"","xtype":"textfield","namespace":"consentfriend","area":"geoip","editedon":null}',
+);

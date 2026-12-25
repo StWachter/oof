@@ -1,0 +1,16 @@
+<?php return array (
+  'class' => 'xPDOScriptVehicle',
+  'vehicle_class' => 'xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'consentfriend-1.10.2-pl/xPDOScriptVehicle/51418ba4b01679f7fe203135504974af.gpm.resolve.encrypt.script',
+  ),
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'guid' => '447cd1c061448eeb58854d6fa81a1ad7',
+  'package' => '',
+  'signature' => '51418ba4b01679f7fe203135504974af',
+  'native_key' => NULL,
+);
