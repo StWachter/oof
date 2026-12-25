@@ -111,7 +111,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     font-size: 17px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none;
     transition: background-color .2s ease, transform .2s ease;
 }
-.pill:hover { transform: rotate(-3deg); background: var(--color4); }
+/* Feedback #1/#11: Hover nur, wenn die Pille ein Link oder Button ist */
+:where(a, button).pill:hover { transform: rotate(-3deg); background: var(--color4); }
 .pill--small { min-height: 36px; padding: 0 16px; font-size: 15px; }
 .pill--lime { background: var(--color4); }
 .pill--dark, .pill[aria-current] { background: var(--ink); color: #fff; }
@@ -636,7 +637,6 @@ html.menu-open { overflow: hidden; }
     font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -0.04em;
     transition: transform .3s var(--spring);
 }
-.chip-cloud span span:hover { transform: rotate(-6deg) scale(1.08); }
 .face-inline {
     display: inline-block; vertical-align: middle; width: 1.4em; height: 1.4em; margin: 0 .08em;
     border-radius: 50%; object-fit: cover; object-position: 50% 30%;
