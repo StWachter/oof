@@ -37,10 +37,8 @@ properties: 'a:0:{}'
     </div>
 </section>
 
-[[popBand?
-    &words=`[[%oo.home.band]]`
-    &images=`[[pdoResources? &parents=`[[++site_shop]]` &depth=`0` &limit=`4` &where=`{"hidemenu:=":"1"}` &sortby=`menuindex` &includeTVs=`productImage` &processTVs=`1` &tvPrefix=`` &tpl=`popBandImgTpl` &outputSeparator=`||`]]`
-]]
+[[- Feedback #16: ohne Bilder, alle Wörter mit ✺ getrennt ]]
+[[popBand? &words=`[[%oo.home.band]]`]]
 
 <section class="section section--cream">
     [[$popStar? &c=`#ced34c` &s=`40` &a=`tw3` &pos=`left:5%;top:120px`]]
