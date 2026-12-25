@@ -897,6 +897,30 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .rv-spin { animation: a-spin 24s linear infinite; }
 }
 
+/* ---------- Cookie-Banner (ConsentFriend) ---------- */
+/* Feedback #2: Farben der Seite statt Standardgrün. Das Theme lädt nach pop.css, deshalb Selektoren mit .consentfriend */
+.klaro.consentfriend {
+    --consentfriend-green1: var(--color8);
+    --consentfriend-green2: var(--color4);
+    --consentfriend-dark1: var(--color2);
+    --consentfriend-dark2: var(--ink);
+    --consentfriend-light1: var(--ink);
+    --consentfriend-button-text-color: var(--ink);
+    --consentfriend-border-radius: 20px;
+    --consentfriend-font-family: var(--font);
+}
+.klaro.consentfriend .cookie-notice:not(.cookie-modal-notice),
+.klaro.consentfriend .cookie-modal .cm-modal.cm-klaro { border: 2px solid var(--ink); box-shadow: var(--shadow); }
+.klaro.consentfriend .cookie-notice .cm-btn,
+.klaro.consentfriend .cookie-modal .cm-btn { border: 2px solid var(--ink); border-radius: 999px; padding: 8px 18px; background-color: #fff; color: var(--ink); font-weight: 700; }
+.klaro.consentfriend .cookie-notice .cm-btn.cm-btn-success,
+.klaro.consentfriend .cookie-modal .cm-btn.cm-btn-success { background-color: var(--color8); }
+.klaro.consentfriend .cookie-modal .cm-btn.cm-btn-info { background-color: #fff; }
+.klaro.consentfriend .cookie-modal .cm-btn.cm-btn-close { border: 0; padding: 0; background-color: transparent; }
+.klaro.consentfriend .cm-link,
+.klaro.consentfriend .cookie-notice a,
+.klaro.consentfriend .cookie-modal a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--color4); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+
 /* ---------- Responsiv ---------- */
 @media (max-width: 1100px) {
     .grid--shop, .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 36px; }
