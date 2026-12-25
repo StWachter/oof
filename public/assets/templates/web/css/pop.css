@@ -858,6 +858,8 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 @keyframes a-pop { 0% { transform: scale(0) rotate(-30deg); } 70% { transform: scale(1.12) rotate(6deg); } 100% { transform: scale(1) rotate(0deg); } }
 @keyframes a-drop { 0% { transform: translateY(-420px) rotate(-120deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
 @keyframes a-f1 { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(-1deg); } }
+/* Feedback #19: Foto auf „Über Ofi“ zur anderen Seite geneigt */
+@keyframes a-f1r { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
 @keyframes a-f2 { 0%, 100% { transform: translateY(0) rotate(5deg); } 50% { transform: translateY(10px) rotate(7deg); } }
 @keyframes a-f3 { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(-1deg); } }
 @keyframes a-f4 { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(12px) rotate(6deg); } }
@@ -879,6 +881,7 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 .a-drop2 { animation: a-drop 1.9s var(--ease-out) .3s both; }
 .a-drop3 { animation: a-drop 1.4s var(--ease-out) .5s both; }
 .a-f1 { animation: a-f1 6s ease-in-out infinite; }
+.a-f1r { animation: a-f1r 6s ease-in-out infinite; }
 .a-f2 { animation: a-f2 7s ease-in-out -1.5s infinite; }
 .a-f3 { animation: a-f3 5.5s ease-in-out -3s infinite; }
 .a-f4 { animation: a-f4 6.5s ease-in-out -.8s infinite; }
