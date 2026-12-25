@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'd154fe3780302483c89e97a19aab5e2e',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'fe26ae7cc9b68c21ccbfc51357fe3d9b',
+  'native_key' => 'pdotools_fenom_class',
+  'object' => '{"key":"pdotools_fenom_class","value":"ModxPro\\\\PdoTools\\\\Parsing\\\\Fenom\\\\Fenom","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

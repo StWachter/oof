@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'versionx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '84174aa42016380dcc0b1600ff69fa68',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'eb99cd68e13d9829023bd80565b942f6',
+  'native_key' => 'versionx.renderer',
+  'object' => '{"key":"versionx.renderer","value":"Inline","xtype":"textfield","namespace":"versionx","area":"Appearance","editedon":1769685659}',
+);

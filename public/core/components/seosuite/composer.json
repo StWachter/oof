@@ -1,0 +1,21 @@
+{
+    "name": "sterc/seosuite",
+    "description": "Fix 404 pages on your site.",
+    "keywords": [
+      "modx",
+      "SeoSuite"
+    ],
+    "autoload": {
+      "psr-4": {
+        "Sterc\\SeoSuite\\": "src/"
+      }
+    },
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.2"
+    },
+    "config": {
+        "platform": {
+            "php": "8.1"
+        }
+    }
+}

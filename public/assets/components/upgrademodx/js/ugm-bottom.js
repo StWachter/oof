@@ -1,7 +1,7 @@
 /**
  * JS file for UpgradeMODX extra
  *
- * Copyright 2018-2023 Bob Ray <https://bobsguides.com>
+ * Copyright 2018-2026 Bob Ray <https://bobsguides.com>
  * Created on 07-19-2018
  *
  * UpgradeMODX is free software; you can redistribute it and/or modify it under the
@@ -59,7 +59,7 @@ if (bttn !== null) {
             var process = function () {
                 if (progress === 0) {
                     // console.log("progress is zero");
-                    updateText(button_text, 'Downloading Files');
+                    updateText(button_text, downloading_msg);
                     progress = 0.1;
                     instance._setProgress(progress);
                     var maxProgress = 0.3;

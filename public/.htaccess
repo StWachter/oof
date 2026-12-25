@@ -3,6 +3,22 @@ RewriteBase /
 
 
 # ----------------------------------------------------------------------
+#  Security
+# ----------------------------------------------------------------------
+
+# Prevent rewrite the .well-known directory used by LetsEncrypt by rules below of this rule
+RewriteRule "^\.well-known/" - [L]
+
+# Prevent dot directories (hidden directories like .git) to be exposed to the public
+# Except for the .well-known directory used by LetsEncrypt a.o
+RewriteRule "/\.|^\.(?!well-known/)" - [F]
+
+# Block access to dotfiles and folder people have no need to touch
+RewriteRule ^(\.(?!well_known)|_build|_gitify|_backup|core|config.core.php)  /index.php?q=doesnotexist [L,R=404]
+
+
+
+# ----------------------------------------------------------------------
 #  Redirect non www. (domain.com -> www.domain.com)
 # ----------------------------------------------------------------------
 

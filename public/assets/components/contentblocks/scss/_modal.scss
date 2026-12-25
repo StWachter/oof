@@ -342,7 +342,7 @@
     [data-view="expanded"] &,
     [data-view="condensed"] & {
       $cols: 3;
-      width: 100 / $cols * 1%;
+      width: calc(100 / $cols) * 1%;
       height: auto !important;
       border: none;
 

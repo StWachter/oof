@@ -1,0 +1,21 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => true,
+      'unique_key' => 'text',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '450f707ba727e06c97402fa2414083b9',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modMenu',
+  'signature' => '27b0d1adbfad73431b6af28f969ebf04',
+  'native_key' => 'seosuite.menu.seosuite',
+  'object' => '{"text":"seosuite.menu.seosuite","parent":"components","action":"home","description":"seosuite.menu.seosuite_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"","namespace":"seosuite","permission":""}',
+);

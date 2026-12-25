@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'imageplus',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '1c837cfe5217e30450f01799f97a26ff',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '5ae651d053712feabd87488767dab621',
+  'native_key' => 'imageplus.upload_path',
+  'object' => '{"key":"imageplus.upload_path","value":"","xtype":"textfield","namespace":"imageplus","area":"imageplus","editedon":null}',
+);

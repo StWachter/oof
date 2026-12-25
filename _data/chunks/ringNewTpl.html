@@ -1,0 +1,17 @@
+id: 37
+name: ringNewTpl
+description: 'Design Pop: Sticker „Neu im Shop“ mit dem neuesten Produkt (pdoResources-Tpl).'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+[[popRing?
+    &text=`[[%oo.ring.new]]`
+    &href=`[[~[[+id]]]]`
+    &label=`[[%oo.new.label]]: [[+pagetitle:htmlent]]`
+    &core=`[[%oo.new]]`
+    &size=`[[+ringSize:default=`148`]]`
+    &cls=`a-pop`
+    &pos=`[[+ringPos]]`
+]]

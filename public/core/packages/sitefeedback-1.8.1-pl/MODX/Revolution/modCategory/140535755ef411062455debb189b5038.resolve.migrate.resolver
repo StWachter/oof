@@ -1,0 +1,40 @@
+<?php
+/**
+ * SiteFeedback – Aufräumen bei Updates
+ *
+ * Entfernt Dateien aus 1.0.0, die es ab 1.1.0 nicht mehr gibt (Controller heißt jetzt home, Doku als .md).
+ * Ab 1.3.0 gibt es keinen Gast-Link mehr: Sichtbarkeit „link“ wird „manager“, guest.json wird gelöscht.
+ *
+ * @var xPDO\Transport\xPDOTransportVehicle $object
+ * @var array $options
+ */
+
+use MODX\Revolution\modSystemSetting;
+use xPDO\Transport\xPDOTransport;
+
+if (!$object->xpdo) {
+    return true;
+}
+
+if (($options[xPDOTransport::PACKAGE_ACTION] ?? null) === xPDOTransport::ACTION_UPGRADE) {
+    foreach (['controllers/index.class.php', 'docs/changelog.txt', 'docs/license.txt', 'docs/readme.txt'] as $file) {
+        if (is_file(MODX_CORE_PATH . 'components/sitefeedback/' . $file)) {
+            @unlink(MODX_CORE_PATH . 'components/sitefeedback/' . $file);
+        }
+    }
+
+    $modx = $object->xpdo;
+    $visibility = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.visibility']);
+    if ($visibility && $visibility->get('value') === 'link') {
+        $visibility->set('value', 'manager'); // nicht „all“: niemand soll den Button dadurch neu sehen
+        $visibility->save();
+        $modx->log(\MODX\Revolution\modX::LOG_LEVEL_INFO, '[SiteFeedback] Visibility "link" no longer exists, set to "manager".');
+    }
+    $path = (string) $modx->getOption('sitefeedback.files_path', null, '{core_path}sitefeedback/');
+    $path = str_replace(['{base_path}', '{core_path}', '{assets_path}'], [MODX_BASE_PATH, MODX_CORE_PATH, MODX_ASSETS_PATH], $path);
+    if (is_file(rtrim($path, '/') . '/guest.json')) {
+        @unlink(rtrim($path, '/') . '/guest.json');
+    }
+}
+
+return true;

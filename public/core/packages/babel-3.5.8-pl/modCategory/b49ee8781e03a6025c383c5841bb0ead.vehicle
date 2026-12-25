@@ -1,0 +1,354 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Chunks' => 
+    array (
+      '79978204d1546e02ac0a2e9f86f8f369' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplBabellink","description":"","editor_type":0,"category":0,"cache_type":0,"snippet":"<li>\\n    <a href=\\"[[+url]]\\" class=\\"[[+cultureKey]][[+active:notempty=` [[+active]]`]]\\">\\n        [[+language]]\\n    <\\/a>\\n<\\/li>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<li>\\n    <a href=\\"[[+url]]\\" class=\\"[[+cultureKey]][[+active:notempty=` [[+active]]`]]\\">\\n        [[+language]]\\n    <\\/a>\\n<\\/li>"}',
+        'guid' => '2df7bd8af2f8461ec8df536509f7fbc4',
+        'native_key' => NULL,
+        'signature' => '013651379515420176b23341776efc54',
+      ),
+      '038a90e7966df3842befe993f723e53e' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplBabellinkWrapper","description":"","editor_type":0,"category":0,"cache_type":0,"snippet":"<ul>\\n    [[+babelLinks]]\\n<\\/ul>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<ul>\\n    [[+babelLinks]]\\n<\\/ul>"}',
+        'guid' => '69609dfbe2574f1fd00e5472b880da55',
+        'native_key' => NULL,
+        'signature' => 'fb70f2418562db621f897206ff89658d',
+      ),
+      '96846bc02bdba280c8a74abb3a49ea7e' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplBabelContextMenu","description":"","editor_type":0,"category":0,"cache_type":0,"snippet":"[[+name]] ([[+context_key]]) \\u2013 [[+description]] ([[+culture_key:default=`[[+context_key]]`]]))\\n","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"[[+name]] ([[+context_key]]) \\u2013 [[+description]] ([[+culture_key:default=`[[+context_key]]`]]))\\n"}',
+        'guid' => 'a6c69a039fdd26aafc4694ebd7b75476',
+        'native_key' => NULL,
+        'signature' => '5c65181178c16212a4d10a9cf437a281',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      '6dfaa053bdb15bee8396cefa98201438' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"BabelLinks","description":"Displays links to translated resources.","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * BabelLinks\\n *\\n * @package babel\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new BabelLinks($modx, $scriptProperties);\\nif ($snippet instanceof mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks) {\\n    return $snippet->execute();\\n}\\nreturn \'mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks class not found\';","locked":0,"properties":"a:15:{s:10:\\"resourceId\\";a:7:{s:4:\\"name\\";s:10:\\"resourceId\\";s:4:\\"desc\\";s:27:\\"babel.babellinks.resourceId\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:3:\\"tpl\\";a:7:{s:4:\\"name\\";s:3:\\"tpl\\";s:4:\\"desc\\";s:20:\\"babel.babellinks.tpl\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:12:\\"tplBabellink\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:10:\\"wrapperTpl\\";a:7:{s:4:\\"name\\";s:10:\\"wrapperTpl\\";s:4:\\"desc\\";s:27:\\"babel.babellinks.wrapperTpl\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:9:\\"activeCls\\";a:7:{s:4:\\"name\\";s:9:\\"activeCls\\";s:4:\\"desc\\";s:26:\\"babel.babellinks.activeCls\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:6:\\"active\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:15:\\"showUnpublished\\";a:7:{s:4:\\"name\\";s:15:\\"showUnpublished\\";s:4:\\"desc\\";s:32:\\"babel.babellinks.showUnpublished\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:11:\\"showCurrent\\";a:7:{s:4:\\"name\\";s:11:\\"showCurrent\\";s:4:\\"desc\\";s:28:\\"babel.babellinks.showCurrent\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:15:\\"includeUnlinked\\";a:7:{s:4:\\"name\\";s:15:\\"includeUnlinked\\";s:4:\\"desc\\";s:32:\\"babel.babellinks.includeUnlinked\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:16:\\"ignoreSiteStatus\\";a:7:{s:4:\\"name\\";s:16:\\"ignoreSiteStatus\\";s:4:\\"desc\\";s:33:\\"babel.babellinks.ignoreSiteStatus\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:15:\\"restrictToGroup\\";a:7:{s:4:\\"name\\";s:15:\\"restrictToGroup\\";s:4:\\"desc\\";s:32:\\"babel.babellinks.restrictToGroup\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:20:\\"useRequestProperties\\";a:7:{s:4:\\"name\\";s:20:\\"useRequestProperties\\";s:4:\\"desc\\";s:37:\\"babel.babellinks.useRequestProperties\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:1;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:7:\\"toArray\\";a:7:{s:4:\\"name\\";s:7:\\"toArray\\";s:4:\\"desc\\";s:24:\\"babel.babellinks.toArray\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:13:\\"toPlaceholder\\";a:7:{s:4:\\"name\\";s:13:\\"toPlaceholder\\";s:4:\\"desc\\";s:30:\\"babel.babellinks.toPlaceholder\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"sortby\\";a:7:{s:4:\\"name\\";s:6:\\"sortby\\";s:4:\\"desc\\";s:23:\\"babel.babellinks.sortby\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:5:\\"babel\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:7:\\"sortdir\\";a:7:{s:4:\\"name\\";s:7:\\"sortdir\\";s:4:\\"desc\\";s:24:\\"babel.babellinks.sortdir\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:3:\\"asc\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:15:\\"outputSeparator\\";a:7:{s:4:\\"name\\";s:15:\\"outputSeparator\\";s:4:\\"desc\\";s:32:\\"babel.babellinks.outputSeparator\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:1:\\"\\n\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * BabelLinks\\n *\\n * @package babel\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new BabelLinks($modx, $scriptProperties);\\nif ($snippet instanceof mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks) {\\n    return $snippet->execute();\\n}\\nreturn \'mikrobi\\\\Babel\\\\Snippets\\\\BabelLinks class not found\';"}',
+        'guid' => 'f34f06d3078cec3be02382ed6d2944fb',
+        'native_key' => NULL,
+        'signature' => 'b9268ee09b30486dcfe7ce867505fdef',
+      ),
+      '8700ca35976f3ccb6ebce2f7afbac6d2' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"BabelTranslation","description":"Returns the id of a translated resource in a given context.","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * BabelTranslation\\n *\\n * @package babel\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new BabelTranslation($modx, $scriptProperties);\\nif ($snippet instanceof mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation) {\\n    return $snippet->execute();\\n}\\nreturn \'mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation class not found\';","locked":0,"properties":"a:5:{s:10:\\"resourceId\\";a:7:{s:4:\\"name\\";s:10:\\"resourceId\\";s:4:\\"desc\\";s:33:\\"babel.babeltranslation.resourceId\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:10:\\"contextKey\\";a:7:{s:4:\\"name\\";s:10:\\"contextKey\\";s:4:\\"desc\\";s:33:\\"babel.babeltranslation.contextKey\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:10:\\"cultureKey\\";a:7:{s:4:\\"name\\";s:10:\\"cultureKey\\";s:4:\\"desc\\";s:33:\\"babel.babeltranslation.cultureKey\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:15:\\"showUnpublished\\";a:7:{s:4:\\"name\\";s:15:\\"showUnpublished\\";s:4:\\"desc\\";s:38:\\"babel.babeltranslation.showUnpublished\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:13:\\"toPlaceholder\\";a:7:{s:4:\\"name\\";s:13:\\"toPlaceholder\\";s:4:\\"desc\\";s:36:\\"babel.babeltranslation.toPlaceholder\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:16:\\"babel:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * BabelTranslation\\n *\\n * @package babel\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new BabelTranslation($modx, $scriptProperties);\\nif ($snippet instanceof mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation) {\\n    return $snippet->execute();\\n}\\nreturn \'mikrobi\\\\Babel\\\\Snippets\\\\BabelTranslation class not found\';"}',
+        'guid' => 'e9fd67c719fad809fb98aefeda4f0e0f',
+        'native_key' => NULL,
+        'signature' => '5273bccdbabdd40a9934b2132d831f8f',
+      ),
+    ),
+    'Plugins' => 
+    array (
+      'a94642e086efb526c17c20486c1e67ab' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '9f8ba125cb57aaea950dfff128dee4d0' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormPrerender","priority":0,"propertyset":0}',
+              'guid' => '2ee55a9a31f027f1b0843b3c4262d4a7',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormPrerender',
+              ),
+              'signature' => '26bbe6e6f69ff9be39c21690215d5f59',
+            ),
+            '5059332f3270bdb296450ddb35185cc9' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormSave","priority":0,"propertyset":0}',
+              'guid' => '399e9e81415765256bcd9228d77eaf63',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormSave',
+              ),
+              'signature' => '73d556f38e0b8a65317a8bf1d502ba77',
+            ),
+            '1de8abce424f0b0682aa3e8ddc99160c' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnEmptyTrash","priority":0,"propertyset":0}',
+              'guid' => '4fe90b0d7168d01cdea6b4e1db974edf',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnEmptyTrash',
+              ),
+              'signature' => '6a5bbd4de517c8e8b2a7cfac5c071bed',
+            ),
+            'd3784afdc62d2ee57a44e866c9a92a52' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnContextRemove","priority":0,"propertyset":0}',
+              'guid' => 'b8ea375e2e1d11dfa6983dc3fde34d3e',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnContextRemove',
+              ),
+              'signature' => '7ea1030adcf4e8141dd22a1ac7e50264',
+            ),
+            'd31a291083d911154bb27b0e9b72bb5e' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnContextSave","priority":0,"propertyset":0}',
+              'guid' => '88eae384adf08ab18f13300765854131',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnContextSave',
+              ),
+              'signature' => '5e32077da4a48723b49d47b275f479ba',
+            ),
+            '7031ea3f0dd74d5b3b7e6bb4ef8e0e00' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnResourceDuplicate","priority":0,"propertyset":0}',
+              'guid' => '85b79b0b18d697e05357068d59a35f36',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnResourceDuplicate',
+              ),
+              'signature' => '1d074dfdf37881cc93f9d9d5569fe78c',
+            ),
+            'd9d0b6cad6f303ef1b62acc4c2b17165' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnResourceSort","priority":0,"propertyset":0}',
+              'guid' => '29e22beddad80cc7c01b4e2feaa15c04',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnResourceSort',
+              ),
+              'signature' => '5618c03bb99af670147612d7c845ce5a',
+            ),
+            '0a912475c9494c0e4c9dbb570ab6e69b' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnSiteRefresh","priority":0,"propertyset":0}',
+              'guid' => 'cef44582865499e2da7af2327d310688',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnSiteRefresh',
+              ),
+              'signature' => '34a71a03816b0e8cd2613c0d9c5295d1',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => false,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+          ),
+        ),
+        'class' => 'modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"Babel","description":"Links and synchronizes multilingual resources.","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * Babel Plugin\\n *\\n * @package babel\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'mikrobi\\\\Babel\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($babel) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className . \' could not be initialized!\', \'\', \'Babel Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className . \' was not found!\', \'\', \'Babel Plugin\');\\n    }\\n}\\n\\nreturn;","locked":0,"properties":"a:0:{}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * Babel Plugin\\n *\\n * @package babel\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'mikrobi\\\\Babel\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'babel.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/babel\\/\');\\n\\/** @var Babel $babel *\\/\\n$babel = $modx->getService(\'babel\', Babel::class, $corePath . \'model\\/babel\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($babel) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className . \' could not be initialized!\', \'\', \'Babel Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className . \' was not found!\', \'\', \'Babel Plugin\');\\n    }\\n}\\n\\nreturn;"}',
+        'guid' => 'cb0ae45d08ae3adce5450cd82dcacc58',
+        'native_key' => NULL,
+        'signature' => 'ac5d2621cb7ad79b2df9f4f2e6f331be',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'parent',
+        1 => 'category',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Chunks' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Templates' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'templatename',
+    ),
+    'TemplateVars' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => false,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'babel',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead\\/0\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"babel"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead\\/1\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"babel"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead.resolve.setupoptions.resolver","type":"php","name":"resolve.setupoptions"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead.resolve.permissions.resolver","type":"php","name":"resolve.permissions"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead.resolve.babelevents.resolver","type":"php","name":"resolve.babelevents"}',
+    ),
+    5 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"babel-3.5.8-pl\\/modCategory\\/b49ee8781e03a6025c383c5841bb0ead.resolve.treehillstudio.resolver","type":"php","name":"resolve.treehillstudio"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'eff4b7872e05bb944296630d171a205c',
+  'package' => 'modx',
+  'class' => 'modCategory',
+  'signature' => 'b49ee8781e03a6025c383c5841bb0ead',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"Babel","rank":0}',
+);

@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '4bd90259e891a0f50af1746ef25c7a38',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'ac7b00c2efd195a6f1c83730ec787861',
+  'native_key' => 'sitefeedback.visibility_hosts',
+  'object' => '{"key":"sitefeedback.visibility_hosts","value":"*.local","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_1_visibility","editedon":null}',
+);

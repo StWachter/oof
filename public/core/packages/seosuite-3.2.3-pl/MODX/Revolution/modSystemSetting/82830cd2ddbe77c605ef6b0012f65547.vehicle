@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '03e83437642fe5e92c40e492df5181fa',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '82830cd2ddbe77c605ef6b0012f65547',
+  'native_key' => 'seosuite.sitemap.dependent_ultimateparent',
+  'object' => '{"key":"seosuite.sitemap.dependent_ultimateparent","value":"0","xtype":"combo-boolean","namespace":"seosuite","area":"seosuite_sitemap","editedon":null}',
+);

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'ace',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'e1ed8c3c4cd7fa5391e38a130f9fb4c5',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '734ebbee710b89d343d2de329b12c884',
+  'native_key' => 'ace.color_preview',
+  'object' => '{"key":"ace.color_preview","value":"0","xtype":"combo-boolean","namespace":"ace","area":"general","editedon":null}',
+);

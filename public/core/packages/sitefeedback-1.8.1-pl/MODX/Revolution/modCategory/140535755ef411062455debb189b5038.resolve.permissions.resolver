@@ -1,0 +1,172 @@
+<?php
+/**
+ * SiteFeedback – Berechtigungen
+ *
+ * Legt die Vorlage „SiteFeedbackTemplate“ mit den Berechtigungen sitefeedback_view (Verwaltungsseite, Widget,
+ * Menü mit den eigenen Meldungen), sitefeedback_team (alle Meldungen außer denen von Verwaltern, auch
+ * Gast-Meldungen) und sitefeedback_manage (alle Meldungen bearbeiten) an, dazu die Richtlinien „SiteFeedback“
+ * (alles), „SiteFeedback Redaktion“ (view und team) und „SiteFeedback Melder“ (nur view). Zugewiesen wird über den
+ * Dialog „Zugriff“.
+ * Den Button im Manager sehen alle Manager-Benutzer, dafür gibt es keine Berechtigung.
+ *
+ * Zuweisung im Kontext mgr:
+ * - Erstinstallation: Gruppe „Administrator“ bekommt „SiteFeedback“.
+ * - Umstieg von 1.0.0: die Gruppen aus admin_groups bekommen „SiteFeedback“, danach werden die alten
+ *   Einstellungen entfernt.
+ * - Umstieg von 1.1/1.2: Berechtigung sitefeedback_report und Richtlinie „SiteFeedback Reporter“ entfallen.
+ * Sudo-Benutzer haben immer Zugriff. Beim Deinstallieren wird alles wieder entfernt.
+ *
+ * @package sitefeedback
+ * @subpackage build
+ *
+ * @var xPDO\Transport\xPDOTransportVehicle $object
+ * @var array $options
+ */
+
+use MODX\Revolution\modAccessContext;
+use MODX\Revolution\modAccessPermission;
+use MODX\Revolution\modAccessPolicy;
+use MODX\Revolution\modAccessPolicyTemplate;
+use MODX\Revolution\modSystemSetting;
+use MODX\Revolution\modUserGroup;
+use MODX\Revolution\modX;
+use xPDO\Transport\xPDOTransport;
+
+if (!$object->xpdo) {
+    return true;
+}
+/** @var modX $modx */
+$modx = $object->xpdo;
+
+$templateName = 'SiteFeedbackTemplate';
+$permissions = [
+    'sitefeedback_view' => 'sitefeedback.permission_view_desc',
+    'sitefeedback_team' => 'sitefeedback.permission_team_desc',
+    'sitefeedback_manage' => 'sitefeedback.permission_manage_desc',
+];
+$policies = [
+    'SiteFeedback' => ['sitefeedback.policy_desc', ['sitefeedback_view' => true, 'sitefeedback_team' => true, 'sitefeedback_manage' => true]],
+    'SiteFeedback Redaktion' => ['sitefeedback.policy_team_desc', ['sitefeedback_view' => true, 'sitefeedback_team' => true, 'sitefeedback_manage' => false]],
+    'SiteFeedback Melder' => ['sitefeedback.policy_view_desc', ['sitefeedback_view' => true, 'sitefeedback_team' => false, 'sitefeedback_manage' => false]],
+];
+// bis 1.2: Button im Manager über eine eigene Berechtigung und Richtlinie
+$obsoletePermission = 'sitefeedback_report';
+$obsoletePolicy = 'SiteFeedback Reporter';
+
+/** Richtlinie einer Gruppe im Kontext mgr geben, falls sie sie noch nicht hat */
+$grant = static function (modUserGroup $group, modAccessPolicy $policy) use ($modx): void {
+    $criteria = ['target' => 'mgr', 'principal_class' => modUserGroup::class, 'principal' => $group->get('id'), 'policy' => $policy->get('id')];
+    if (!$modx->getCount(modAccessContext::class, $criteria)) {
+        $access = $modx->newObject(modAccessContext::class);
+        $access->fromArray($criteria + ['authority' => 9999]);
+        $access->save();
+        $modx->log(modX::LOG_LEVEL_INFO, '[SiteFeedback] Policy "' . $policy->get('name') . '" granted to group "' . $group->get('name') . '".');
+    }
+};
+$setting = static function (string $key) use ($modx): ?modSystemSetting {
+    $setting = $modx->getObject(modSystemSetting::class, ['key' => $key]);
+
+    return $setting instanceof modSystemSetting ? $setting : null;
+};
+
+switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+    case xPDOTransport::ACTION_INSTALL:
+    case xPDOTransport::ACTION_UPGRADE:
+        $template = $modx->getObject(modAccessPolicyTemplate::class, ['name' => $templateName]);
+        if (!$template) {
+            $template = $modx->newObject(modAccessPolicyTemplate::class);
+            $template->fromArray([
+                'name' => $templateName,
+                'template_group' => 1, // Admin
+                'description' => 'sitefeedback.policy_template_desc',
+                'lexicon' => 'sitefeedback:permissions',
+            ]);
+            if (!$template->save()) {
+                $modx->log(modX::LOG_LEVEL_ERROR, '[SiteFeedback] Could not create policy template ' . $templateName);
+
+                return false;
+            }
+        }
+        foreach ($permissions as $name => $description) {
+            if (!$modx->getCount(modAccessPermission::class, ['template' => $template->get('id'), 'name' => $name])) {
+                $permission = $modx->newObject(modAccessPermission::class);
+                $permission->fromArray(['template' => $template->get('id'), 'name' => $name, 'description' => $description, 'value' => true]);
+                $permission->save();
+            }
+        }
+
+        $created = [];
+        $policyObjects = [];
+        foreach ($policies as $name => [$description, $data]) {
+            $policy = $modx->getObject(modAccessPolicy::class, ['name' => $name]);
+            if (!$policy) {
+                $policy = $modx->newObject(modAccessPolicy::class);
+                $policy->fromArray(['name' => $name, 'description' => $description, 'parent' => 0, 'class' => '', 'lexicon' => 'sitefeedback:permissions']);
+                $created[] = $name;
+            }
+            $policy->set('template', $template->get('id'));
+            // vorhandene Anpassungen an der Richtlinie bleiben erhalten, neue Berechtigungen kommen dazu
+            $merged = array_merge($data, (array) $policy->get('data'));
+            unset($merged[$obsoletePermission]);
+            $policy->set('data', $merged);
+            $policy->save();
+            $policyObjects[$name] = $policy;
+        }
+
+        // Umstieg: Gruppen aus den alten Einstellungen übernehmen
+        $groupNames = [];
+        $old = $setting('sitefeedback.admin_groups');
+        if ($old) {
+            $groupNames = array_filter(array_map('trim', explode(',', (string) $old->get('value'))));
+        }
+        if (in_array('SiteFeedback', $created, true)) {
+            $groupNames[] = 'Administrator';
+        }
+        $granted = [];
+        foreach (array_unique($groupNames) as $groupName) {
+            $group = $modx->getObject(modUserGroup::class, ['name' => $groupName]);
+            if ($group) {
+                $grant($group, $policyObjects['SiteFeedback']);
+                $granted[] = (int) $group->get('id');
+            }
+        }
+        foreach (['sitefeedback.admin_groups', 'sitefeedback.manager_editors'] as $key) {
+            $old = $setting($key);
+            if ($old) {
+                $old->remove();
+            }
+        }
+
+        // Umstieg von 1.1/1.2: Reporter-Richtlinie samt Zuweisungen und die Berechtigung entfernen
+        $reporter = $modx->getObject(modAccessPolicy::class, ['name' => $obsoletePolicy]);
+        if ($reporter) {
+            $modx->removeCollection(modAccessContext::class, ['policy' => $reporter->get('id')]);
+            $reporter->remove();
+            $modx->log(modX::LOG_LEVEL_INFO, '[SiteFeedback] Policy "' . $obsoletePolicy . '" removed, all manager users see the button.');
+        }
+        $modx->removeCollection(modAccessPermission::class, ['template' => $template->get('id'), 'name' => $obsoletePermission]);
+
+        $modx->cacheManager->flushPermissions();
+        // Texte neu laden: sonst zeigt der Manager neue Lexikon-Schlüssel roh an (z. B. access_team)
+        $modx->cacheManager->refresh(['lexicon_topics' => []]);
+        $modx->log(modX::LOG_LEVEL_INFO, '[SiteFeedback] Access policies are ready.');
+        break;
+
+    case xPDOTransport::ACTION_UNINSTALL:
+        foreach (array_merge(array_keys($policies), [$obsoletePolicy]) as $name) {
+            $policy = $modx->getObject(modAccessPolicy::class, ['name' => $name]);
+            if ($policy) {
+                $modx->removeCollection(modAccessContext::class, ['policy' => $policy->get('id')]);
+                $policy->remove();
+            }
+        }
+        $template = $modx->getObject(modAccessPolicyTemplate::class, ['name' => $templateName]);
+        if ($template) {
+            $modx->removeCollection(modAccessPermission::class, ['template' => $template->get('id')]);
+            $template->remove();
+        }
+        $modx->cacheManager->flushPermissions();
+        break;
+}
+
+return true;

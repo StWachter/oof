@@ -5709,7 +5709,9 @@ $R.add('service', 'cleaner', {
 
         // converting entity
         html = html.replace(/\$/g, '&#36;');
-        html = html.replace(/&amp;/g, '&');
+        /** START MODMORE FIX FOR preserving encoded ampersands before entity-like query text (e.g. &amp;center) */
+        html = html.replace(/&amp;(?![a-zA-Z0-9#])/g, '&');
+        /** END MODMORE FIX FOR preserving encoded ampersands before entity-like query text (e.g. &amp;center) */
 
         // convert to figure
         var converter = $R.create('cleaner.figure', this.app);
@@ -5984,7 +5986,6 @@ $R.add('service', 'cleaner', {
 
         // restore components
         html = this.restoreComponents(html);
-
         return html;
     },
     pastePlainText: function(html)
@@ -9851,13 +9852,15 @@ $R.add('service', 'autoparser', {
         var classstr = ' class="redactor-autoparser-object"';
         var self = this;
 
+        /** START MODMORE FIX FOR autoparsed links decoding querystring entities in href/text (e.g. &center -> ¢er) */
         content = content.replace(this.opts.regex.aurl1, function(url) {
-            return '<a href="' + url + '"' + target + classstr + '>' + self._subLinkText(url) + '</a>';
+            return '<a href="' + self.cleaner.encodeEntities(url) + '"' + target + classstr + '>' + self.cleaner.encodeEntities(self._subLinkText(url)) + '</a>';
         });
 
         content = content.replace(this.opts.regex.aurl2, function(match, before, url) {
-            return before + '<a href="' + protocol + '://' + url + '"' + target + classstr + '>' + self._subLinkText(url) + '</a>';
+            return before + '<a href="' + self.cleaner.encodeEntities(protocol + '://' + url) + '"' + target + classstr + '>' + self.cleaner.encodeEntities(self._subLinkText(url)) + '</a>';
         });
+        /** END MODMORE FIX FOR autoparsed links decoding querystring entities in href/text (e.g. &center -> ¢er) */
 
         return content;
     },
@@ -15676,6 +15679,22 @@ $R.add('class', 'input.paste', {
                 html = this.autoparser.parse(html);
             }
 
+            /** START MODMORE FIX FOR pasted anchors missing href in Firefox clipboard HTML */
+            // Firefox-style clipboard HTML may contain <a>URL_TEXT</a> without href.
+            // Promote URL-like anchor text to href so pasted links remain editable/useful.
+            var pasteWrapper = document.createElement('div');
+            pasteWrapper.innerHTML = html;
+            var bareAnchors = pasteWrapper.querySelectorAll('a:not([href]), a[href=""]');
+            for (var j = 0; j < bareAnchors.length; j++) {
+                var a = bareAnchors[j];
+                var t = (a.textContent || '').trim();
+                if (/^((https?|ftp):\/\/|\/\/|www\.)\S+$/i.test(t)) {
+                    if (/^www\./i.test(t)) t = 'https://' + t;
+                    a.setAttribute('href', t);
+                }
+            }
+            html = pasteWrapper.innerHTML;
+            /** END MODMORE FIX FOR pasted anchors missing href in Firefox clipboard HTML */
             nodes = (this.dropPasted) ? this.insertion.insertToPoint(e, html, this.pointInserted) : this.insertion.insertHtml(html);
 
             // pasted callback

@@ -1,0 +1,16 @@
+id: 36
+name: guaranteeNotice
+description: 'Harmonisierte EU-Mitteilung zur gesetzlichen Gewährleistung (DVO (EU) 2025/1960), unverändert als Bild in der Sprache des Kontexts. Ab 27.09.2026 Pflicht vor der Bestellung.'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+<aside class="guarantee[[+page:notempty=` guarantee--page`]]" aria-labelledby="garantie-[[*id]]">
+    <h2 class="guarantee__title" id="garantie-[[*id]]">[[%oo.guarantee.title]]</h2>
+    <img class="guarantee__img" src="[[++checksumfile.assets_path]][[%oo.guarantee.img]]" width="1654" height="2339" alt="[[%oo.guarantee.alt]]" loading="lazy" decoding="async">
+    <p class="guarantee__links">
+        <a href="[[++checksumfile.assets_path]][[%oo.guarantee.img]]" target="_blank" rel="noopener">[[%oo.guarantee.full]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
+        <a href="[[%oo.guarantee.url]]" target="_blank" rel="noopener">[[%oo.guarantee.eu]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
+    </p>
+</aside>

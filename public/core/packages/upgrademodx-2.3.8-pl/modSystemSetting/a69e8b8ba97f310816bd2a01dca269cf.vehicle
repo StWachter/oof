@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'upgrademodx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'f55e6e09ed64c39f9861286f3291a165',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'a69e8b8ba97f310816bd2a01dca269cf',
+  'native_key' => 'ugm_verbose',
+  'object' => '{"key":"ugm_verbose","value":"0","xtype":"combo-boolean","namespace":"upgrademodx","area":"GitHub","editedon":null,"name":"Verbose Error Messages","description":"Display full GitHub Error Messages"}',
+);

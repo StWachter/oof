@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'a6a0bb62bfa3ec186e5a33de7803e4c3',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '07dacbcd5e4b2614d399c79630ae5ca9',
+  'native_key' => 'formit.user_email',
+  'object' => '{"key":"formit.user_email","value":"","xtype":"textfield","namespace":"formit","area":"general","editedon":null}',
+);

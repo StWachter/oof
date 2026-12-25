@@ -1,0 +1,26 @@
+id: 43
+name: widerrufMailKunde
+description: 'Widerrufsfunktion: Eingangsbestätigung an die Kundin / den Kunden mit Inhalt, Datum und Uhrzeit (Sprache der Seite).'
+category: Widerruf
+properties: 'a:0:{}'
+
+-----
+
+<p>[[%oo.revoke.mail.hello]] [[+vorname]] [[+nachname]],</p>
+
+<p>[[%oo.revoke.mail.received]] <strong>[[+zeitstempel]]</strong>.</p>
+
+<p>[[%oo.revoke.mail.data]]</p>
+
+<p>
+    [[%oo.revoke.name]]: [[+vorname]] [[+nachname]]<br>
+    [[%oo.revoke.email]]: [[+email]]<br>
+    [[%oo.revoke.order]]: [[+bestellnummer_anzeige]]<br>
+    [[%oo.revoke.orderdate]]: [[+bestelldatum_anzeige]]<br>
+    [[%oo.revoke.items.short]]: [[+artikel:default=`[[%oo.revoke.all]]`:nl2br]]<br>
+    [[%oo.revoke.note]]: [[+anmerkung:default=`–`:nl2br]]
+</p>
+
+<p>[[%oo.revoke.mail.next]] <a href="[[~[[++site_agb]]? &scheme=`full`]]">[[%oo.revoke.mail.terms]]</a>.</p>
+
+<p>[[%oo.revoke.mail.bye]]<br>Sophie Kuhn<br>Oh Ofi! – <a href="[[++site_url]]">ohofi.de</a></p>

@@ -1,0 +1,35 @@
+id: 42
+name: widerrufMailShop
+description: 'Widerrufsfunktion: Mail an den Shop mit allen Angaben und Zeitstempel (immer deutsch).'
+category: Widerruf
+properties: 'a:0:{}'
+
+-----
+
+<p>Über die Widerrufsfunktion von ohofi.de ist ein Widerruf eingegangen.</p>
+
+<p><strong>Eingang:</strong> [[+zeitstempel]] (Seite: [[+sprache]])</p>
+
+<p>
+    <strong>Kundin / Kunde:</strong><br>
+    Name: [[+vorname]] [[+nachname]]<br>
+    E-Mail: [[+email]]
+</p>
+
+<p>
+    <strong>Vertrag:</strong><br>
+    Bestellnummer: [[+bestellnummer_anzeige]]<br>
+    Bestelldatum: [[+bestelldatum_anzeige]]
+</p>
+
+<p>
+    <strong>Artikel:</strong><br>
+    [[+artikel:default=`gesamte Bestellung`:nl2br]]
+</p>
+
+<p>
+    <strong>Anmerkung:</strong><br>
+    [[+anmerkung:default=`–`:nl2br]]
+</p>
+
+<p>Die Kundin / der Kunde hat automatisch eine Eingangsbestätigung per E-Mail erhalten. Der Widerruf ist zusätzlich im Manager unter „Extras → FormIt“ (Formular „Widerruf“) gespeichert. Antworten auf diese Mail gehen direkt an die Kundin / den Kunden.</p>

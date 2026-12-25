@@ -1,0 +1,570 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Chunks' => 
+    array (
+      'e68b6ff72293a0d9342762799f54f14a' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplMetaTitle","description":"The default chunk used for the title.","editor_type":0,"category":0,"cache_type":0,"snippet":"<title>[[+value]]<\\/title>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<title>[[+value]]<\\/title>"}',
+        'guid' => '3a8db917df876cb0b7471b02881f6133',
+        'native_key' => NULL,
+        'signature' => '3ba9be39cfc53bee87aabb663f63c3f3',
+      ),
+      'a9b4a6cf85e342f4fac3511287ac2dab' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplMeta","description":"The default chunk used for the meta.","editor_type":0,"category":0,"cache_type":0,"snippet":"<meta name=\\"[[+name]]\\" content=\\"[[+value:escape]]\\" \\/>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<meta name=\\"[[+name]]\\" content=\\"[[+value:escape]]\\" \\/>"}',
+        'guid' => 'cd02a3eb36f79ac4a8adc3fa6779ec9d',
+        'native_key' => NULL,
+        'signature' => '4302deec7f2e04daf6238bda5fab8b18',
+      ),
+      'd1c4b6616a4476e485791c46022ef9e1' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplMetaSocial","description":"The default chunk used for the social meta.","editor_type":0,"category":0,"cache_type":0,"snippet":"<meta property=\\"[[+name]]\\" content=\\"[[+value:escape]]\\" \\/>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<meta property=\\"[[+name]]\\" content=\\"[[+value:escape]]\\" \\/>"}',
+        'guid' => 'b60d15b8588ef79135187d7e10bc2ff0',
+        'native_key' => NULL,
+        'signature' => '171032b9ddc6e101a7af5bf6ef526d58',
+      ),
+      'eb58f9a785ed9ec221ea29ab2a3bd296' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplLink","description":"The default chunk used for the link.","editor_type":0,"category":0,"cache_type":0,"snippet":"<link rel=\\"[[+name]]\\" href=\\"[[+value]]\\" [[+hreflang:notempty=`hreflang=\\"[[+hreflang]]\\"`]]\\/>","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<link rel=\\"[[+name]]\\" href=\\"[[+value]]\\" [[+hreflang:notempty=`hreflang=\\"[[+hreflang]]\\"`]]\\/>"}',
+        'guid' => '5cf1c1b7ccdaa2738de620554fd0a6cc',
+        'native_key' => NULL,
+        'signature' => '4a20fcc304b150293c30bde9eb7dcf68',
+      ),
+      '57669288a6cab4915446abfdf7a05512' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"tplAlternateWrapper","description":"The default chunk used for wrapping alternate links","editor_type":0,"category":0,"cache_type":0,"snippet":"[[+output]]","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"[[+output]]"}',
+        'guid' => '113420cbc885d76be2fe24310c6b626a',
+        'native_key' => NULL,
+        'signature' => '46401ae73bc35d349155bf9442b2e4ba',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'e098c94a38058666e560d353888d72c3' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SeoSuiteMeta","description":"Snippet for adding the title and meta description in your website.","editor_type":0,"category":0,"cache_type":0,"snippet":"use Sterc\\\\SeoSuite\\\\Snippets\\\\Meta;\\n\\n$meta = new Meta($modx);\\n\\nreturn $meta->process($scriptProperties);","locked":0,"properties":"a:0:{}","moduleguid":"","static":0,"static_file":"","content":"use Sterc\\\\SeoSuite\\\\Snippets\\\\Meta;\\n\\n$meta = new Meta($modx);\\n\\nreturn $meta->process($scriptProperties);"}',
+        'guid' => 'a3a7d6c95b5b12fafcedb54f9efbfb78',
+        'native_key' => NULL,
+        'signature' => '6ddf51e459e0316c3b5cd51a8324e821',
+      ),
+      '0f627106fa034ab74c9cba020164c6b5' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'MODX\\Revolution\\modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SeoSuiteSitemap","description":"","editor_type":0,"category":0,"cache_type":0,"snippet":"use Sterc\\\\SeoSuite\\\\Snippets\\\\Sitemap;\\n\\n$sitemap = new Sitemap($modx);\\n\\nreturn $sitemap->process($scriptProperties);","locked":0,"properties":"a:0:{}","moduleguid":"","static":0,"static_file":"","content":"use Sterc\\\\SeoSuite\\\\Snippets\\\\Sitemap;\\n\\n$sitemap = new Sitemap($modx);\\n\\nreturn $sitemap->process($scriptProperties);"}',
+        'guid' => '7baa5842d386999940a875226c19de7e',
+        'native_key' => NULL,
+        'signature' => '342bba171148b7b1f42f16a37178fa78',
+      ),
+    ),
+    'Plugins' => 
+    array (
+      '61d9545cbceab6e44cf009d09546debb' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '6b6e9cec94680fdce1d1dd4e839b3ed9' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormPrerender","priority":0,"propertyset":0}',
+              'guid' => '06f7d1044ec44c3128e2acf052cb5aa9',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormPrerender',
+              ),
+              'signature' => '7e593d8966e18c0b10dc8e0cc3060409',
+            ),
+            '187dfb9dd224936a972b5b8ec8a71b2a' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormRender","priority":0,"propertyset":0}',
+              'guid' => '4c3a9c784027825419c2928c1d616d84',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormRender',
+              ),
+              'signature' => '227d4d9adf3360f811940da6b435d5f6',
+            ),
+            'e1739ef0d99f8645ccca35b9e8233e03' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"onBeforeDocFormSave","priority":0,"propertyset":0}',
+              'guid' => '0a745a9311a7d2fa9e831d59c3429840',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'onBeforeDocFormSave',
+              ),
+              'signature' => '1302e936bbc4acffd0e994d1b6274ff6',
+            ),
+            '3040a9b19d61cb6904e5986ed72a3096' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormSave","priority":0,"propertyset":0}',
+              'guid' => '9a389d324e4de0966c18a160ff15336f',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormSave',
+              ),
+              'signature' => 'b3de6d1e03afebf4815f7dab37d21e93',
+            ),
+            '12689e434a02e0d5b2b2ab08b9cf212b' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"onEmptyTrash","priority":0,"propertyset":0}',
+              'guid' => '245010bdbb60a7af10fd8ba3c0abd196',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'onEmptyTrash',
+              ),
+              'signature' => 'cc0f19b9c8999404afb03f14c04c0f1d',
+            ),
+            'a899eae1c0e07e61778bdb1f493df416' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnLoadWebDocument","priority":0,"propertyset":0}',
+              'guid' => '6cf45a3d75893def2b48cc59a13ff060',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnLoadWebDocument',
+              ),
+              'signature' => 'f4ee1ac539b4dee654a7dca190fe92a5',
+            ),
+            '5dc811b91a0d5d87667299f2cc8f2238' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnMODXInit","priority":0,"propertyset":0}',
+              'guid' => '731f9c3d65616fc236cb03aad8f7c9b5',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnMODXInit',
+              ),
+              'signature' => 'bf6d0c82be47d4c88c8930a44440a728',
+            ),
+            '3dc77c9787d346cfa81b09886210a720' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnPageNotFound","priority":0,"propertyset":0}',
+              'guid' => 'e581cafc03e1182bc28e93d5aeef406b',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnPageNotFound',
+              ),
+              'signature' => 'cf37e6e9d097ef272d91f1826ba8446a',
+            ),
+            'c123612de0977941f666c6e9795907dd' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnResourceBeforeSort","priority":0,"propertyset":0}',
+              'guid' => '7874470f5637398a9fa95aaedd042f7a',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnResourceBeforeSort',
+              ),
+              'signature' => '18dcafd97fcfbae44e072bbe1db4f33f',
+            ),
+            '89ecb33ac0db08014441fb8902af488e' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnResourceSort","priority":0,"propertyset":0}',
+              'guid' => '07732f214acaf86dd150f3921301a39d',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnResourceSort',
+              ),
+              'signature' => '72c9c774f8927b412a021f9772f72222',
+            ),
+            'acab88dc9b83089b4fd898dc7b32e572' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnResourceDuplicate","priority":0,"propertyset":0}',
+              'guid' => '417b58ea769d537d751a370be97636e8',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnResourceDuplicate',
+              ),
+              'signature' => '1ac0db3ed8e6b6f3dfcc2102e431e044',
+            ),
+            '2d8dfcaebedab8d4eee04f7847ff22cc' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnBabelDuplicate","priority":0,"propertyset":0}',
+              'guid' => 'f38bc6a5bc477c09cc442c453af50569',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnBabelDuplicate',
+              ),
+              'signature' => 'aba25a1b4e926b18a77a30ca5ca2980c',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => true,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+            'related_objects' => true,
+            'related_object_attributes' => 
+            array (
+              'PropertySet' => 
+              array (
+                'unique_key' => 'name',
+                'preserve_keys' => false,
+                'update_object' => false,
+              ),
+            ),
+          ),
+        ),
+        'class' => 'MODX\\Revolution\\modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SEO Suite","description":"Plugin to handle the SEO Suite redirects.","editor_type":0,"category":0,"cache_type":0,"plugincode":"use Sterc\\\\SeoSuite\\\\SeoSuite;\\n\\n$seosuite = $modx->services->get(\'seosuite\');\\n$seosuite->firePlugins($modx->event, $scriptProperties);","locked":0,"properties":"a:0:{}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"use Sterc\\\\SeoSuite\\\\SeoSuite;\\n\\n$seosuite = $modx->services->get(\'seosuite\');\\n$seosuite->firePlugins($modx->event, $scriptProperties);"}',
+        'guid' => '2beede363d38fd03fc15263013149377',
+        'native_key' => NULL,
+        'signature' => 'fe24c32b625e7ce8d2884aafd9fd580d',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'parent',
+        1 => 'category',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Chunks' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Templates' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'templatename',
+    ),
+    'TemplateVars' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'PropertySets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => true,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+          'related_objects' => true,
+          'related_object_attributes' => 
+          array (
+            'PropertySet' => 
+            array (
+              'unique_key' => 'name',
+              'preserve_keys' => false,
+              'update_object' => false,
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","snippets":{"SeoSuiteMeta":[],"SeoSuiteSitemap":[]},"chunks":{"tplMetaTitle":[],"tplMeta":[],"tplMetaSocial":[],"tplLink":[],"tplAlternateWrapper":[]},"plugins":{"SEO Suite":[]},"templates":[],"source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modCategory\\/30b685f8365cd32af23404bdd956f7b4.gpm.resolve.element_property_set.resolver","name":"gpm.resolve.element_property_set"}',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '599fc089967c39335ea20fa900237640',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modCategory',
+  'signature' => '30b685f8365cd32af23404bdd956f7b4',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"SEO Suite","rank":0}',
+);

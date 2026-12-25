@@ -1,0 +1,32 @@
+<?php return array (
+  'class' => 'xPDOFileVehicle',
+  'object' => 
+  array (
+    'source' => 'redactor-3.4.3-pl/xPDOFileVehicle/a8d560e75fbeb0b620ba5be83749027e/',
+    'target' => 'return MODX_CORE_PATH . \'components/\';',
+    'name' => 'redactor',
+  ),
+  'abort_install_on_vehicle_fail' => true,
+  'vehicle_class' => 'xPDOFileVehicle',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"redactor-3.4.3-pl\\/xPDOFileVehicle\\/a8d560e75fbeb0b620ba5be83749027e.encryption.resolver.resolver","name":"encryption.resolver"}',
+    ),
+  ),
+  'validate' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"redactor-3.4.3-pl\\/xPDOFileVehicle\\/a8d560e75fbeb0b620ba5be83749027e.requirements.script.validator","name":"requirements.script"}',
+    ),
+  ),
+  'vehicle_package' => 'transport',
+  'guid' => '61f8251ddee4859ac38e57611073f16c',
+  'package' => '',
+  'signature' => 'a8d560e75fbeb0b620ba5be83749027e',
+  'native_key' => '61f8251ddee4859ac38e57611073f16c',
+);

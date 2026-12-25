@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '32e7708bee8a72b04d46891d1efaf52b',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '86905534b59103d11e06539c8aaf165c',
+  'native_key' => 'mail_inlinestyle_remove_style_tags',
+  'object' => '{"key":"mail_inlinestyle_remove_style_tags","value":false,"xtype":"combo-boolean","namespace":"core","area":"mail","editedon":null}',
+);

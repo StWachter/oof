@@ -1,14 +1,14 @@
 id: 13
 source: 2
 name: productImageTpl
-description: ''
+description: 'Design Pop: weiteres Produktbild als Vorschau-Knopf (Galerie auf der Produktseite).'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-<li class="product__sliderImage">
-    <a href="[[+image:phpthumbof=`w=2000&f=webp`]]" data-fancybox="gallery" data-fancybox data-caption="[[+caption]]">
-        <img loading="lazy" src="[[+image:phpthumbof=`w=500&f=webp`]]" width="1000" height="1000" alt="[[*pagetitle:htmlent]] [[+caption:htmlent]]" class="product__image">
-    </a>
+<li>
+    <button class="thumb js-thumb" type="button" aria-pressed="false" aria-label="[[%oo.product.image]]" data-src="[[+image:phpthumbof=`w=1000&f=webp`]]" data-large="[[+image:phpthumbof=`w=2000&f=webp`]]" data-alt="[[*pagetitle:htmlent]] [[+caption:htmlent]]">
+        <img src="[[+image:phpthumbof=`w=200&h=200&zc=1&f=webp`]]" width="84" height="84" alt="" loading="lazy">
+    </button>
 </li>

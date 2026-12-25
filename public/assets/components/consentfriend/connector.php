@@ -18,6 +18,15 @@ $consentfriend = $modx->getService('consentfriend', 'ConsentFriend', $corePath .
     'core_path' => $corePath
 ]);
 
+// Without the dependencies, getService returns an empty class, see the class file
+if (!$consentfriend instanceof \TreehillStudio\ConsentFriend\ConsentFriend) {
+    $modx->lexicon->load('consentfriend:default');
+    @session_write_close();
+    header('Content-Type: application/json; charset=UTF-8');
+    echo $modx->toJSON(['success' => false, 'message' => $modx->lexicon('consentfriend.err_dependencies')]);
+    exit();
+}
+
 // Handle request
 $modx->request->handleRequest([
     'processors_path' => $consentfriend->getOption('processorsPath'),

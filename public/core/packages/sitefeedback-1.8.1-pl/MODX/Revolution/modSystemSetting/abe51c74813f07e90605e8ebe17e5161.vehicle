@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'd22f232029b43bcd56f2506be11aa3f0',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'abe51c74813f07e90605e8ebe17e5161',
+  'native_key' => 'sitefeedback.files_path',
+  'object' => '{"key":"sitefeedback.files_path","value":"{core_path}sitefeedback\\/","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_5_advanced","editedon":null}',
+);

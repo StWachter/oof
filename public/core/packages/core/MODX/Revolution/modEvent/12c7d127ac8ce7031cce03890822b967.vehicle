@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '7deb8486cf20afd24e0fa340862a5244',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '12c7d127ac8ce7031cce03890822b967',
+  'native_key' => 'OnTVFormPrerender',
+  'object' => '{"name":"OnTVFormPrerender","service":1,"groupname":"Template Variables"}',
+);

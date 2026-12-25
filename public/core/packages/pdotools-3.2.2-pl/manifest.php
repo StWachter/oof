@@ -1,0 +1,551 @@
+<?php return array (
+  'manifest-version' => '1.1',
+  'manifest-attributes' => 
+  array (
+    'changelog' => '# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+
+## [Unreleased]
+
+## [3.2.2-pl] - 2026-12-22
+
+### Fixed
+
+- [#554] [Fenom] `{ignore}` bodies in chunks parsed during a nested pass (uncached chunk, chunk inside an uncached element, `$modx->getChunk()` from an uncached snippet) are stashed once and restored to a fixpoint, so the page prints the original JS/CSS instead of an `ignore_<md5>` literal.
+
+## [3.2.1-pl] - 2026-12-18
+
+### Fixed
+
+- [#217] [pdoUsers] `&class` is declared in the snippet properties (2.x parity, default `modUser`, lexicon included), so the transport and manager expose a parameter the snippet already validates.
+- [#216] [Fenom] `{cache}` keys are scoped by request context (2.x parity): one name no longer serves another context\'s fragment, and cache failures no longer break the block. Unsafe name segments (empty, `.`, `..`, Win32 trailing dot/space, backslashes, control chars) are rejected. Keep fragments language- and user-neutral: the key is the request context, not the resource\'s. Clear the cache once: old flat-key entries are unreachable.
+- [#218] [Fenom] `{* comment *}` is stripped from Fenom-processed content even when not compiled (the `chunk`/`parseChunk` path no longer leaks it into the page), matching Fenom\'s lexing up to the first `*}`; comments inside MODX tag parameters stay masked for the page pass, and error fallbacks strip them too. Content rendered with Fenom disabled is untouched.
+
+## [3.2.0-pl] - 2026-12-15
+
+### Added
+
+- [#147] [pdoCalendar] New snippet grouping resources into days by event date (`&dateTv` TV or `&dateField`): month, upcoming and range modes, multi-day events via `&endDateTv`, `return=data` for the `[Y-m-d => rows]` tree. Call uncached in month mode (reads `$_GET`).
+- [#146] [pdoRelated] New snippet listing resources sharing TV values with the source (`&id`): one match per shared value (multiselect elements separately), sorted by matches DESC with `sortby` tiebreak; `&byParent` counts a shared parent.
+- [Fenom] New `{cache \'name\' lifetime=N}…{/cache}` block memoizing the Fenom-stage fragment in the MODX cache (literal names; `lifetime=0` never expires; don\'t cache per-user fragments under a shared name).
+- [#30] [pdoPage] Pagination markup gained additive BEM classes next to the legacy ones (deprecated, removed next major); stray space in default `tplPageNextEmpty` fixed.
+- [#15] [pdoPage] New `&limitOnPage`: page size independent of `&limit` and `?limit=` (capped by `&maxLimit`); the inner element still totals unpaged.
+- [pdoFetch] New `supportsCategoryMemberExists()` adapter check for native MiniShop3 categories.
+- [#145] [pdoSeo] New snippet collecting SEO placeholders (title/description/image chains, canonical with `?page=N`, robots, locale, ISO dates, JSON-LD `@graph` or `tplJsonLd`); optionally renders a `<head>` block via `&tplHead`.
+- [#208] [Fenom] Compile/runtime error log entries are searchable one-liners (label, template line, reason) with grouped details; the `{ignore}` hint also fires on JS-style near tokens.
+- [#200] [pdoRelated] New opt-in `&textMode` for textual TVs (`off`, `words`, `stem`): +1 per shared word/stem, `&textMinLength` (default 3) and stop words (built-in + `&textStopWords`) filter tokens; pool capped at 100 longest tokens per TV.
+
+### Fixed
+
+- [#206] [Fenom] `file:` compiled names include the provider root: a new `elementsPath` no longer reuses another root\'s template at equal mtime; invalid compiled files recompile instead of failing to store cache.
+- [#204] [pdoResources] Explicit `&select` with `content` exposes it without `&includeContent=1` (pdoCrumbs/pdoNeighbors internal selects reset it).
+- [#203] [Fenom] The page-level pass no longer consumes `{$...}` inside MODX tag parameters (masked during the pass, restored after; only on the outermost call).
+- [#205] [Fenom] An unwritable compile directory degrades to raw content instead of fataling (logged once per path; previous compile dir kept).
+- [#196] [Fenom] Compile errors degrade to raw content like runtime errors instead of an empty page (not cached; `{ignore}` hint for JS/CSS); both phases catch `\\Throwable`.
+- [#19] [Fenom] `fnmatch` modifier (alias `match`) registered; `T_MATCH` tokenized as a name on PHP 8.
+- [#12] [pdoMenu] Parent weblink `hereClass` also matches by real row id, not only by resolved target.
+- [#17] [Fenom] `$.tpl.name`/`basename` populated for `source()` templates; `{include}` bodies no longer inlined by default.
+- [#54] [Fenom] [pdoArchive] `strftime()` replaced by `CoreTools::formatDateTime()` (`IntlDateFormatter`, `date()` fallback): no deprecations on PHP 8.1+, `H:i` formats now apply.
+- [#98] [Fenom] Template provider uses `config()` instead of the nonexistent `getConfig()` (was fatal with properties).
+- [#66] [pdoSitemap] `return=data` with `forceXML` returns the array instead of printing "Array" and exiting; `pdoSitemapLog` also set in data mode.
+- [#70] [pdoNeighbors] [Fetch] Array `parents` (programmatic calls) normalized instead of a TypeError in `explode()`.
+- [#88] [CoreTools] [Fetch] `checkPermissions()` resolves the class PK via `getPK()` (composite included, fail-closed) and `addSelects()` forces the PK into the selection: PK-less selects no longer leak protected rows.
+- [#90] [Fenom] `{$pdoTools}` template variable is the CoreTools instance again (2.x parity), not the Fenom storage.
+- [#50] [CoreTools] [Fetch] 2.x public access to `$modx/$config/$store/$timings` restored; `getCollection()` reject path sets `pdoTools.log`.
+- [#55] [Fetch] A bare `&tvFilters` value (no operator) expands to a LIKE OR-group over `&includeTVs` TVs instead of matching nothing.
+- [#69] [pdoNeighbors] Explicit `&return` no longer leaks into the internal query (forced `data`); `json` encodes the structure, `sql`/`ids`/`serialize` fall back to chunks.
+- [#87] [Fetch] `getCollection()` honors `pdotools_fetch_class` for plain Fetch (explicit subclass wins; invalid/unset falls back).
+- [#59] [Paginator] `&pageLinkScheme` strip pattern built correctly: links no longer duplicate the page segment.
+- [#44] [CoreTools] Per-call `&elementsPath`/`&cachePath` win over system settings; the shared Fenom provider/compile dir re-syncs on path changes.
+- [#45] [CoreTools] 2.x `<!--pdotools_…-->` nested-chunk comments restored instead of leaking into HTML.
+- [#46] [pdoSitemap] [Fetch] `&searchable` works: the snippet overrides `hideUnsearchable` with matching polarity, Fetch accepts the `showUnsearchable` alias, MenuBuilder honors it.
+- [#47] [pdoUsers] `&class` validated once (modUser or subclass, canonicalized): invalid values warn and fall back to modUser instead of breaking the selection.
+- [#56] [pdoMenu] `isFirst`/`isLast`/`firstClass`/`lastClass` computed relative to the `&offset` starting idx (2.x semantics); numbering unchanged.
+- [#61] [pdoUsers] `&groups`/`&roles` exclusions (`-name`) exclude the users (by id), also for names; exclusion-only sets include users without memberships.
+- [#62] [pdoUsers] Unresolved positive `&users`/`&groups`/`&roles` names warn and force an empty result instead of returning everyone; matching case-insensitive, empty tokens skipped.
+- [#64] [pdoUsers] Plain CSV `&select` applies to user fields; undecodable JSON-like selects warn; resource-only parameters are dropped for modUser with one aggregated warning.
+- [#72] [pdoField] `&ultimate` works without `&top`/`&topLevel` (topmost ancestor; `\'false\'` = off); the lexicon documents the root-ancestor default.
+- [#79] [pdoArchive] `[[+date]]` formats the same normalized timestamp as the year/month tree (epoch bucket for unparsable values) instead of the raw field.
+- [#112] [Fetch/pdoResources] `&first` defines the starting `[[+idx]]` without `&idx` (explicit `&idx` wins, `&offset` adds on top); `tplFirst`/`tplLast` thresholds derive from it.
+- [#117] [pdoPage] Ajax append modes (`button`/`scroll`) prefix later pages with the effective `&outputSeparator` instead of gluing blocks together.
+- [#118] [Fetch] An unknown plain `sortby` field falls back to PK sorting (direction preserved) instead of an SQL error and empty result; expressions and TV sorts untouched.
+- [#126] [pdoMenu] `&return=json|ids|sql|serialize` apply to the built tree (`ids` = flattened preorder, `sql` = unexecuted query); string modes honor `&toPlaceholder`; case-insensitive.
+- [#128] [pdoPage] `&setMeta` link tags emitted without the self-closing slash.
+- [pdoPage] `&setMeta` canonical points at the current page (remaining GET params kept, id/page-var stripped); page 1 keeps the base URL.
+- [#74] [pdoField] TV lookup preserves the exact `&field` case (required on binary collations); resource-column comparison stays case-insensitive.
+- [#129] [Fetch] Array/JSON/string `&where` is kept alongside `&tvFilters` (as its own AND group) instead of being overwritten.
+- [#134] [Fenom] `!`-prefixed `snippet`/`chunk` modifier names warn once per name (Fenom has no deferred execution).
+- [#116] [Fenom] The cached compile path (`useFenomCache`) no longer fatals with undefined `$fenom`.
+- [#48] [properties] Snippet properties aligned with runtime (`showLog`, `setTotal`, `disableMS3`, per-snippet `return` lists, `priorityTV`, `titleOfLinks`, `cacheKey`, `disableModernPagination`); pdoCrumbs stops forwarding `limit`, pdoNeighbors `depth` defaults to 0 and `sortdirTV` to empty; new lexicon keys en/ru/de. Reinstall rewrites properties from `_build`, so manager edits reset on upgrade.
+- [#49] [aliases] Deprecated spellings warn once per process: `return=tpl`→`chunks`, `cache_key`→`cacheKey`, `includeTVList`→`includeTVs`, `tplCategoryFolders`→`tplCategoryFolder`, pdoCrumbs `[[+crumbs]]`→`[[+output]]`, `&maxCrumbs`→`&limit`.
+- [#51] [pdoTitle] Dead `[[+pageCount]]`/`[[%pdopage_from]]` removed from default `tplPages`; an already-set `pageCount` placeholder still passes through.
+- [#52] [pdoArchive] The no-`$this` properties fallback reads pdoArchive\'s own properties (was pdoResources\').
+- [#53] [resolver] `resolve.parser.php` install branch no longer falls through (missing `break`); uninstall guard corrected. Not shipped in the build, no runtime effect yet.
+- [#57] [pdoMenu] `&countChildren` counts descendants at any depth (no 10-level core cap).
+- [#58] [pdoMenu] An empty wrapper class renders no `class=""` in `tplOuter`/`tplInner`.
+- [#60] [pdoCrumbs] The `tplMax` ellipsis threshold compares the rendered crumb count (fires only when the chain is longer than `&limit`).
+- [#63] [Fetch] List-form `&sortby`: field-name lists sort by those fields with `&sortdir`; object lists warn per element instead of TypeError; embedded directions win over `&sortdir`; malformed JSON is treated as one field name.
+- [#65] [pdoUsers] `&toPlaceholder`/`&toSeparatePlaceholders` honored in `return=data` (tag context keeps the "Array" literal).
+- [#67] [pdoNeighbors] `&limit=0` means unlimited on both sides; empty/unset defaults to 1, negatives clamp to 1; loop wrap-around renders once in the prev bucket.
+- [#68] [pdoNeighbors] `&loop` fills the empty side cyclically up to `&limit` from the opposite end (never the resource itself, no duplicates).
+- [#71] [pdoNeighbors] Chunks mode honors `&toPlaceholder` together with `&toSeparatePlaceholders`.
+- [#73] [pdoField] Ultimate mode split: new `&topId` selects and returns the ancestor itself; `&top` is a climb count outside ultimate and a deprecated alias inside it (one-time warning, old child result kept); `&topId` without `&ultimate` is ignored with a warning.
+- [#75] [pdoField] Short class names (`modResource` etc.) canonicalized and matched by last segment: parent climb and TV branches accept short/FQCN/case-variant spellings as in 2.x.
+- [#76] [pdoTitle] Default `tplSearch` uses `[[+query]]`; the query is also passed as legacy `mse2_query`, the page number as `pageVarKey` plus legacy `page`, so existing templates keep working.
+- [#77] [pdoTitle] `&minQuery` counts characters (not bytes); non-string query values are skipped.
+- [#80] [Fetch] `&includeContent=0` hides `content` in rows (still used for weblink resolution). pdoArchive declares it false by default (pass `&includeContent=1`); pdoMenu/pdoCrumbs/pdoNeighbors declare it true.
+- [#82] [bootstrap] The 5 `pdotools_*_class` override settings are registered (en/ru/de descriptions) and validated (subclass or fallback to default instead of fatal).
+- [#83] [CoreTools] `getTime()` is idempotent: totals are computed on a copy; reads never mutate the stored log.
+- [#84] [CoreTools] `addTime()` records an explicit zero delta as `0.0000000` (only `null` means "compute").
+- [#85] [CoreTools] `parseChunk()` renders a chunk whose content is exactly `\'0\'` instead of dumping properties.
+- [#89] [Fetch] TVs named in `&prepareTVs`/`&processTVs` auto-merge into `&includeTVs`; bare `=1` without `includeTVs` is noted in the timings log.
+- [#91] [Parser] FastField `[[#id.field]]` keeps falsy values (field-over-TV priority preserved).
+- [#92] [Fenom] The compile-error dump path in the log reflects the actual cache section (`core/cache/pdotools/error/…`), not the configurable cachePath.
+- [#179] [CoreTools] Non-canonical `(integer)` casts replaced with `(int)` (PHP 8.5 deprecation).
+- [#95] [transport] Settings the code reads but the package never created are registered (`pdotools_cache_path`, `pdotools_fenom_syntax`, `pdotools_file_chunk_extensions`, `pdotools_remove_user_sensitive_data`) with code defaults and en/ru/de descriptions.
+- [#96] [Fenom] An absolute `cachePath` outside the core is used as given (created recursively); relative paths keep under-core resolution.
+- [#97] [Fenom] A missing `elementsPath` directory falls back to `core/cache/` with a once-per-path warning naming both directories.
+- [#160] [pdoResources] `return=data` honors `&toPlaceholder`/`&toSeparatePlaceholders` (set after #80 hiding, before returning the array).
+- [#151] [CoreTools] Per-call `&filterPath` wins over the system setting (including `0`); `@FILE` is confined to `elementsPath` by realpath and refuses escapes like missing files; documented in the setting lexicon.
+- [#99] [CoreTools] `@FILE` content `\'0\'`/empty loads as an element (`!== false` check).
+- [#100] [CoreTools] An empty element name returns `false` without warnings (strict `=== \'\'`); `\'0\'` survives.
+- [#102] [RequestSanitizer] Unknown `pdotools_sanitize_request` sources warn once per source per process (supported: `get`/`post`/`cookie`); names trimmed and lowercased.
+
+### Changed
+
+- [Fenom] Upgraded to Fenom 3.1.1 (**PHP 8.2+ required**, PHPUnit 10): typed `setCompileDir()`/provider signatures (custom subclasses overriding untyped ones need updating), snippet-as-modifier fallback via `getModifier()`, shared `ElementProvider` with stable mtimes, `useFenomCache` drives native file-cache options only.
+- [#78] [pdoArchive] [pdoResources] [pdoUsers] `&totalVar` confirmed opt-in via `&setTotal` (default false, unchanged behavior); the lexicon states this explicitly.
+- [pdoFetch] Extra MiniShop3 categories are matched with `EXISTS`/`NOT EXISTS` instead of loading every product id into PHP (product classes only).
+- [pdoFetch] `parents_out` excludes products linked to excluded extra categories (exclusion wins over inclusion).
+- [pdoFetch] `&setTotal` counts via a derived-table `SELECT COUNT(*)` instead of `SQL_CALC_FOUND_ROWS`/`FOUND_ROWS()` (removed in MySQL 8.4); unmappable select expressions make the total unavailable with a log line.
+- [#315] [pdoPage] jQuery frontends replaced by one vanilla `pdopage.js`; the `pdopage_load` event replaced by `CustomEvent pdopage:load` (legacy trigger shim only when jQuery is present).
+- [#315] [pdoPage] `pdoPage.Hash` kept for custom `frontend_init_js`/filters.
+- [#315] [pdoPage] Sticky pagination via CSS `position: sticky` (may not stick under `overflow: hidden` ancestors).
+
+### Removed
+
+- [#315] [pdoPage] `jquery.pdopage.js` and `jquery.sticky.js` removed (jQuery dependency dropped).
+
+## [3.1.1-pl] - 2026-12-07
+
+### Security
+
+- [Fenom] Request accessors ($.get, $.post, $.request, $.cookie, $.server, $.files) encode "{", "}", "[[", "]]" as HTML entities with `pdotools_fenom_safe_input` on (default), so request data cannot run as Fenom or MODX code.
+- [Plugin] With "Use Fenom for pages" enabled, strip "{" and "}" from GET variables on front-end requests (`pdotools_sanitize_request`, `pdotools_sanitize_skip_keys`).
+- [pdoFetch] Reject subqueries in `select` and `groupby` unless `pdotools_allow_subqueries` is enabled, reject tables of `pdotools_denied_classes`, and do not select sensitive modUser/modUserProfile columns by default.
+
+### Changed
+
+- [Build] Clear compiled Fenom templates on install and upgrade.
+
+## [3.1.0-pl] - 2026-09-02
+
+### Added
+
+- PHPUnit 9.6 (Unit + Integration) and GitHub Actions on PHP 8.1–8.4.
+- Codecov PR comments in informational mode, matching MODX Revolution.
+- [pdoTools3#11] [pdoMenu/pdoPage/pdoCrumbs] Row placeholders: isFirst, isLast, isActive; menu also hasChildren/hasChilds, isHere, isStart, isCategory, isInner; page isSkip; crumbs isHome. Existing tpl* chunks still apply.
+- [#306] [pdoMenu] "children" placeholder in tplInner.
+- [#355] [Fenom] Type cast modifiers: boolval, doubleval, floatval, intval, strval.
+- [#358] [pdoTools] System setting `pdotools_cache_path` for cachePath.
+- [#392] [pdoPage] Snippet properties as placeholders in pagination templates.
+- GitHub Actions release workflow for 3.x transport packages.
+- [pdoTools3#21] [Fenom] Compile and runtime errors name the element or resource, with source excerpt and cache path; the cache key stays the content hash.
+
+### Changed
+
+- PHP requirement is 8.1+.
+- [#356] [Fenom] array_merge modifier enabled by default.
+- [Fenom] Skip json_decode() when pdotools_fenom_options is empty (PHP 8.3).
+- [pdoTools3#9] [pdoFetch] Extra categories use MiniShop3 (`MiniShop3\\Model\\msCategoryMember`).
+- [#377] [pdoPage] AJAX requests set MODX_CONNECTOR_INCLUDED.
+
+### Removed
+
+- [pdoTools3#9] [pdoFetch] miniShop2 class names and `&disableMS2` removed. Use `&disableMS3` to skip extra categories.
+
+### Fixed
+
+- Release transport package excludes pdoTools and Fenom test trees.
+- Skip package vendor autoload when pdoTools classes are already loaded (PHPUnit + live MODX).
+- [#302] [pdoPage] button ajaxMode: hide more when there are no results; restore it in force mode.
+- [#305] [pdoMenu] Notices on missing class_key and content for weblinks.
+- [#349] [pdoTools] Cast config offset to int for PHP 8.
+- [#351] [pdoPage] Undefined variable $showLog.
+- [pdoTools3#16] [pdoCrumbs] [] on string &parents when showHome is enabled.
+- [#384] [pdoFetch] Warning when preparing where/having for the log message.
+- [#384] [pdoPage] Page compare too strict (int vs float from ceil).
+- [pdoTools3#24] [pdoTools] Snippet result cache keys include the current context.
+
+## [3.0.3-pl2] - 2026-06-23
+
+### Added
+
+- Vendor directory.
+
+## [3.0.2-pl] - 2023-04-11
+
+### Added
+
+- File snippet support in the pdoPage class.
+
+### Security
+
+- Security fix for the pdoPage snippet.
+
+## [3.0.1-pl] - 2022-08-01
+
+### Added
+
+- Aliases "pdoTools" and "pdoFetch" for the service container.
+
+### Fixed
+
+- [#318] Incorrect next/prev canonical URLs.
+- [#331] Bug in the Fenom parser.
+- [#347] Bug when clearing cache.
+
+## [3.0.0-pl] - 2022-07-25
+
+### Changed
+
+- [#326] Simple class name replaced with FQN.
+- [#332] `$_SERVER[\'DOCUMENT_ROOT\']` replaced with dirname() in connector.php.
+
+### Fixed
+
+- [#322] Bug in App::makeUrl.
+- [#327] pdoNeighbors snippet malfunction.
+- [#334] Inaccessible Fetch::config property.
+- [#335] prepareTVs and processTVs parameters of pdoTools snippets.
+- [#336] Fatal error in connector.php.
+- [#338] Typo in the connector ($this on $modx).
+- [#341] Fatal error caused by loop.
+- [#343] TV check before adding to the query.
+
+## [3.0.0-beta] - 2021-12-06
+
+### Added
+
+- System setting "pdotools_filter_path".
+
+### Changed
+
+- Requires MODX 3.
+- Requires PHP 7.2+.
+- Refactored to PSR-4 autoload.
+- [#316] pdoTools snippet logs are stored in the corresponding placeholder.
+
+### Removed
+
+- [#303] Anchor links in skip/empty templates.
+- "nestedChunkPrefix" parameter.
+- System settings "pdoTools.class", "pdotools_class_path", "pdoFetch.class" and "pdofetch_class_path".
+- "setOption" Fenom modifier.
+- Snippet parameters "tplPath" and "elementsPath".
+
+Older 1.x and 2.x releases: see `changelog-archive.txt`.
+',
+    'license' => ' The MIT License (MIT)
+
+Copyright © 2021 MODX RSC (Russian Speaking Community)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+',
+    'readme' => '--------------------
+pdoTools
+--------------------
+Author: Vasiliy Naumkin <bezumkin@yandex.ru>
+--------------------
+
+Small library for creating fast snippets for MODX Revolution that works through PDO.
+
+Required by Tickets and MiniShop3.
+
+Main features
+- Builds queries with xPDO.
+- Retrieve results with PDO.
+- Improved pdoTools::getChunk() function, that processing placeholders faster, than original modX::getChunk().
+
+pdoTools snippets will work so faster, than more fields you will retrieve from database at one query.
+
+--------------------
+Feel free to suggest ideas/improvements/bugs on GitHub:
+http://github.com/modx-pro/pdoTools/issues
+',
+    'requires' => 
+    array (
+      'php' => '>=8.2.0',
+      'modx' => '>=3.0.0-beta',
+    ),
+  ),
+  'manifest-vehicles' => 
+  array (
+    0 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modNamespace',
+      'guid' => 'cc4fbd259b1415848808f22c04f298e8',
+      'native_key' => 'pdotools',
+      'filename' => 'MODX/Revolution/modNamespace/9ddb92cc5155c7912597e3880cb5e549.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    1 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modCategory',
+      'guid' => '888287a7c48f14db83c467a2dcce9a8b',
+      'native_key' => 1,
+      'filename' => 'MODX/Revolution/modCategory/b6521b9c3473ddc0674cb97a4bec41bc.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    2 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '0767257b8fdc004de73a1d93e62170c4',
+      'native_key' => 'pdotools_fenom_default',
+      'filename' => 'MODX/Revolution/modSystemSetting/0568cb008d6e3558863406cc9684426a.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    3 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'db39bce9eb721971c5cb3afdd4f1562a',
+      'native_key' => 'pdotools_fenom_parser',
+      'filename' => 'MODX/Revolution/modSystemSetting/3f5620aebabe75e19f1aed8f3582731e.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    4 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '5e7a7fbda45c0195cd0f2c3cc7ffec47',
+      'native_key' => 'pdotools_fenom_php',
+      'filename' => 'MODX/Revolution/modSystemSetting/06504dded0f6d039adc4c6209e655210.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    5 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '733deeda8e73226768d47f7a13f1bea3',
+      'native_key' => 'pdotools_fenom_modx',
+      'filename' => 'MODX/Revolution/modSystemSetting/dfdeb9b63b8be17cd48365c7b9a37379.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    6 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '35966da0438246738e63bb57a900f2e9',
+      'native_key' => 'pdotools_fenom_options',
+      'filename' => 'MODX/Revolution/modSystemSetting/15ea7dd6c07340b6a1c432aa2bcc0973.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    7 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '79e0e3ed0bf1125a93d6082fd7e55eb0',
+      'native_key' => 'pdotools_fenom_safe_input',
+      'filename' => 'MODX/Revolution/modSystemSetting/d588b0146ec684ed05d362c270ee4d15.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    8 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '4e81d06c07a7e99829b021fc59c5b7ce',
+      'native_key' => 'pdotools_sanitize_request',
+      'filename' => 'MODX/Revolution/modSystemSetting/f81262a9ac70cf477a02db087c4e98e0.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    9 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'cae174a3eafde3afa32fa6b39b0eca06',
+      'native_key' => 'pdotools_sanitize_skip_keys',
+      'filename' => 'MODX/Revolution/modSystemSetting/e764c244571251edf73cb127423a578d.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    10 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'e99a4311a60206254d8e81c972f08885',
+      'native_key' => 'pdotools_allow_subqueries',
+      'filename' => 'MODX/Revolution/modSystemSetting/8e26c374fd0ddc0bb5ce36fec5e0c662.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    11 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'ab10f68b937609b617fe99479fbac6f5',
+      'native_key' => 'pdotools_denied_classes',
+      'filename' => 'MODX/Revolution/modSystemSetting/fd945b4941aa1f04fd7b8c44c57dff47.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    12 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'd41fc84dc3d9917f61a6ed6b48737b9d',
+      'native_key' => 'pdotools_fenom_cache',
+      'filename' => 'MODX/Revolution/modSystemSetting/11e843b9b5ed4a4e06a68a672eb2468f.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    13 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '1ba0cd3aaf190f508de5c40fea95be86',
+      'native_key' => 'pdotools_fenom_save_on_errors',
+      'filename' => 'MODX/Revolution/modSystemSetting/4f6ab76ca16c234ce2e870db3bdd21dc.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    14 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'cc64bba0a4356d4155ba4824ad8e24c4',
+      'native_key' => 'pdotools_elements_path',
+      'filename' => 'MODX/Revolution/modSystemSetting/c87f1ff07debfad01edba1a8e7110063.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    15 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'bae8f61f160d00ead51e400fe4babf39',
+      'native_key' => 'pdotools_filter_path',
+      'filename' => 'MODX/Revolution/modSystemSetting/dd7ffbc95684d6c8186af41fe2213c8c.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    16 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '15238684850a48dba8a017c8cafef830',
+      'native_key' => 'pdotools_cache_path',
+      'filename' => 'MODX/Revolution/modSystemSetting/ee45f88028654fe8cc51942ea9dbb68b.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    17 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'dbfbb16f6217105cadaf8f07820a0463',
+      'native_key' => 'pdotools_fenom_syntax',
+      'filename' => 'MODX/Revolution/modSystemSetting/d652f5d294cecdd6541be8167f7161f4.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    18 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'bbc20eb7c03e053ceeb28f1d83215cb5',
+      'native_key' => 'pdotools_file_chunk_extensions',
+      'filename' => 'MODX/Revolution/modSystemSetting/d3a15222a99cf5970027e43784df1fb3.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    19 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '40fdcc3f697e4f9e7c4a72984363c9a2',
+      'native_key' => 'pdotools_remove_user_sensitive_data',
+      'filename' => 'MODX/Revolution/modSystemSetting/714c9bd7ea17608555126c5cf330666f.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    20 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'ee58e4f99640b9abcd989f6863499797',
+      'native_key' => 'pdotools_pdotools_class',
+      'filename' => 'MODX/Revolution/modSystemSetting/745947778775684dc4258760376fd2c6.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    21 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => '2b32cc25160750ee923b9247129eb340',
+      'native_key' => 'pdotools_fetch_class',
+      'filename' => 'MODX/Revolution/modSystemSetting/fab5e8c05b5ae189cdef419dd19c5784.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    22 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'd785ebcc2aae684102f743715deb2719',
+      'native_key' => 'pdotools_paginator_class',
+      'filename' => 'MODX/Revolution/modSystemSetting/e4b61931ae9db894e30edde385d017ca.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    23 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'baa825e6426f3ecc7b6c3957f8026753',
+      'native_key' => 'pdotools_menubuilder_class',
+      'filename' => 'MODX/Revolution/modSystemSetting/6d108ffa104488f913e2e834a6b305af.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    24 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modSystemSetting',
+      'guid' => 'd154fe3780302483c89e97a19aab5e2e',
+      'native_key' => 'pdotools_fenom_class',
+      'filename' => 'MODX/Revolution/modSystemSetting/fe26ae7cc9b68c21ccbfc51357fe3d9b.vehicle',
+      'namespace' => 'pdotools',
+    ),
+    25 => 
+    array (
+      'vehicle_package' => '',
+      'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+      'class' => 'MODX\\Revolution\\modEvent',
+      'guid' => '9082870dedd0468badf8229b43ed35c3',
+      'native_key' => 'pdoToolsOnFenomInit',
+      'filename' => 'MODX/Revolution/modEvent/48a08fc57706a560ed28f257cf11a8c2.vehicle',
+      'namespace' => 'pdotools',
+    ),
+  ),
+);

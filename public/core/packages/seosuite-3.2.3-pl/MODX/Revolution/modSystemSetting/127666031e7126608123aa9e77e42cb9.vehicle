@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '83dd30e067a847e121defcf78f3d87b8',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '127666031e7126608123aa9e77e42cb9',
+  'native_key' => 'seosuite.user_name',
+  'object' => '{"key":"seosuite.user_name","value":"","xtype":"textfield","namespace":"seosuite","area":"seosuite","editedon":null}',
+);

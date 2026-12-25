@@ -1,0 +1,12 @@
+<?php return array (
+  'class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'formit-5.2.5-pl/xPDO/Transport/xPDOScriptVehicle/9e80f1d146cd5794f6149df752e5ec09.setupoptions.resolver.script',
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'guid' => '36ccdfc8d7933381f110a38da1283491',
+  'package' => '',
+  'signature' => '9e80f1d146cd5794f6149df752e5ec09',
+  'native_key' => '36ccdfc8d7933381f110a38da1283491',
+);

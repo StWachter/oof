@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'bffadd8c870c4b9e7cd9139c62d33755',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '0b8b61e04768d2b0c0d1d31eeedd08f9',
+  'native_key' => 'babel.syncTvs',
+  'object' => '{"key":"babel.syncTvs","value":"","xtype":"textfield","namespace":"babel","area":"system","editedon":null}',
+);

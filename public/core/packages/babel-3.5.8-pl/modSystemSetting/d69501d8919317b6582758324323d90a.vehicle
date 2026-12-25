@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'dee573d362fea543609489d8e302910f',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'd69501d8919317b6582758324323d90a',
+  'native_key' => 'babel.displayText',
+  'object' => '{"key":"babel.displayText","value":"language","xtype":"textfield","namespace":"babel","area":"system","editedon":null}',
+);

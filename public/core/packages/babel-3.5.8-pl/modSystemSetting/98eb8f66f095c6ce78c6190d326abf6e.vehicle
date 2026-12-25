@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '5d89aaaee5462acba1c8601b897c871b',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '98eb8f66f095c6ce78c6190d326abf6e',
+  'native_key' => 'babel.displayChunk',
+  'object' => '{"key":"babel.displayChunk","value":"tplBabelContextMenu","xtype":"textfield","namespace":"babel","area":"system","editedon":null}',
+);

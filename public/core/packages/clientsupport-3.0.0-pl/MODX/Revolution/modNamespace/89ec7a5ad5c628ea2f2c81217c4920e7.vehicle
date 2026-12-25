@@ -1,0 +1,45 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => true,
+  'update_object' => true,
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"clientsupport"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"clientsupport"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7.gpm.resolve.bootstrap.resolver","name":"gpm.resolve.bootstrap"}',
+    ),
+    3 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7\\/3\\/","target":"return MODX_CORE_PATH . \'components\\/clientsupport\\/docs\\/\';","name":"README.md"}',
+    ),
+    4 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7\\/4\\/","target":"return MODX_CORE_PATH . \'components\\/clientsupport\\/docs\\/\';","name":"LICENSE.md"}',
+    ),
+    5 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modNamespace\\/89ec7a5ad5c628ea2f2c81217c4920e7\\/5\\/","target":"return MODX_CORE_PATH . \'components\\/clientsupport\\/docs\\/\';","name":"CHANGELOG.md"}',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '142c0fc7e7653c02face5f53c5feced3',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modNamespace',
+  'signature' => '89ec7a5ad5c628ea2f2c81217c4920e7',
+  'native_key' => 'clientsupport',
+  'object' => '{"name":"clientsupport","path":"{core_path}components\\/clientsupport\\/","assets_path":"{assets_path}components\\/clientsupport\\/"}',
+);

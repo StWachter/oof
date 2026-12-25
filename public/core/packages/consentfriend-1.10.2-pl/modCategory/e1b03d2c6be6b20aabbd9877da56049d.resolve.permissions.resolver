@@ -1,0 +1,246 @@
+<?php
+/**
+ * Resolve access permissions
+ *
+ * @package consentfriend
+ * @subpackage build
+ *
+ * @var array $options
+ * @var xPDOTransport $transport
+ */
+
+$accessTemplate = [
+    'name' => 'ConsentFriendTemplate',
+    'description' => 'ConsentFriend Policy Template with all attributes.',
+    'lexicon' => $options['namespace'] . ':permissions',
+    'template_group' => '1',
+    'permissions' => [
+        'consentfriend_manage', // modx->lexicon('consentfriend.permission.consentfriend_manage_desc');
+        'consentfriend_settings', // modx->lexicon('consentfriend.permission.consentfriend_settings_desc');
+    ]
+];
+
+/**
+ * The permission values of the access policies. A permission that is missing in an
+ * existing policy is added with this value, an existing value is not changed. So the
+ * consentfriend_settings permission is not granted by an upgrade of the ConsentFriend policy.
+ */
+$accessPolicies = [
+    [
+        'name' => 'ConsentFriend',
+        'description' => 'ConsentFriend Access Policy to manage the services, purposes and contexts.',
+        'lexicon' => $options['namespace'] . ':permissions',
+        'permissions' => [
+            'consentfriend_manage' => true,
+            'consentfriend_settings' => false,
+        ]
+    ],
+    [
+        'name' => 'ConsentFriend Admin',
+        'description' => 'ConsentFriend Access Policy to manage the services, purposes, contexts and the ConsentFriend system settings.',
+        'lexicon' => $options['namespace'] . ':permissions',
+        'permissions' => [
+            'consentfriend_manage' => true,
+            'consentfriend_settings' => true,
+        ]
+    ]
+];
+
+/**
+ * The access policy, that is assigned to the Administrator user group in the mgr context,
+ * so the non-sudo administrators can still manage ConsentFriend after the upgrade.
+ */
+$administratorPolicy = 'ConsentFriend Admin';
+
+if (!function_exists('consentfriend_createAccessPolicyTemplate')) {
+    /**
+     * Create or update the access policy template and its permissions.
+     *
+     * @param modX $modx
+     * @param array $template
+     * @return modAccessPolicyTemplate|null
+     */
+    function consentfriend_createAccessPolicyTemplate($modx, $template)
+    {
+        /** @var modAccessPolicyTemplate $accessPolicyTemplate */
+        if (!$accessPolicyTemplate = $modx->getObject('modAccessPolicyTemplate', [
+            'name' => $template['name']
+        ])) {
+            $accessPolicyTemplate = $modx->newObject('modAccessPolicyTemplate');
+            $accessPolicyTemplate->fromArray([
+                'name' => $template['name'],
+                'description' => $template['description'],
+                'lexicon' => $template['lexicon'],
+                'template_group' => $template['template_group']
+            ]);
+            if (!$accessPolicyTemplate->save()) {
+                $modx->log(xPDO::LOG_LEVEL_ERROR, 'Access Policy Template "' . $template['name'] . '" could not be created.');
+                return null;
+            }
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy Template "' . $template['name'] . '" created.');
+        }
+
+        foreach ($template['permissions'] as $permission) {
+            /** @var modAccessPermission $accessPermission */
+            if (!$accessPermission = $modx->getObject('modAccessPermission', [
+                'name' => $permission,
+                'template' => $accessPolicyTemplate->get('id')
+            ])) {
+                $accessPermission = $modx->newObject('modAccessPermission');
+                $accessPermission->fromArray([
+                    'name' => $permission,
+                    'value' => '1'
+                ]);
+                $accessPermission->addOne($accessPolicyTemplate, 'Template');
+                $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Permission "' . $permission . '" created.');
+            } else {
+                $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Permission "' . $permission . '" updated.');
+            }
+            $accessPermission->set('description', 'consentfriend.permission.' . $permission . '_desc');
+            $accessPermission->save();
+        }
+
+        return $accessPolicyTemplate;
+    }
+}
+
+if (!function_exists('consentfriend_createAccessPolicy')) {
+    /**
+     * Create or update an access policy. Existing permission values are not changed.
+     *
+     * @param modX $modx
+     * @param modAccessPolicyTemplate $accessPolicyTemplate
+     * @param array $policy
+     * @return bool
+     */
+    function consentfriend_createAccessPolicy($modx, $accessPolicyTemplate, $policy)
+    {
+        /** @var modAccessPolicy $accessPolicy */
+        if (!$accessPolicy = $modx->getObject('modAccessPolicy', [
+            'name' => $policy['name']
+        ])) {
+            $accessPolicy = $modx->newObject('modAccessPolicy');
+            $accessPolicy->fromArray([
+                'name' => $policy['name'],
+                'description' => $policy['description'],
+                'data' => $policy['permissions'],
+                'lexicon' => $policy['lexicon']
+            ]);
+            $accessPolicy->addOne($accessPolicyTemplate, 'Template');
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy "' . $policy['name'] . '" created.');
+        } else {
+            $data = $accessPolicy->get('data');
+            $data = is_array($data) ? $data : [];
+            $accessPolicy->set('data', array_merge($policy['permissions'], $data));
+            $accessPolicy->set('description', $policy['description']);
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy "' . $policy['name'] . '" updated.');
+        }
+        return $accessPolicy->save();
+    }
+}
+
+if (!function_exists('consentfriend_assignAdministratorPolicy')) {
+    /**
+     * Assign the access policy to the Administrator user group in the mgr context, if it is not assigned.
+     *
+     * @param modX $modx
+     * @param string $policyName
+     * @return bool
+     */
+    function consentfriend_assignAdministratorPolicy($modx, $policyName)
+    {
+        /** @var modUserGroup $userGroup */
+        $userGroup = $modx->getObject('modUserGroup', ['name' => 'Administrator']);
+        /** @var modAccessPolicy $accessPolicy */
+        $accessPolicy = $modx->getObject('modAccessPolicy', ['name' => $policyName]);
+        if (!$userGroup || !$accessPolicy) {
+            $modx->log(xPDO::LOG_LEVEL_WARN, 'The Access Policy "' . $policyName . '" could not be assigned to the Administrator user group. Please assign it manually.');
+            return true;
+        }
+        $acl = [
+            'target' => 'mgr',
+            // MODX 3 stores the namespaced class name of the user group
+            'principal_class' => class_exists('MODX\Revolution\modUserGroup') ? 'MODX\Revolution\modUserGroup' : 'modUserGroup',
+            'principal' => $userGroup->get('id'),
+            'policy' => $accessPolicy->get('id'),
+        ];
+        if ($modx->getCount('modAccessContext', $acl)) {
+            return true;
+        }
+        /** @var modAccessContext $accessContext */
+        $accessContext = $modx->newObject('modAccessContext');
+        $accessContext->fromArray(array_merge($acl, [
+            'authority' => 9999,
+        ]));
+        if (!$accessContext->save()) {
+            $modx->log(xPDO::LOG_LEVEL_ERROR, 'The Access Policy "' . $policyName . '" could not be assigned to the Administrator user group.');
+            return false;
+        }
+        $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy "' . $policyName . '" assigned to the Administrator user group in the mgr context.');
+        return true;
+    }
+}
+
+if (!function_exists('consentfriend_removeAccessPolicies')) {
+    /**
+     * Remove the access policies with their context access entries, the access policy template and its permissions.
+     *
+     * @param modX $modx
+     * @param array $template
+     * @param array $policies
+     * @return bool
+     */
+    function consentfriend_removeAccessPolicies($modx, $template, $policies)
+    {
+        foreach ($policies as $policy) {
+            /** @var modAccessPolicy $accessPolicy */
+            if ($accessPolicy = $modx->getObject('modAccessPolicy', ['name' => $policy['name']])) {
+                $modx->removeCollection('modAccessContext', ['policy' => $accessPolicy->get('id')]);
+                $accessPolicy->remove();
+                $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy "' . $policy['name'] . '" removed.');
+            }
+        }
+        /** @var modAccessPolicyTemplate $accessPolicyTemplate */
+        if ($accessPolicyTemplate = $modx->getObject('modAccessPolicyTemplate', ['name' => $template['name']])) {
+            foreach ($template['permissions'] as $permission) {
+                /** @var modAccessPermission $accessPermission */
+                if ($accessPermission = $modx->getObject('modAccessPermission', [
+                    'name' => $permission,
+                    'template' => $accessPolicyTemplate->get('id')
+                ])) {
+                    $accessPermission->remove();
+                    $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Permission "' . $permission . '" removed.');
+                }
+            }
+            $accessPolicyTemplate->remove();
+            $modx->log(xPDO::LOG_LEVEL_INFO, 'Access Policy Template "' . $template['name'] . '" removed.');
+        }
+        return true;
+    }
+}
+
+/** @var modX $modx */
+$modx = $transport->xpdo;
+
+$success = true;
+
+switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+    case xPDOTransport::ACTION_INSTALL:
+    case xPDOTransport::ACTION_UPGRADE:
+        $accessPolicyTemplate = consentfriend_createAccessPolicyTemplate($modx, $accessTemplate);
+        if (!$accessPolicyTemplate) {
+            $success = false;
+            break;
+        }
+        foreach ($accessPolicies as $accessPolicy) {
+            $success = consentfriend_createAccessPolicy($modx, $accessPolicyTemplate, $accessPolicy) && $success;
+        }
+        $success = consentfriend_assignAdministratorPolicy($modx, $administratorPolicy) && $success;
+        $modx->cacheManager->flushPermissions();
+        break;
+    case xPDOTransport::ACTION_UNINSTALL:
+        $success = consentfriend_removeAccessPolicies($modx, $accessTemplate, $accessPolicies);
+        $modx->cacheManager->flushPermissions();
+        break;
+}
+return $success;

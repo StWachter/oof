@@ -1,0 +1,16 @@
+id: 34
+name: collageTpl
+description: 'Design Pop: Polaroid in der Collage auf der Startseite (die ersten 4 Projekte aus Work).'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+<a class="collage__item collage__item--[[+idx]] rv-fly[[+idx]]" href="[[~[[+id]]]]">
+    <span class="a-f[[+idx]]" style="display:block">
+        <span class="polaroid" style="background:var(--[[+productOverlayColor:default=`color2`]])">
+            <img class="polaroid__img" src="[[+portfolioImage:pThumb=`w=600&f=webp`]]" width="600" height="750" alt="[[+pagetitle:htmlent]]" loading="lazy" decoding="async">
+            <span class="polaroid__cap">[[+pagetitle]]</span>
+        </span>
+    </span>
+</a>

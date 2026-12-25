@@ -1,51 +1,42 @@
 id: 8
 source: 2
 name: header
-description: ''
+description: 'Design Pop: Kopfzeile (Startseite, Navigation aus dem Menü, Sprachen, Warenkorb, Menü-Knopf mobil). Ohne Logo.'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-<!-- header js-header -->
-<header class="header  [[*template:is=`1`:then=`header--landing`]] [[*template:is=`3`:then=`header--relative`]]" id="top">
-    <div class="container">
-        <div class="header__inner">
-            [[*template:is=`1`:then=``:else=`
-                [[*template:in=`4,7`:then=`
-                <a href="[[~[[*parent]]]]" class="js-back">
-                    <svg class="header__back"><use xlink:href="[[checksumFile? &file=`img/sprite.svg#arrow-left`]]"></use></svg>
-                </a>
-                `:else=`
-                <a href="[[~[[++site_start]]]]">
-                    <img src="[[++checksumfile.assets_path]]img/logo-font-small.png" alt="Logo" class="header__logo">
-                </a>
-                `]]
-            `]]
-            <div class="header__right">
-                <div class="header__language">
-                    <ul>
-                        [[BabelLinks?
-                            &tpl=`languageTpl`
-                            &showCurrent=`1`
-                            &includeUnlinked=`1`
-                        ]]
-                    </ul>
-                </div>
-
-                <a href="http://shop.ohofi.de/cart?language=[[++cultureKey]]">
-                    <div class="header__number">[[!+easycart.total_quantity]]</div>
-                    <svg class="header__cart"><use xlink:href="[[checksumFile? &file=`img/sprite.svg#cart`]]"></use></svg>
-                </a>
-                <div class="header__navBars js-nav-mobile-button">
-                    <span class="top"></span>
-                    <span class="middle"></span>
-                    <span class="bottom"></span>
-                </div>
-                <div class="navMobile__splash js-nav-splash"></div>
+<div class="head js-head">
+    <header class="head__inner">
+        <a class="circle" href="[[~[[++site_start]]]]" aria-label="[[%oo.home]]"[[*id:is=`[[++site_start]]`:then=` aria-current="page"`]]>[[popIcon? &i=`home` &size=`24`]]</a>
+        <nav class="nav" aria-label="[[%oo.nav.main]]">
+            [[pdoMenu?
+                &parents=`0`
+                &level=`1`
+                &resources=`-[[++site_start]]`
+                &tplOuter=`@INLINE [[+wrapper]]`
+                &tpl=`@INLINE <a class="pill [[+classnames]]" href="[[+link]]" [[+attributes]]>[[+menutitle]]</a>`
+                &tplHere=`@INLINE <a class="pill" href="[[+link]]" aria-current="page" [[+attributes]]>[[+menutitle]]</a>`
+                &firstClass=``
+                &lastClass=``
+                &hereClass=``
+                &activeClass=`is-active`
+            ]]
+        </nav>
+        <div class="head__tools">
+            <div class="lang" role="group" aria-label="[[%oo.nav.lang]]">
+                [[BabelLinks?
+                    &tpl=`languageTpl`
+                    &showCurrent=`1`
+                    &includeUnlinked=`1`
+                ]]
             </div>
+            <a class="circle circle--orange" href="https://shop.ohofi.de/cart?language=[[++cultureKey]]" aria-label="[[%oo.cart]]: [[!+easycart.total_quantity:default=`0`]] [[%oo.cart.items]]">
+                [[popIcon? &i=`cart` &size=`24`]]
+                <span class="circle__count" aria-hidden="true">[[!+easycart.total_quantity:default=`0`]]</span>
+            </a>
+            <button class="circle menu-btn js-menu-open" type="button" aria-label="[[%oo.menu.open]]" aria-expanded="false" aria-controls="menu">[[popIcon? &i=`menu` &size=`24`]]</button>
         </div>
-    </div>
-</header>
-
-[[$navigation]]
+    </header>
+</div>

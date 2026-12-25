@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'ace',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'fec69fcd882fccd12df443c3579d9ce8',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '0204d65709a68f92c5d1b754be5ca067',
+  'native_key' => 'ace.draft_restore',
+  'object' => '{"key":"ace.draft_restore","value":"0","xtype":"combo-boolean","namespace":"ace","area":"general","editedon":null}',
+);

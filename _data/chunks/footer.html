@@ -1,75 +1,35 @@
 id: 9
 source: 2
 name: footer
-description: ''
+description: 'Design Pop: schließt <main>, Fußzeile mit Widerrufsbutton (§ 356a BGB), Rechtstexten, Cookies, Instagram.'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-        <div id="popup" style="
-          position:fixed;
-          inset:0;
-          margin: 40px;
-          color: #fff;
-          display:none;
-          align-items:center;
-          justify-content:center;
-          z-index:9999;
-        ">
-          <div style="
-          
-                    background:#603cac;
-
-            padding:20px;
-            max-width:700px;
-            text-align:center;
-            font-size:24px;
-          ">
-            <p>
-                [[*context_key:is=`en`:then=`
-                I now ship regularly only once a week, usually on Fridays. If it’s urgent and you need your order sooner, feel free to email me at hej@ohofi.de
-                `:else=`
-                Achtung: ich versende regulär nur noch 1x pro Woche, meistens freitags. Wenn es eilt und du deine Bestellung schneller benötigst, schreib mir gerne eine Email an hej@ohofi.de
-                `]]
-            </p>
-            <button class="button" style="color:#000;" onclick="closePopup()">OK</button>
-          </div>
-        </div>
-        
-        <script>
-            (function () {
-              if (document.cookie.indexOf('popupShown=1') !== -1) return;
-            
-              document.getElementById('popup').style.display = 'flex';
-              document.cookie = 'popupShown=1; path=/; SameSite=Lax';
-            })();
-            
-            function closePopup() {
-              document.getElementById('popup').style.display = 'none';
-            }
-        </script>
-
-
-
-<!-- footer -->
-<footer class="footer [[+footerClass]]">
-    <div class="container">
-        <div class="footer__inner">
-            <nav class="footer__nav">
-                <ul>
-                    <li>&copy; [[!copyrightYear]] Sophie Kuhn</li>
-                    [[pdoMenu?
-                        &tplOuter=`@INLINE [[+wrapper]]`
-                        &parents=`0`
-                        &level=`1`
-                        &resources=`[[++sites_footer]]`
-                        &showHidden=`1`
-                    ]]
-                    <li><a style="cursor:pointer" onclick="klaro.show();return false;">Cookies</a></li>
-                </ul>
+    </main>
+    <footer class="foot">
+        [[$popStar? &c=`#ced34c` &s=`46` &a=`tw2` &flat=`1` &pos=`right:8%;top:36px`]]
+        <div class="wrap foot__grid">
+            <div class="foot__brand">
+                <p class="foot__name rv-pop">Sophie Kuhn</p>
+                <p>&copy; [[!copyrightYear]] Sophie Kuhn</p>
+                <a class="revoke-btn" href="[[~[[++site_revocation]]]]">[[popIcon? &i=`revoke` &size=`20`]][[%oo.revoke]]</a>
+            </div>
+            <nav class="foot__nav" aria-label="[[%oo.nav.legal]]">
+                [[pdoMenu?
+                    &parents=`0`
+                    &level=`1`
+                    &resources=`[[++sites_footer]]`
+                    &showHidden=`1`
+                    &tplOuter=`@INLINE [[+wrapper]]`
+                    &tpl=`@INLINE <a href="[[+link]]">[[+menutitle]]</a>`
+                    &tplHere=`@INLINE <a href="[[+link]]" aria-current="page">[[+menutitle]]</a>`
+                ]]
+                <a href="[[~[[++site_guarantee]]]]">[[%oo.guarantee]]</a>
+                <a href="[[~[[++site_freebies]]]]">[[%oo.freebies]]</a>
+                <button type="button" class="js-cookies">[[%oo.cookies]]</button>
+                <a href="https://www.instagram.com/oh.ofi/" target="_blank" rel="noopener">Instagram <span class="visually-hidden">[[%oo.newtab]]</span></a>
             </nav>
-            <a href="https://www.instagram.com/oh.ofi/" target="_blank">Instagram</a>
         </div>
-    </div>
-</footer>
+    </footer>

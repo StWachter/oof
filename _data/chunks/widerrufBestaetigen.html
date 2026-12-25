@@ -1,0 +1,63 @@
+id: 40
+name: widerrufBestaetigen
+description: 'Widerrufsfunktion, Schritt 2: Angaben prüfen und Widerruf bestätigen (Mails an Shop und Kundin, Speicherung in FormIt).'
+category: Widerruf
+properties: 'a:0:{}'
+
+-----
+
+[[!FormIt?
+    &submitVar=`widerruf-bestaetigen`
+    &validate=`nospam:blank`
+    &hooks=`widerrufLaden,email,FormItAutoResponder,FormItSaveForm,widerrufAbschluss,redirect`
+    &emailTpl=`widerrufMailShop`
+    &emailSubject=`Widerruf über ohofi.de eingegangen`
+    &emailTo=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &emailFrom=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &emailFromName=`Oh Ofi! Widerruf`
+    &emailReplyToName=``
+    &emailHtml=`1`
+    &fiarTpl=`widerrufMailKunde`
+    &fiarSubject=`[[%oo.revoke.mail.customer.subject]]`
+    &fiarToField=`email`
+    &fiarFrom=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &fiarFromName=`Oh Ofi! – Sophie Kuhn`
+    &fiarReplyTo=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &fiarHtml=`1`
+    &formName=`Widerruf`
+    &formFields=`zeitstempel,sprache,vorname,nachname,email,bestellnummer,bestelldatum,artikel,anmerkung`
+    &fieldNames=`zeitstempel==Eingang,sprache==Sprache,vorname==Vorname,nachname==Nachname,email==E-Mail,bestellnummer==Bestellnummer,bestelldatum==Bestelldatum,artikel==Artikel,anmerkung==Anmerkung`
+    &redirectTo=`[[*id]]`
+    &redirectParams=`{"schritt":"eingang"}`
+]]
+
+<div class="revoke">
+    <p class="steps-label">[[%oo.revoke.step2]]</p>
+
+    [[!+fi.error.widerruf:notempty=`<p class="form__error form__error--top" role="alert">[[!+fi.error.widerruf]] <a href="[[~[[*id]]]]#widerruf">[[%oo.revoke.toform]]</a></p>`]]
+
+    <dl class="summary">
+        <dt>[[%oo.revoke.name]]</dt>
+        <dd>[[+vorname]] [[+nachname]]</dd>
+        <dt>[[%oo.revoke.email]]</dt>
+        <dd>[[+email]]</dd>
+        <dt>[[%oo.revoke.order]]</dt>
+        <dd>[[+bestellnummer:default=`–`]]</dd>
+        <dt>[[%oo.revoke.orderdate]]</dt>
+        <dd>[[+bestelldatum:default=`–`]]</dd>
+        <dt>[[%oo.revoke.items.short]]</dt>
+        <dd>[[+artikel:default=`[[%oo.revoke.all]]`]]</dd>
+        <dt>[[%oo.revoke.note]]</dt>
+        <dd>[[+anmerkung:default=`–`]]</dd>
+    </dl>
+
+    <p class="form__hint">[[%oo.revoke.confirm.hint]]</p>
+
+    <form class="form__actions" action="[[~[[*id]]? &schritt=`bestaetigen`]]#widerruf" method="post">
+        <div class="hp" aria-hidden="true">
+            <label>Bitte leer lassen <input type="text" name="nospam" value="" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn btn--orange btn--big" type="submit" name="widerruf-bestaetigen" value="1">[[popIcon? &i=`revoke`]] [[%oo.revoke.confirm]]</button>
+        <a class="btn" href="[[~[[*id]]? &schritt=`bearbeiten`]]#widerruf">[[%oo.revoke.edit]]</a>
+    </form>
+</div>

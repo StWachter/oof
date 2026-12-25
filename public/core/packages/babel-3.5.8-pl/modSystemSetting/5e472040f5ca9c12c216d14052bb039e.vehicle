@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'b64e801fba5dee4cd4da5d498caea97a',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '5e472040f5ca9c12c216d14052bb039e',
+  'native_key' => 'babel.restrictToGroup',
+  'object' => '{"key":"babel.restrictToGroup","value":"1","xtype":"combo-boolean","namespace":"babel","area":"system","editedon":null}',
+);

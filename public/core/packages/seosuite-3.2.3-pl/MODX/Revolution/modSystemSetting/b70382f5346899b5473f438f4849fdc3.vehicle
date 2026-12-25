@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'e88cae7077680fabaab993d560765e66',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'b70382f5346899b5473f438f4849fdc3',
+  'native_key' => 'seosuite.sitemap.default_changefreq',
+  'object' => '{"key":"seosuite.sitemap.default_changefreq","value":"weekly","xtype":"textfield","namespace":"seosuite","area":"seosuite_sitemap","editedon":null}',
+);

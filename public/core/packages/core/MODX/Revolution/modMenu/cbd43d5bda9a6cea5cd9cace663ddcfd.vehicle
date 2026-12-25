@@ -1,0 +1,326 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_objects' => 
+  array (
+    'Children' => 
+    array (
+      '0ad5b47f971def493d17a29ccf4ce332' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"user","parent":"usernav","action":"","description":"","icon":"<span id=\\"user-avatar\\" title=\\"{$username}\\">{$userImage}<\\/span> <span id=\\"user-username\\">{$username}<\\/span>","menuindex":0,"params":"","handler":"","permissions":"menu_user","namespace":"core"}',
+        'guid' => '840a17924f82ee486309474b3d0e6894',
+        'native_key' => 'user',
+        'signature' => '6d559e2c6f62d62a7625da6f750ae737',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            'c056bb87882d1a79c662fce7a50e35b6' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"{$username}","parent":"user","action":"security\\/profile","description":"profile_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"change_profile","namespace":"core"}',
+              'guid' => 'bd736b53e602fe6b1f41cf3d8626c6f1',
+              'native_key' => '{$username}',
+              'signature' => 'b01cd653c85087a4561c510104ab3633',
+            ),
+            'c67d0bfc64ebf17c0ab9350b5bed16c9' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"messages","parent":"user","action":"security\\/message","description":"messages_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"messages","namespace":"core"}',
+              'guid' => 'e24930c8bdca917383f9a9a556ea7c73',
+              'native_key' => 'messages',
+              'signature' => '80b61284cf8f67e7d8d027be3930b25b',
+            ),
+            '2076a3a63961df381486f79feae742aa' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"logout","parent":"user","action":"security\\/logout","description":"logout_desc","icon":"","menuindex":2,"params":"","handler":"MODx.logout(); return false;","permissions":"logout","namespace":"core"}',
+              'guid' => '46a1b3e14a6a2508c200de2d8768a475',
+              'native_key' => 'logout',
+              'signature' => 'b4842e48f9d26a742b91b363267f0e95',
+            ),
+          ),
+        ),
+      ),
+      'e110318c009ef3a989130ef86ca99006' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"access","parent":"usernav","action":"","description":"","icon":"<i class=\\"icon-user-lock icon\\"><\\/i>","menuindex":1,"params":"","handler":"","permissions":"access_permissions","namespace":"core"}',
+        'guid' => '2165bddda2042a8e84d16e27264b4f1e',
+        'native_key' => 'access',
+        'signature' => '6f7ae9df565197ca0dcad49eec318f45',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            '77d16cef4b12025a945401488a5357f0' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"users","parent":"access","action":"security\\/user","description":"user_management_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"view_user","namespace":"core"}',
+              'guid' => '2cd4ee0884d88d7f65c76c061a1e5178',
+              'native_key' => 'users',
+              'signature' => '1286f67c8921bb70f05b86185fd87133',
+            ),
+            '816d1c28b9cad02b528aeed0dd26157f' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"resource_groups","parent":"access","action":"security\\/resourcegroup","description":"resource_groups_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"access_permissions","namespace":"core"}',
+              'guid' => '3a42db1822c623b8864e748c4dd4ce74',
+              'native_key' => 'resource_groups',
+              'signature' => '46e4530303d66daee1a2aa7b61f05ccb',
+            ),
+            '24fef78247cba575ccc675e88b0fdf56' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"acls","parent":"access","action":"security\\/permission","description":"acls_desc","icon":"","menuindex":2,"params":"","handler":"","permissions":"access_permissions","namespace":"core"}',
+              'guid' => '4bf1448df8177813b0e52b69cd65bfb5',
+              'native_key' => 'acls',
+              'signature' => 'c8bd020e59804ded3c0c90521e13649f',
+            ),
+            '67921a298c2a4bb49c8e0021628b0b00' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"flush_access","parent":"access","action":"","description":"flush_access_desc","icon":"","menuindex":3,"params":"","handler":"MODx.msg.confirm({\\n                            title: _(\'flush_access\')\\n                            ,text: _(\'flush_access_confirm\')\\n                            ,url: MODx.config.connector_url\\n                            ,params: {\\n                                action: \'security\\/access\\/flush\'\\n                            }\\n                            ,listeners: {\\n                                \'success\': {fn:function() { location.href = \'.\\/\'; },scope:this},\\n                                \'failure\': {fn:function(response) { Ext.MessageBox.alert(\'failure\', response.responseText); },scope:this},\\n                            }\\n                        });","permissions":"access_permissions","namespace":"core"}',
+              'guid' => 'b3e6e93eb329fc40d0fb99d32ab136aa',
+              'native_key' => 'flush_access',
+              'signature' => '586142d8a13ab3905dc5701b4c54db1d',
+            ),
+            '1b2b929bcb6e8ea5306be3db90719310' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"flush_sessions","parent":"access","action":"","description":"flush_sessions_desc","icon":"","menuindex":4,"params":"","handler":"MODx.msg.confirm({\\n                            title: _(\'flush_sessions\')\\n                            ,text: _(\'flush_sessions_confirm\')\\n                            ,url: MODx.config.connector_url\\n                            ,params: {\\n                                action: \'security\\/flush\'\\n                            }\\n                            ,listeners: {\\n                                \'success\': {fn:function() { location.href = \'.\\/\'; },scope:this}\\n                            }\\n                        });","permissions":"flush_sessions","namespace":"core"}',
+              'guid' => '6d3dd0b7c8ddeabaeae4625892effa29',
+              'native_key' => 'flush_sessions',
+              'signature' => '9be6b85312fc185c60a82ddd125db9b6',
+            ),
+          ),
+        ),
+      ),
+      '11268ca3e2c4198a66eaa50d4279d462' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"admin","parent":"usernav","action":"","description":"","icon":"<i class=\\"icon-gear icon\\"><\\/i>","menuindex":2,"params":"","handler":"","permissions":"settings","namespace":"core"}',
+        'guid' => '103b58fd06fd9313d4881f6164422d1a',
+        'native_key' => 'admin',
+        'signature' => 'e4f008e37d242a2856ca2763753742ae',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            '76abc3ba6937e22ffa95d305f60581eb' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"system_settings","parent":"admin","action":"system\\/settings","description":"system_settings_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"settings","namespace":"core"}',
+              'guid' => '088b919986cafc8c274eb309917fd9ab',
+              'native_key' => 'system_settings',
+              'signature' => '369ce44ac24ee1f5bba1fcb3a067a23f',
+            ),
+            '3de9db54cc45d36bb3605204d0a9934b' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"form_customization","parent":"admin","action":"security\\/forms","description":"form_customization_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"customize_forms","namespace":"core"}',
+              'guid' => 'cd11f550e70999bc2c25c6afd8592d00',
+              'native_key' => 'form_customization',
+              'signature' => '16c1d1bc3e4cbaf4da8bec19b804c968',
+            ),
+            '4285791810120650876964469b2c3ffc' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"propertysets","parent":"admin","action":"element\\/propertyset","description":"propertysets_desc","icon":"","menuindex":2,"params":"","handler":"","permissions":"property_sets","namespace":"core"}',
+              'guid' => 'edcb67135bc7e3331a77a50cb273bd37',
+              'native_key' => 'propertysets',
+              'signature' => '2708f88903210497a35b0edef7bb21e4',
+            ),
+            'f4e7b518f006feb4bfc3271ff59f9fd4' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"edit_menu","parent":"admin","action":"system\\/action","description":"edit_menu_desc","icon":"","menuindex":3,"params":"","handler":"","permissions":"actions","namespace":"core"}',
+              'guid' => '4e903ffc091826e98cdcab05b20f2b2f',
+              'native_key' => 'edit_menu',
+              'signature' => '509522679be8a289f4f5df52e54b80f9',
+            ),
+            '7e211d402c8da59e3bf9711f4b9be3d9' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"contexts","parent":"admin","action":"context","description":"contexts_desc","icon":"","menuindex":4,"params":"","handler":"","permissions":"view_context","namespace":"core"}',
+              'guid' => '471a36bbe10b41ac8dd36c09b5525b06',
+              'native_key' => 'contexts',
+              'signature' => '58de475dba12f759ca825d45f9ebc6a0',
+            ),
+            'd79b014d9d0adde0146f5964b857ab70' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"dashboards","parent":"admin","action":"system\\/dashboards","description":"dashboards_desc","icon":"","menuindex":5,"params":"","handler":"","permissions":"dashboards","namespace":"core"}',
+              'guid' => '238328dd5385961c0c0902eb755b6583',
+              'native_key' => 'dashboards',
+              'signature' => '6ab526deaf2d47f436b2bee44c30a368',
+            ),
+            'b3d8c535a1748b3b47866ee7193f60c2' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"namespaces","parent":"admin","action":"workspaces\\/namespace","description":"namespaces_desc","icon":"","menuindex":6,"params":"","handler":"","permissions":"namespaces","namespace":"core"}',
+              'guid' => '6a496cbe77fc534502aca96bc0bac8a2',
+              'native_key' => 'namespaces',
+              'signature' => '8557e41a67a2584ede714c26ff92eb45',
+            ),
+            'ee7e1c3e2fa3faeecf67705f6397bbaf' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"lexicon_management","parent":"admin","action":"workspaces\\/lexicon","description":"lexicon_management_desc","icon":"","menuindex":7,"params":"","handler":"","permissions":"lexicons","namespace":"core"}',
+              'guid' => 'db079e23c35d1eb9ebfb324b07e65aaf',
+              'native_key' => 'lexicon_management',
+              'signature' => '167dfd24c18046dc99d800f2cb1554ff',
+            ),
+            '7005396513a2a7fb11ce926c13efbf33' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"language","parent":"admin","action":"","description":"language_desc","icon":"","menuindex":8,"params":"","handler":"","permissions":"language","namespace":"core"}',
+              'guid' => '152904adcfb172ee6e2dde596ebd0b41',
+              'native_key' => 'language',
+              'signature' => '9e23f9ef07850a0483b9ea784a7f9d50',
+            ),
+            'ae59390ac870ad16767cbef9d9d4baea' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"reports","parent":"admin","action":"","description":"reports_desc","icon":"","menuindex":9,"params":"","handler":"","permissions":"menu_reports","namespace":"core"}',
+              'guid' => '42792696d0e586c9c571c9c8b3f7ad3f',
+              'native_key' => 'reports',
+              'signature' => '1fbe765e676b9f185d18f490039c280e',
+              'related_objects' => 
+              array (
+                'Children' => 
+                array (
+                  'a8aedcdbac39647798903ef85d9431b0' => 
+                  array (
+                    'preserve_keys' => true,
+                    'update_object' => true,
+                    'unique_key' => 'text',
+                    'class' => 'MODX\\Revolution\\modMenu',
+                    'object' => '{"text":"view_logging","parent":"reports","action":"system\\/logs","description":"view_logging_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"mgr_log_view","namespace":"core"}',
+                    'guid' => 'bf26d2b601b0a6acb726ad7ae150b283',
+                    'native_key' => 'view_logging',
+                    'signature' => 'eef250d0a1e0023b570e769746897a75',
+                  ),
+                  '5af4b21daf3bcf94f746735a3c18f24e' => 
+                  array (
+                    'preserve_keys' => true,
+                    'update_object' => true,
+                    'unique_key' => 'text',
+                    'class' => 'MODX\\Revolution\\modMenu',
+                    'object' => '{"text":"eventlog_viewer","parent":"reports","action":"system\\/event","description":"eventlog_viewer_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"view_eventlog","namespace":"core"}',
+                    'guid' => 'f84088b4e62d28606459f4b8fccac7ce',
+                    'native_key' => 'eventlog_viewer',
+                    'signature' => 'b644fdb1674ade1382f5620667b7715b',
+                  ),
+                  'a8d181e375a7f2a9346652c44b8a780e' => 
+                  array (
+                    'preserve_keys' => true,
+                    'update_object' => true,
+                    'unique_key' => 'text',
+                    'class' => 'MODX\\Revolution\\modMenu',
+                    'object' => '{"text":"view_sysinfo","parent":"reports","action":"system\\/info","description":"view_sysinfo_desc","icon":"","menuindex":2,"params":"","handler":"","permissions":"view_sysinfo","namespace":"core"}',
+                    'guid' => '44c80f9a131f998abe732a9fe2122265',
+                    'native_key' => 'view_sysinfo',
+                    'signature' => 'fa668c199558838345c4ace1eca624b8',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      'c0fae15894258efe81dfb56a36fd940a' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"about","parent":"usernav","action":"help","description":"about_desc","icon":"<i class=\\"icon-question-circle icon\\"><\\/i>","menuindex":3,"params":"","handler":"","permissions":"help","namespace":"core"}',
+        'guid' => '67ea00aa168bae285636a4a9522f1ff6',
+        'native_key' => 'about',
+        'signature' => 'aa774a828d2668f1d2606466ce78366d',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => true,
+      'unique_key' => 'text',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '50aaa839d043e1900cc7afeceffb03f4',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modMenu',
+  'signature' => 'cbd43d5bda9a6cea5cd9cace663ddcfd',
+  'native_key' => 'usernav',
+  'object' => '{"text":"usernav","parent":"","action":"","description":"usernav_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"","namespace":"core"}',
+);

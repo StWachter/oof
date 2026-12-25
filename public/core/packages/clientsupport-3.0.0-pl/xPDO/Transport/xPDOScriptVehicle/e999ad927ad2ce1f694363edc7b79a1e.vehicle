@@ -1,0 +1,12 @@
+<?php return array (
+  'class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'clientsupport-3.0.0-pl/xPDO/Transport/xPDOScriptVehicle/e999ad927ad2ce1f694363edc7b79a1e.stercextra.resolver.script',
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'guid' => '3c280a5dca5a362646fcb971ef30740f',
+  'package' => '',
+  'signature' => 'e999ad927ad2ce1f694363edc7b79a1e',
+  'native_key' => '3c280a5dca5a362646fcb971ef30740f',
+);

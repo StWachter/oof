@@ -1,0 +1,61 @@
+id: 8
+templatename: Ueber
+description: 'Design Pop: Über Ofi. Text aus dem Editor, Foto aus der TV megaImage, darunter Zitat, Shop und Kontakt (Texte im Lexikon oo.about.*).'
+category: Admin
+icon: icon-user
+properties: 'a:0:{}'
+
+-----
+
+[[$htmlHeader]]
+
+<section class="section section--pink section--tight about">
+    [[$popStar? &c=`#ced34c` &s=`56` &a=`tw1` &pos=`right:6%;top:40px`]]
+    [[$popStar? &c=`#ff8e24` &s=`34` &a=`tw2` &pos=`left:46%;bottom:40px`]]
+    <div class="wrap wrap--m stack">
+        <p class="eyebrow a-rise1">[[%oo.about.eyebrow]]</p>
+        <div class="split split--top">
+            <div class="prose prose--about a-rise2">[[*content:popClean]]</div>
+            [[*megaImage:notempty=`
+            <div class="about-photo rv-fly2">
+                <span class="a-f1" style="display:block">
+                    <span class="polaroid">
+                        <img class="polaroid__img" src="[[*megaImage]]" width="720" height="900" alt="[[%oo.about.photo.alt]]" fetchpriority="high">
+                    </span>
+                </span>
+            </div>
+            `]]
+        </div>
+    </div>
+</section>
+
+<section class="section section--orange section--lines">
+    <div class="wrap wrap--s">
+        <blockquote class="quote rv">[[%oo.about.quote]]</blockquote>
+    </div>
+</section>
+
+<section class="section section--cream">
+    <div class="wrap wrap--s stack stack--center">
+        <p class="eyebrow rv-pop">[[%oo.shop.eyebrow]]</p>
+        <h2 class="display display--l rv">[[%oo.about.shop.title]]</h2>
+        <p class="chip-cloud"><span class="rv-pop"><span>[[%oo.about.chips:replace=`||==</span></span> <span class="rv-pop"><span>`]]</span></span></p>
+        <a class="btn btn--accent rv" href="[[~[[++site_shop]]]]">[[%oo.btn.shop]] [[popIcon? &i=`arrow`]]</a>
+    </div>
+</section>
+
+<section class="section section--accent">
+    [[$popStar? &c=`#ced34c` &s=`60` &a=`tw1` &flat=`1` &pos=`right:8%;top:70px`]]
+    [[$popStar? &c=`#fec4ef` &s=`36` &a=`tw3` &flat=`1` &pos=`left:5%;bottom:60px`]]
+    <div class="wrap wrap--s stack">
+        <h2 class="display display--l rv">[[%oo.project.cta.title]]</h2>
+        <p class="lead rv d2">[[%oo.about.cta]]</p>
+        <div class="actions rv d3">
+            <a class="btn btn--orange btn--big" href="mailto:[[++contactEmail:default=`hej@ohofi.de`]]">[[++contactEmail:default=`hej@ohofi.de`]] [[popIcon? &i=`arrow`]]</a>
+            <a class="link-line link-line--on-dark" href="https://www.instagram.com/oh.ofi/" target="_blank" rel="noopener">[[%oo.instagram]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
+        </div>
+    </div>
+</section>
+
+[[$footer]]
+[[$htmlFooter]]

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'd3138acb3d4b0094860dfe8e0340858e',
+  'package' => 'modx',
+  'class' => 'modEvent',
+  'signature' => 'fa563e869aaf0950d6a6d20c65bfacbf',
+  'native_key' => 'ContentBlocks_BeforeParse',
+  'object' => '{"name":"ContentBlocks_BeforeParse","service":6,"groupname":"contentblocks"}',
+);

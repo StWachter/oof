@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'contentblocks',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'c9ae2acd77bc7eb48775f33410c84581',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'bc70c9f9909d416cd587b4ae254e79f3',
+  'native_key' => 'contentblocks.accepted_resource_types',
+  'object' => '{"key":"contentblocks.accepted_resource_types","value":"modDocument,MODX\\\\Revolution\\\\modDocument,mgResource,Article,Articles\\\\Model\\\\Article,CollectionContainer,Collections\\\\Model\\\\CollectionContainer,GridContainer,GoodNewsResourceContainer,GoodNewsResourceMailing,scCategoryResource,scProductResource,Location,Bitego\\\\GoodNews\\\\Model\\\\GoodNewsResourceMailing,Bitego\\\\GoodNews\\\\Model\\\\GoodNewsResourceContainer","xtype":"textfield","namespace":"contentblocks","area":"Core","editedon":1798220537}',
+);

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '13c3b2c2f67cf0ec9acb78300c09bc70',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '71c7b32f456fe9f19bbab4c3f5df2148',
+  'native_key' => 'consentfriend.element_id',
+  'object' => '{"key":"consentfriend.element_id","value":"consentfriend","xtype":"textfield","namespace":"consentfriend","area":"consentfriend","editedon":null}',
+);

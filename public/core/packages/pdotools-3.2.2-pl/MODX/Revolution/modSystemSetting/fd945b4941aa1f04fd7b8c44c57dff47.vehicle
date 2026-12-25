@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'ab10f68b937609b617fe99479fbac6f5',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'fd945b4941aa1f04fd7b8c44c57dff47',
+  'native_key' => 'pdotools_denied_classes',
+  'object' => '{"key":"pdotools_denied_classes","value":"MODX\\\\Revolution\\\\modSession,MODX\\\\Revolution\\\\modSystemSetting,MODX\\\\Revolution\\\\modUserSetting","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

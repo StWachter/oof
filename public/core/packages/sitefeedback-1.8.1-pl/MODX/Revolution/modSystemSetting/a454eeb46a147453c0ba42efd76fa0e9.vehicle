@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '808da513b2d3217bf626473b8d9bf51b',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'a454eeb46a147453c0ba42efd76fa0e9',
+  'native_key' => 'sitefeedback.breakpoints',
+  'object' => '{"key":"sitefeedback.breakpoints","value":"","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_5_advanced","editedon":null}',
+);

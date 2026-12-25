@@ -1,42 +1,26 @@
 id: 2
 templatename: Standard
-description: ''
+description: 'Design Pop: Textseite (Versand, AGB, Impressum, Datenschutz, Widerruf, Gewährleistung). Inhalt aus dem Editor; Abschnitte (h2) werden nummeriert.'
 properties: 'a:0:{}'
 
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        <!-- text -->
-        [[*content:notempty=`
-        <div class="pt2">   
-            <div class="text content">
-                [[*content]]
-            </div>
-        </div>
-        `]]
-        
-        [[*megaImage:notempty=`
-        <!-- megaImage -->
-        <div class="pt3">
-            <div class="container">
-                <img src="[[*megaImage]]" alt="Mega-Image" class="megaImage">
-            </div>
-        </div>
-        `]]
-        
-        [[*centredButton:notempty=`
-        <div class="centredButton__wrapper">
-            <a href="[[*centredButton]]" class="centredButton">
-                [[*centredButtonText]]
-            </a>
-        </div>
-        `]]
-        
-        [[$footer]]
-                
-        [[$scripts]]
 
+<section class="section section--tight page">
+    [[$popStar? &c=`#ced34c` &s=`52` &a=`tw1` &cls=`hide-m` &pos=`right:5%;top:70px`]]
+    [[$popStar? &c=`#fec4ef` &s=`34` &a=`tw2` &cls=`hide-m` &pos=`right:9%;top:230px`]]
+    <div class="wrap wrap--text stack stack--l">
+        <div class="prose[[*id:is=`[[++site_revocation]]`:or:is=`[[++site_guarantee]]`:then=``:else=` prose--numbered`]] a-rise1">
+            [[*content:popClean]]
+        </div>
+        [[*id:is=`[[++site_revocation]]`:then=`[[$widerrufForm]]`:else=``]]
+        [[*id:is=`[[++site_guarantee]]`:then=`[[$guaranteeNotice? &page=`1`]]`:else=``]]
+        [[*id:is=`[[++site_shipping]]`:or:is=`[[++site_agb]]`:then=`<p class="callout">[[popIcon? &i=`revoke` &size=`22`]] <span>[[%oo.revoke.hint]]</span></p>`:else=``]]
+        [[*megaImage:notempty=`<img class="page__img" src="[[*megaImage]]" alt="" loading="lazy">`]]
+        [[*centredButton:notempty=`<p><a class="btn btn--accent" href="[[*centredButton]]">[[*centredButtonText]]</a></p>`]]
+    </div>
+</section>
+
+[[$footer]]
 [[$htmlFooter]]

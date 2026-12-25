@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '750bab959b8fe084dc76e96d8178e4df',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'fa2206fb9fb0d15ebd1dd0bde058907b',
+  'native_key' => 'seosuite.meta.preview.length_desktop_title',
+  'object' => '{"key":"seosuite.meta.preview.length_desktop_title","value":"70","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_meta","editedon":null}',
+);

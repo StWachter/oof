@@ -1,0 +1,144 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Plugins' => 
+    array (
+      'ddba53660975b459b89ef8b1671e79a2' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '2a11dcf8e54f01f6ff1e4c01cac994f0' => 
+            array (
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'preserve_keys' => true,
+              'update_object' => false,
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnWebPagePrerender","priority":0,"propertyset":0}',
+              'guid' => 'c3c0972561f9c0c944628f62555f5971',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnWebPagePrerender',
+              ),
+              'signature' => '29aad6f3bface849df728c23f76207f5',
+            ),
+            '858581ef25756c06fb784017bf8f28a0' => 
+            array (
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'preserve_keys' => true,
+              'update_object' => false,
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnManagerPageBeforeRender","priority":0,"propertyset":0}',
+              'guid' => 'bac921ff3d9dcecc6428f41f3565dc91',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnManagerPageBeforeRender',
+              ),
+              'signature' => '730b8704eabf3447bd591df01f508dd5',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+            'preserve_keys' => true,
+            'update_object' => false,
+          ),
+        ),
+        'class' => 'MODX\\Revolution\\modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SiteFeedback","description":"Feedback-Button: Meldungen mit Screenshot, gespeichert und verwaltet in MODX (Extras \\u2192 SiteFeedback).","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * Plugin: SiteFeedback\\n * Events: OnWebPagePrerender, OnManagerPageBeforeRender\\n *\\n * Frontend: je nach sitefeedback.visibility f\\u00fcr alle oder f\\u00fcr im Manager Angemeldete; \\u201eall\\u201c nur auf Hosts aus\\n *           sitefeedback.visibility_hosts. Nur in HTML-Seiten.\\n * Manager:  Button f\\u00fcr alle Manager-Benutzer, au\\u00dfer bei Sichtbarkeit \\u201eoff\\u201c.\\n * Auf Hosts aus sitefeedback.off_hosts nirgends (Meldungen nur auf einer Instanz sammeln).\\n * Gespeichert wird in MODX (Verwaltungsseite Extras \\u2192 SiteFeedback). Einstellungen sitefeedback.*,\\n * siehe docs\\/readme.md. Klassen l\\u00e4dt bootstrap.php.\\n *\\n * @package sitefeedback\\n * @subpackage plugin\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n *\\/\\n\\n$service = new \\\\SiteFeedback\\\\Service($modx);\\n$user = $service->getManagerUser();\\n\\nif ($modx->event->name === \'OnWebPagePrerender\') {\\n    $resource = $modx->resource;\\n    if (!$resource || $modx->context->get(\'key\') === \'mgr\') {\\n        return;\\n    }\\n    if (!$service->canSeeFrontend($user)) {\\n        return;\\n    }\\n    \\/\\/ nur echte HTML-Seiten mit <\\/body>, nie an Sitemaps, robots.txt, JSON & Co. anh\\u00e4ngen\\n    $contentType = $resource->getOne(\'ContentType\');\\n    $output = &$resource->_output;\\n    $body = is_string($output) ? strripos($output, \'<\\/body>\') : false;\\n    if (!$contentType || $contentType->get(\'mime_type\') !== \'text\\/html\' || $body === false) {\\n        return;\\n    }\\n} elseif (!$service->canUseManager($user)) {\\n    return;\\n}\\n\\n$assetsUrl = $service->assetsUrl();\\n$config = [\\n    \'connector\' => $assetsUrl . \'connector.php\',\\n    \'token\' => $service->getCsrfToken(),\\n    \'anonymous\' => $user === null,\\n    \'language\' => $service->language(),\\n    \'ignoreClasses\' => $service->ignoreClasses(),\\n    \'breakpoints\' => $service->breakpoints(),\\n    \'types\' => $service->types(),\\n    \'color\' => $service->color(\'button_color\'),\\n    \'textColor\' => $service->color(\'button_text_color\'),\\n    \'maxImageBytes\' => $service->maxImageBytes(),\\n    \\/\\/ html2canvas (rund 200 KB) l\\u00e4dt feedback.js erst beim ersten Screenshot\\n    \'html2canvas\' => $assetsUrl . \'vendor\\/html2canvas.min.js?v=1.4.1\',\\n    \'lang\' => $service->strings(\'ui.\'),\\n];\\n$json = static function (array $config): string {\\n    return json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);\\n};\\n\\nif ($modx->event->name === \'OnWebPagePrerender\') {\\n    $template = $resource->getOne(\'Template\');\\n    $config[\'source\'] = \'frontend\';\\n    $config[\'page\'] = [\\n        \'resourceId\' => (int) $resource->get(\'id\'),\\n        \'pagetitle\' => (string) $resource->get(\'pagetitle\'),\\n        \'template\' => $template ? (string) $template->get(\'templatename\') : \'\',\\n        \'contextKey\' => (string) $modx->context->get(\'key\'),\\n    ];\\n    $html = \'<link rel=\\"stylesheet\\" href=\\"\' . $service->assetUrl(\'feedback.css\') . \'\\">\'\\n        . \'<script>window.SiteFeedback=\' . $json($config) . \';<\\/script>\'\\n        . \'<script defer src=\\"\' . $service->assetUrl(\'feedback.js\') . \'\\"><\\/script>\';\\n    \\/\\/ substr_replace statt preg_replace: im eingef\\u00fcgten Text d\\u00fcrfen $ und \\\\ unver\\u00e4ndert bleiben\\n    $output = substr_replace($output, $html, $body, 0);\\n\\n    return;\\n}\\n\\nif (isset($controller)) {\\n    $config[\'source\'] = \'manager\';\\n    $config[\'page\'] = [\'contextKey\' => \'mgr\', \'pagetitle\' => \'Manager\'];\\n    $controller->addCss($service->assetUrl(\'feedback.css\'));\\n    $controller->addHtml(\'<script>window.SiteFeedback=\' . $json($config) . \';<\\/script>\');\\n    $controller->addLastJavascript($service->assetUrl(\'feedback.js\'));\\n}","locked":0,"properties":null,"disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * Plugin: SiteFeedback\\n * Events: OnWebPagePrerender, OnManagerPageBeforeRender\\n *\\n * Frontend: je nach sitefeedback.visibility f\\u00fcr alle oder f\\u00fcr im Manager Angemeldete; \\u201eall\\u201c nur auf Hosts aus\\n *           sitefeedback.visibility_hosts. Nur in HTML-Seiten.\\n * Manager:  Button f\\u00fcr alle Manager-Benutzer, au\\u00dfer bei Sichtbarkeit \\u201eoff\\u201c.\\n * Auf Hosts aus sitefeedback.off_hosts nirgends (Meldungen nur auf einer Instanz sammeln).\\n * Gespeichert wird in MODX (Verwaltungsseite Extras \\u2192 SiteFeedback). Einstellungen sitefeedback.*,\\n * siehe docs\\/readme.md. Klassen l\\u00e4dt bootstrap.php.\\n *\\n * @package sitefeedback\\n * @subpackage plugin\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n *\\/\\n\\n$service = new \\\\SiteFeedback\\\\Service($modx);\\n$user = $service->getManagerUser();\\n\\nif ($modx->event->name === \'OnWebPagePrerender\') {\\n    $resource = $modx->resource;\\n    if (!$resource || $modx->context->get(\'key\') === \'mgr\') {\\n        return;\\n    }\\n    if (!$service->canSeeFrontend($user)) {\\n        return;\\n    }\\n    \\/\\/ nur echte HTML-Seiten mit <\\/body>, nie an Sitemaps, robots.txt, JSON & Co. anh\\u00e4ngen\\n    $contentType = $resource->getOne(\'ContentType\');\\n    $output = &$resource->_output;\\n    $body = is_string($output) ? strripos($output, \'<\\/body>\') : false;\\n    if (!$contentType || $contentType->get(\'mime_type\') !== \'text\\/html\' || $body === false) {\\n        return;\\n    }\\n} elseif (!$service->canUseManager($user)) {\\n    return;\\n}\\n\\n$assetsUrl = $service->assetsUrl();\\n$config = [\\n    \'connector\' => $assetsUrl . \'connector.php\',\\n    \'token\' => $service->getCsrfToken(),\\n    \'anonymous\' => $user === null,\\n    \'language\' => $service->language(),\\n    \'ignoreClasses\' => $service->ignoreClasses(),\\n    \'breakpoints\' => $service->breakpoints(),\\n    \'types\' => $service->types(),\\n    \'color\' => $service->color(\'button_color\'),\\n    \'textColor\' => $service->color(\'button_text_color\'),\\n    \'maxImageBytes\' => $service->maxImageBytes(),\\n    \\/\\/ html2canvas (rund 200 KB) l\\u00e4dt feedback.js erst beim ersten Screenshot\\n    \'html2canvas\' => $assetsUrl . \'vendor\\/html2canvas.min.js?v=1.4.1\',\\n    \'lang\' => $service->strings(\'ui.\'),\\n];\\n$json = static function (array $config): string {\\n    return json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);\\n};\\n\\nif ($modx->event->name === \'OnWebPagePrerender\') {\\n    $template = $resource->getOne(\'Template\');\\n    $config[\'source\'] = \'frontend\';\\n    $config[\'page\'] = [\\n        \'resourceId\' => (int) $resource->get(\'id\'),\\n        \'pagetitle\' => (string) $resource->get(\'pagetitle\'),\\n        \'template\' => $template ? (string) $template->get(\'templatename\') : \'\',\\n        \'contextKey\' => (string) $modx->context->get(\'key\'),\\n    ];\\n    $html = \'<link rel=\\"stylesheet\\" href=\\"\' . $service->assetUrl(\'feedback.css\') . \'\\">\'\\n        . \'<script>window.SiteFeedback=\' . $json($config) . \';<\\/script>\'\\n        . \'<script defer src=\\"\' . $service->assetUrl(\'feedback.js\') . \'\\"><\\/script>\';\\n    \\/\\/ substr_replace statt preg_replace: im eingef\\u00fcgten Text d\\u00fcrfen $ und \\\\ unver\\u00e4ndert bleiben\\n    $output = substr_replace($output, $html, $body, 0);\\n\\n    return;\\n}\\n\\nif (isset($controller)) {\\n    $config[\'source\'] = \'manager\';\\n    $config[\'page\'] = [\'contextKey\' => \'mgr\', \'pagetitle\' => \'Manager\'];\\n    $controller->addCss($service->assetUrl(\'feedback.css\'));\\n    $controller->addHtml(\'<script>window.SiteFeedback=\' . $json($config) . \';<\\/script>\');\\n    $controller->addLastJavascript($service->assetUrl(\'feedback.js\'));\\n}"}',
+        'guid' => 'acacbc96ca850e2eb37b4d47e20e732f',
+        'native_key' => NULL,
+        'signature' => 'e336f779dda8b6e064d637aff179bb42',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+          'preserve_keys' => true,
+          'update_object' => false,
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'sitefeedback',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"sitefeedback"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"sitefeedback"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038.resolve.tables.resolver","type":"php","name":"resolve.tables"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038.resolve.permissions.resolver","type":"php","name":"resolve.permissions"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038.resolve.migrate.resolver","type":"php","name":"resolve.migrate"}',
+    ),
+    5 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitefeedback-1.8.1-pl\\/MODX\\/Revolution\\/modCategory\\/140535755ef411062455debb189b5038.resolve.widget.resolver","type":"php","name":"resolve.widget"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '329b4c4212496bd50d5b9b57559be751',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modCategory',
+  'signature' => '140535755ef411062455debb189b5038',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"SiteFeedback","rank":0}',
+);

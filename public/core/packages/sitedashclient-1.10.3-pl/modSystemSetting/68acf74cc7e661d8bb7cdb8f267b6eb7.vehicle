@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitedashclient',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '4707f80e56e1dd2c5c1ec62841aa8aeb',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '68acf74cc7e661d8bb7cdb8f267b6eb7',
+  'native_key' => 'sitedashclient.allow_user_search',
+  'object' => '{"key":"sitedashclient.allow_user_search","value":true,"xtype":"modx-combo-boolean","namespace":"sitedashclient","area":"security","editedon":1797885395}',
+);

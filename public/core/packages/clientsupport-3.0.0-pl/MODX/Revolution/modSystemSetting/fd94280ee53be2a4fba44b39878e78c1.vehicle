@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '5c34d81dff030400ba41f79b57afd31b',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'fd94280ee53be2a4fba44b39878e78c1',
+  'native_key' => 'clientsupport.user_name',
+  'object' => '{"key":"clientsupport.user_name","value":"","xtype":"textfield","namespace":"clientsupport","area":"general","editedon":null}',
+);

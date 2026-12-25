@@ -82,5 +82,8 @@
     &[data-type=email] + .icon:before {
       content: "\f003";
     }
+    &[data-type=telephone] + .icon:before {
+      content: "\f095";
+    }
   }
 }

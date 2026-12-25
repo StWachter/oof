@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'ee58e4f99640b9abcd989f6863499797',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '745947778775684dc4258760376fd2c6',
+  'native_key' => 'pdotools_pdotools_class',
+  'object' => '{"key":"pdotools_pdotools_class","value":"ModxPro\\\\PdoTools\\\\CoreTools","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

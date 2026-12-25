@@ -1,14 +1,15 @@
 id: 20
 source: 2
 name: downloadsTpl
-description: ''
+description: 'Design Pop: Ausmalbild zum Herunterladen.'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
 <li>
-    <a href="[[+image]]" download>
-        <img class="downloads__image" src="[[+image:pThumb=`w=800`]]" alt="[[+title:htmlent]]">
+    <a class="download rv-fly[[+idx]]" href="[[+image]]" download="">
+        <img src="[[+image:pThumb=`w=800&f=webp`]]" width="800" height="1133" alt="[[+title:default=`[[%oo.freebies]]`:htmlent]]" loading="lazy" decoding="async">
+        <span class="download__btn"><span>[[popIcon? &i=`download` &size=`20`]][[%oo.free.download]]</span></span>
     </a>
 </li>

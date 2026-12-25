@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'c91a570e922982726f6dc1a15c4ede95',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '95b43fd8a6515cb7d3d7a4ac354cee1c',
+  'native_key' => 'OnResourceUndelete',
+  'object' => '{"name":"OnResourceUndelete","service":1,"groupname":"Resources"}',
+);

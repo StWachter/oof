@@ -20,8 +20,8 @@ properties: 'a:0:{}'
  * @author Christian Seel <cs@seda.digital>
  */
 
-$firstYear = !empty($start) ? $start : strftime("%Y");
-$currentYear = strftime("%Y");
+$firstYear = !empty($start) ? $start : date("Y");
+$currentYear = date("Y");
 
 if ($firstYear == $currentYear) {
   $output = $currentYear;

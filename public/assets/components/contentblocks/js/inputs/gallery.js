@@ -85,6 +85,7 @@
                 xtype: 'modx-browser',
                 id: Ext.id(),
                 multiple: true,
+                multiSelect: true,
                 listeners: {
                     select: function(imageData) {
                         input.chooseImageCallback(imageData);
@@ -93,7 +94,8 @@
                 allowedFileTypes: data.properties.file_types,
                 hideFiles: true,
                 title: _('contentblocks.choose_image'),
-                source: input.source
+                source: input.source,
+                openTo: data.properties.directory
             });
             fileBrowser.setSource(input.source);
 

@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '4ff81ee6075242be552cc5101c337c13',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '421fec507028736b22b435eaf6a69309',
+  'native_key' => 'OnDocFormPrerender',
+  'object' => '{"name":"OnDocFormPrerender","service":1,"groupname":"Resources"}',
+);

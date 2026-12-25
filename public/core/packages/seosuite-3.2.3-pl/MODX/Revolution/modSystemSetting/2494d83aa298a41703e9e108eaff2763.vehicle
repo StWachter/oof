@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'b12ef5419cd5c75083dd854bac7546cf',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '2494d83aa298a41703e9e108eaff2763',
+  'native_key' => 'seosuite.default_media_source',
+  'object' => '{"key":"seosuite.default_media_source","value":"","xtype":"modx-combo-source","namespace":"seosuite","area":"seosuite","editedon":null}',
+);

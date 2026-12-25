@@ -1,0 +1,15 @@
+<?php return array (
+  'class' => 'xPDOFileVehicle',
+  'object' => 
+  array (
+    'source' => 'contentblocks-1.15.3-pl/xPDOFileVehicle/75b69a4751a189b463100c26ca4fd9c6/',
+    'target' => 'return MODX_ASSETS_PATH . \'components/\';',
+    'name' => 'contentblocks',
+  ),
+  'vehicle_class' => 'xPDOFileVehicle',
+  'vehicle_package' => 'transport',
+  'guid' => '1f24823f0e96a4d05427f63d34551381',
+  'package' => '',
+  'signature' => '75b69a4751a189b463100c26ca4fd9c6',
+  'native_key' => '1f24823f0e96a4d05427f63d34551381',
+);

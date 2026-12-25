@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '6d5ab08d92ccbb0a7a03a332bf873de9',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '413dad90a5236250d57fde53444e0aab',
+  'native_key' => 'seosuite.migration_finished',
+  'object' => '{"key":"seosuite.migration_finished","value":"0","xtype":"combo-boolean","namespace":"seosuite","area":"seosuite","editedon":null}',
+);

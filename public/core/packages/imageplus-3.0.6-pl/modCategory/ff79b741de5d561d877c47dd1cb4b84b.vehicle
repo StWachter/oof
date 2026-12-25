@@ -1,0 +1,314 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Chunks' => 
+    array (
+      '8922ab11d35fb9d37787c29a5e88a16d' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlus.demo","description":"Demo chunk for Image+ template variable output.","editor_type":0,"category":0,"cache_type":0,"snippet":"<div>\\n    <h3>Image+ Demo Chunk<\\/h3>\\n    <table>\\n        <thead>\\n        <tr>\\n            <th>Description<\\/th>\\n            <th>Current Value<\\/th>\\n        <\\/tr>\\n        <\\/thead>\\n        <tbody>\\n        <tr>\\n            <td>[[%imageplus.placeholder.url? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+url]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.url? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.url]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.alt? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+alt]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.src? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.src]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.x? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.x]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.y? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.y]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.options? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+options]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.options? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.options]]<\\/td>\\n        <\\/tr>\\n        <\\/tbody>\\n    <\\/table>\\n\\n    <h4>Default image output<\\/h4>\\n\\n    <div>\\n        <img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n        [[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n        [[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n    <\\/div>\\n\\n    [[- The following responsive image output needs the pThumb extra. Install pThumb and remove the brackets of this\\n    comment to use it.\\n\\n    <h4>Responsive image output with pThumb (different sizes for different viewports)<\\/h4>\\n\\n    <p>\\n        <picture>\\n            <source media=\\"(min-width: 36em)\\"\\n                    srcset=\\"[[+source.src:pthumb=`ar=x&w=1024`]] 1024w,\\n                        [[+source.src:pthumb=`ar=x&w=640`]] 640w,\\n                        [[+source.src:pthumb=`ar=x&w=320`]] 320w\\"\\n                    sizes=\\"33.3vw\\"\\/>\\n            <source srcset=\\"[[+source.src:pthumb=`[[+crop.options]]&w=640`]] 2x,\\n                        [[+source.src:pthumb=`[[+crop.options]]&w=320`]] 1x\\"\\/>\\n            <img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n        <\\/picture>\\n    <\\/p>\\n    [[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n    [[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n    ]]\\n<\\/div>\\n","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<div>\\n    <h3>Image+ Demo Chunk<\\/h3>\\n    <table>\\n        <thead>\\n        <tr>\\n            <th>Description<\\/th>\\n            <th>Current Value<\\/th>\\n        <\\/tr>\\n        <\\/thead>\\n        <tbody>\\n        <tr>\\n            <td>[[%imageplus.placeholder.url? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+url]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.url? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.url]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.alt? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+alt]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.src? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.src]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.source.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+source.height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.width? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.width]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.height? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.height]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.x? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.x]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.y? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.y]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.options? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+options]]<\\/td>\\n        <\\/tr>\\n        <tr>\\n            <td>[[%imageplus.placeholder.crop.options? &namespace=`imageplus`]]<\\/td>\\n            <td>[[+crop.options]]<\\/td>\\n        <\\/tr>\\n        <\\/tbody>\\n    <\\/table>\\n\\n    <h4>Default image output<\\/h4>\\n\\n    <div>\\n        <img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n        [[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n        [[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n    <\\/div>\\n\\n    [[- The following responsive image output needs the pThumb extra. Install pThumb and remove the brackets of this\\n    comment to use it.\\n\\n    <h4>Responsive image output with pThumb (different sizes for different viewports)<\\/h4>\\n\\n    <p>\\n        <picture>\\n            <source media=\\"(min-width: 36em)\\"\\n                    srcset=\\"[[+source.src:pthumb=`ar=x&w=1024`]] 1024w,\\n                        [[+source.src:pthumb=`ar=x&w=640`]] 640w,\\n                        [[+source.src:pthumb=`ar=x&w=320`]] 320w\\"\\n                    sizes=\\"33.3vw\\"\\/>\\n            <source srcset=\\"[[+source.src:pthumb=`[[+crop.options]]&w=640`]] 2x,\\n                        [[+source.src:pthumb=`[[+crop.options]]&w=320`]] 1x\\"\\/>\\n            <img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n        <\\/picture>\\n    <\\/p>\\n    [[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n    [[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n    ]]\\n<\\/div>\\n"}',
+        'guid' => '7fed50412329c6b9f6529a2a57c3a969',
+        'native_key' => NULL,
+        'signature' => 'e9e9e3f414213f5662ff9a679a259b17',
+      ),
+      '9df160e5cabdba4c6841d468f7a3dca9' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlus.image","description":"Chunk for the URL, alt, caption and credits output of the Image+ snippet.","editor_type":0,"category":0,"cache_type":0,"snippet":"<img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n[[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n[[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"<img src=\\"[[+url]]\\" alt=\\"[[+alt:htmlent]]\\"\\/>\\n[[+caption:notempty=`<p class=\\"caption\\">[[+caption]]<\\/p>`]]\\n[[+credits:notempty=`<p class=\\"credits\\">[[+credits]]<\\/p>`]]\\n"}',
+        'guid' => 'f4d5d75b1bce9c2b7d983bc3696e920e',
+        'native_key' => NULL,
+        'signature' => 'f3d0451ac4d756a980ef8903829a5ab5',
+      ),
+      '31977537187076ade6d58abdc51a4085' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlus.url","description":"Chunk for the URL output of the Image+ snippet.","editor_type":0,"category":0,"cache_type":0,"snippet":"[[+url]]","locked":0,"properties":"a:0:{}","static":0,"static_file":"","content":"[[+url]]"}',
+        'guid' => '98f2473f32a72502adced926e410f02c',
+        'native_key' => NULL,
+        'signature' => 'c88d9f8c5606324900f6afc0ffd8fd90',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      '3470fb726f777b1ff156d1a806ae9e05' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlus","description":"Snippet as an alternative to Image+ TV Output Type","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * ImagePlus Snippet as alternative to Image+ TV Output Type\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlus($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus class not found\';","locked":0,"properties":"a:7:{s:6:\\"tvname\\";a:7:{s:4:\\"name\\";s:6:\\"tvname\\";s:4:\\"desc\\";s:26:\\"imageplus.imageplus.tvname\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:5:\\"docid\\";a:7:{s:4:\\"name\\";s:5:\\"docid\\";s:4:\\"desc\\";s:25:\\"imageplus.imageplus.docid\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"source\\";a:7:{s:4:\\"name\\";s:6:\\"source\\";s:4:\\"desc\\";s:26:\\"imageplus.imageplus.source\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:7:\\"options\\";a:7:{s:4:\\"name\\";s:7:\\"options\\";s:4:\\"desc\\";s:27:\\"imageplus.imageplus.options\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"format\\";a:7:{s:4:\\"name\\";s:6:\\"format\\";s:4:\\"desc\\";s:26:\\"imageplus.imageplus.format\\";s:4:\\"type\\";s:4:\\"list\\";s:7:\\"options\\";a:6:{i:0;a:2:{s:4:\\"text\\";s:32:\\"imageplus.imageplus.format_image\\";s:5:\\"value\\";s:0:\\"\\";}i:1;a:2:{s:4:\\"text\\";s:4:\\"JPEG\\";s:5:\\"value\\";s:3:\\"jpg\\";}i:2;a:2:{s:4:\\"text\\";s:3:\\"PNG\\";s:5:\\"value\\";s:3:\\"png\\";}i:3;a:2:{s:4:\\"text\\";s:3:\\"GIF\\";s:5:\\"value\\";s:3:\\"gif\\";}i:4;a:2:{s:4:\\"text\\";s:4:\\"WebP\\";s:5:\\"value\\";s:4:\\"webp\\";}i:5;a:2:{s:4:\\"text\\";s:4:\\"AVIF\\";s:5:\\"value\\";s:4:\\"avif\\";}}s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:3:\\"tpl\\";a:7:{s:4:\\"name\\";s:3:\\"tpl\\";s:4:\\"desc\\";s:23:\\"imageplus.imageplus.tpl\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:15:\\"ImagePlus.image\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:5:\\"check\\";a:7:{s:4:\\"name\\";s:5:\\"check\\";s:4:\\"desc\\";s:25:\\"imageplus.imageplus.check\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * ImagePlus Snippet as alternative to Image+ TV Output Type\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlus($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlus class not found\';"}',
+        'guid' => 'cbb79d565e089b601ed3b6228808c96f',
+        'native_key' => NULL,
+        'signature' => 'a1abff557179fdf87468d67e664af97e',
+      ),
+      'fefa95513893b3f482e3de47ec3d8b68' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlusMigration","description":"Snippet to migrate the Image+ 2.x template variables and settings","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * ImagePlusMigration Snippet to migrate the Image+ 2.x template variables and settings\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusMigration($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration class not found\';","locked":0,"properties":"a:2:{s:6:\\"dryRun\\";a:7:{s:4:\\"name\\";s:6:\\"dryRun\\";s:4:\\"desc\\";s:35:\\"imageplus.imageplusmigration.dryRun\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:1;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:5:\\"calls\\";a:7:{s:4:\\"name\\";s:5:\\"calls\\";s:4:\\"desc\\";s:34:\\"imageplus.imageplusmigration.calls\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * ImagePlusMigration Snippet to migrate the Image+ 2.x template variables and settings\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusMigration($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusMigration class not found\';"}',
+        'guid' => '2e53561a75673786648c43953d8e67f9',
+        'native_key' => NULL,
+        'signature' => '907f50d2fb2a191b64ed6eed98c6bc71',
+      ),
+      '34af7f0dd766a14277053515e3acebec' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlusCleanup","description":"Snippet to remove the unused image crop files","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * ImagePlusCleanup Snippet to remove the unused image crop files\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusCleanup($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup class not found\';","locked":0,"properties":"a:4:{s:6:\\"dryRun\\";a:7:{s:4:\\"name\\";s:6:\\"dryRun\\";s:4:\\"desc\\";s:33:\\"imageplus.imagepluscleanup.dryRun\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:1;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:4:\\"path\\";a:7:{s:4:\\"name\\";s:4:\\"path\\";s:4:\\"desc\\";s:31:\\"imageplus.imagepluscleanup.path\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"source\\";a:7:{s:4:\\"name\\";s:6:\\"source\\";s:4:\\"desc\\";s:33:\\"imageplus.imagepluscleanup.source\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"minAge\\";a:7:{s:4:\\"name\\";s:6:\\"minAge\\";s:4:\\"desc\\";s:33:\\"imageplus.imagepluscleanup.minAge\\";s:4:\\"type\\";s:11:\\"numberfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:2:\\"24\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * ImagePlusCleanup Snippet to remove the unused image crop files\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusCleanup($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusCleanup class not found\';"}',
+        'guid' => '583ec0551981533b600e55135d47714e',
+        'native_key' => NULL,
+        'signature' => '90b5b31aa1dcdc71dc1086a096cc2769',
+      ),
+      '016e3fa067f8b0f96945e78f301b9747' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'class' => 'modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlusRecalculate","description":"Snippet to recalculate the image crops after changing the image crops input option","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * ImagePlusRecalculate Snippet to recalculate the image crops after changing the image crops input option\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusRecalculate($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate class not found\';","locked":0,"properties":"a:5:{s:6:\\"dryRun\\";a:7:{s:4:\\"name\\";s:6:\\"dryRun\\";s:4:\\"desc\\";s:37:\\"imageplus.imageplusrecalculate.dryRun\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:1;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:14:\\"skipWrongRatio\\";a:7:{s:4:\\"name\\";s:14:\\"skipWrongRatio\\";s:4:\\"desc\\";s:45:\\"imageplus.imageplusrecalculate.skipWrongRatio\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:1;s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:6:\\"tvname\\";a:7:{s:4:\\"name\\";s:6:\\"tvname\\";s:4:\\"desc\\";s:37:\\"imageplus.imageplusrecalculate.tvname\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:4:\\"crop\\";a:7:{s:4:\\"name\\";s:4:\\"crop\\";s:4:\\"desc\\";s:35:\\"imageplus.imageplusrecalculate.crop\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}s:5:\\"limit\\";a:7:{s:4:\\"name\\";s:5:\\"limit\\";s:4:\\"desc\\";s:36:\\"imageplus.imageplusrecalculate.limit\\";s:4:\\"type\\";s:11:\\"numberfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:1:\\"0\\";s:7:\\"lexicon\\";s:20:\\"imageplus:properties\\";s:4:\\"area\\";s:0:\\"\\";}}","moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * ImagePlusRecalculate Snippet to recalculate the image crops after changing the image crops input option\\n *\\n * @package imageplus\\n * @subpackage snippet\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\nuse TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\n$snippet = new ImagePlusRecalculate($modx, $scriptProperties);\\nif ($snippet instanceof TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate) {\\n    return $snippet->execute();\\n}\\nreturn \'TreehillStudio\\\\ImagePlus\\\\Snippets\\\\ImagePlusRecalculate class not found\';"}',
+        'guid' => '7bae96fe60753eabbef1f15f1e7c8a8c',
+        'native_key' => NULL,
+        'signature' => 'bd8bec46c3d26ad1c50288edff3d2abf',
+      ),
+    ),
+    'Plugins' => 
+    array (
+      '13e5831f9ecce553d33a965b3425a3f5' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '1cddbfccb28203de1b938ae88dc8e342' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnManagerPageBeforeRender","priority":0,"propertyset":0}',
+              'guid' => 'd668d5ed52d2e4aa3282dbb38a7c13d8',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnManagerPageBeforeRender',
+              ),
+              'signature' => 'ddd51085f2023df9aef679b4e237a17f',
+            ),
+            'cf6186dfb183d5c08b9086ef86813eb6' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnTVInputPropertiesList","priority":0,"propertyset":0}',
+              'guid' => '5226928cb339917b5ef3698a397215eb',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnTVInputPropertiesList',
+              ),
+              'signature' => 'bc7e5bc450210506d903083459c2136d',
+            ),
+            '061f9c154b9d699f1bcfb02d60e6cfc5' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnTVInputRenderList","priority":0,"propertyset":0}',
+              'guid' => '953b2a5f5ec826c62bcc55e61c483c83',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnTVInputRenderList',
+              ),
+              'signature' => '82a66b702924b037413beeae0d501f4e',
+            ),
+            '308d4d1adccddf2655625c1aeb217722' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnTVOutputRenderList","priority":0,"propertyset":0}',
+              'guid' => '190864f1c1d279bfdd3c359034112339',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnTVOutputRenderList',
+              ),
+              'signature' => 'f98b5e0d9578ce5e847d33a4f8ad1420',
+            ),
+            'f9ffb82cfa91f3f023ca261e6bbddc8d' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnTVOutputRenderPropertiesList","priority":0,"propertyset":0}',
+              'guid' => '55d6bce1645761dc359d6b8db1bacbec',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnTVOutputRenderPropertiesList',
+              ),
+              'signature' => 'efbbf269c259d743872f9401b93d6ba6',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => false,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+          ),
+        ),
+        'class' => 'modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ImagePlus","description":"Image+ runtime hooks - registers custom TV input & output types and includes javascripts on document edit pages.","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * Image+ Runtime Hooks\\n *\\n * @package imageplus\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'TreehillStudio\\\\ImagePlus\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($imageplus) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' could not be initialized!\', \'\', \'ImagePlus Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' was not found!\', \'\', \'ImagePlus Plugin\');\\n    }\\n}\\n\\nreturn;","locked":0,"properties":"a:0:{}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * Image+ Runtime Hooks\\n *\\n * @package imageplus\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'TreehillStudio\\\\ImagePlus\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'imageplus.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/imageplus\\/\');\\n\\/** @var ImagePlus $imageplus *\\/\\n$imageplus = $modx->getService(\'imageplus\', \'ImagePlus\', $corePath . \'model\\/imageplus\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($imageplus) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' could not be initialized!\', \'\', \'ImagePlus Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' was not found!\', \'\', \'ImagePlus Plugin\');\\n    }\\n}\\n\\nreturn;"}',
+        'guid' => '1270ff72586aeab6fdd42fcd600750df',
+        'native_key' => NULL,
+        'signature' => '59c938bdbd91d8040d6ef57acaae90b5',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'parent',
+        1 => 'category',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Chunks' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Templates' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'templatename',
+    ),
+    'TemplateVars' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => false,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'imageplus',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"imageplus-3.0.6-pl\\/modCategory\\/ff79b741de5d561d877c47dd1cb4b84b\\/0\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"imageplus"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"imageplus-3.0.6-pl\\/modCategory\\/ff79b741de5d561d877c47dd1cb4b84b\\/1\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"imageplus"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"imageplus-3.0.6-pl\\/modCategory\\/ff79b741de5d561d877c47dd1cb4b84b.resolve.cleanup.resolver","type":"php","name":"resolve.cleanup"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"imageplus-3.0.6-pl\\/modCategory\\/ff79b741de5d561d877c47dd1cb4b84b.resolve.migration.resolver","type":"php","name":"resolve.migration"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"imageplus-3.0.6-pl\\/modCategory\\/ff79b741de5d561d877c47dd1cb4b84b.resolve.treehillstudio.resolver","type":"php","name":"resolve.treehillstudio"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'dd8805d7186467093cae051687d20595',
+  'package' => 'modx',
+  'class' => 'modCategory',
+  'signature' => 'ff79b741de5d561d877c47dd1cb4b84b',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"ImagePlus","rank":0}',
+);

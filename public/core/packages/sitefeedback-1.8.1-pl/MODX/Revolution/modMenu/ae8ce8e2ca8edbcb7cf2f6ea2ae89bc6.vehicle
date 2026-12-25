@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'text',
+  'preserve_keys' => true,
+  'update_object' => true,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '7ead68faa60613580f50bfdd07822a73',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modMenu',
+  'signature' => 'ae8ce8e2ca8edbcb7cf2f6ea2ae89bc6',
+  'native_key' => 'sitefeedback.menu',
+  'object' => '{"text":"sitefeedback.menu","parent":"components","action":"home","description":"sitefeedback.menu_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"sitefeedback_view","namespace":"sitefeedback"}',
+);

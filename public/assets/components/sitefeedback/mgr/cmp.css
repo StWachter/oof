@@ -1,0 +1,653 @@
+/*
+ * SiteFeedback – Verwaltungsseite im Manager, alles unter .sfb-cmp
+ * Werte wie im MODX-3-Manager: 13 px Systemschrift, Hauptbutton Grün, Links Dunkelblau,
+ * weiße Flächen ohne Rahmen mit 3 px Radius, Beschriftungen fett in Grau.
+ */
+
+.sfb-cmp {
+    --sfb-ink: #000;
+    --sfb-text: #515151;
+    --sfb-muted: #6a747a;
+    --sfb-heading: #53595f;
+    --sfb-link: #234368;
+    --sfb-primary: #6cb24a;
+    --sfb-primary-hover: #5e9e40;
+    --sfb-danger: #be0000;
+    --sfb-line: #e4e4e4;
+    --sfb-field: #999;
+    --sfb-surface: #fff;
+    --sfb-subtle: #f5f5f5;
+    --sfb-focus: #234368;
+
+    /* eigener Scrollbereich wie bei den Manager-Seiten, sonst wächst #modx-content über das Fenster */
+    box-sizing: border-box;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 30px 40px;
+    color: var(--sfb-ink);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.sfb-cmp *,
+.sfb-cmp *::before,
+.sfb-cmp *::after {
+    box-sizing: border-box;
+}
+
+.sfb-cmp [hidden] {
+    display: none !important;
+}
+
+.sfb-cmp a {
+    color: var(--sfb-link);
+}
+
+/* Kopf: Titel links, Aktionen rechts */
+.sfb-cmp__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 4px;
+}
+
+.sfb-cmp__heading {
+    margin: 0;
+    color: var(--sfb-heading);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.sfb-cmp__headerActions,
+.sfb-cmp__toolbar,
+.sfb-cmp__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sfb-cmp__intro {
+    margin: 0 0 16px;
+    color: var(--sfb-muted);
+}
+
+.sfb-cmp__toolbar {
+    margin-bottom: 16px;
+}
+
+/* Buttons wie im Manager: weiß mit hellem Rahmen, Hauptaktion grün, Löschen rot */
+.sfb-cmp__button,
+.sfb-cmp__select,
+.sfb-cmp__textarea {
+    border-radius: 3px;
+    font: inherit;
+    color: var(--sfb-text);
+}
+
+.sfb-cmp__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 15px;
+    border: 1px solid var(--sfb-line);
+    background: var(--sfb-surface);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sfb-cmp a.sfb-cmp__button {
+    color: var(--sfb-text);
+}
+
+.sfb-cmp__button:hover {
+    border-color: #c8c8c8;
+    background: var(--sfb-subtle);
+}
+
+.sfb-cmp__button--primary {
+    border-color: var(--sfb-primary);
+    background: var(--sfb-primary);
+    color: #fff;
+}
+
+.sfb-cmp__button--primary:hover {
+    border-color: var(--sfb-primary-hover);
+    background: var(--sfb-primary-hover);
+}
+
+.sfb-cmp__button--danger {
+    color: var(--sfb-danger);
+}
+
+.sfb-cmp__button--danger:hover {
+    border-color: var(--sfb-danger);
+    background: #fff5f5;
+}
+
+/* Auswahlfelder mit eigenem Pfeil und Abstand zum rechten Rand */
+.sfb-cmp__select {
+    min-height: 36px;
+    padding: 6px 34px 6px 10px;
+    border: 1px solid var(--sfb-field);
+    background: var(--sfb-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23515151' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.sfb-cmp__button:focus-visible,
+.sfb-cmp__select:focus-visible,
+.sfb-cmp__textarea:focus-visible,
+.sfb-cmp__link:focus-visible,
+.sfb-cmp__check:focus-visible,
+.sfb-cmp a:focus-visible {
+    outline: 2px solid var(--sfb-focus);
+    outline-offset: 2px;
+}
+
+.sfb-cmp__notice {
+    margin: 0 0 16px;
+    padding: 10px 15px;
+    border-radius: 3px;
+    background: #eef3f9;
+    color: var(--sfb-link);
+}
+
+.sfb-cmp__notice--error {
+    background: #fdecea;
+    color: var(--sfb-danger);
+}
+
+/* Spalten: Liste und Details */
+.sfb-cmp__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 15px;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .sfb-cmp__columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.sfb-cmp__list,
+.sfb-cmp__detail {
+    padding: 15px;
+    border-radius: 3px;
+    background: var(--sfb-surface);
+}
+
+/* breite Tabellen scrollen in ihrer Box statt hinauszuragen */
+.sfb-cmp__list {
+    overflow-x: auto;
+}
+
+/* Details bleiben beim Scrollen der Liste im Bild */
+.sfb-cmp__detail {
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+@media (max-width: 1000px) {
+    .sfb-cmp__detail {
+        position: static;
+        max-height: none;
+    }
+}
+
+.sfb-cmp__muted {
+    margin: 0;
+    color: var(--sfb-muted);
+}
+
+/* Mehrfachauswahl */
+.sfb-cmp__bulk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 3px;
+    background: var(--sfb-subtle);
+}
+
+.sfb-cmp__bulk strong {
+    margin-right: 4px;
+    color: var(--sfb-text);
+}
+
+.sfb-cmp__bulkClear {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+/* Tabelle wie das Grid im Manager */
+.sfb-cmp__table,
+.sfb-cmp__context {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sfb-cmp__table th,
+.sfb-cmp__table td,
+.sfb-cmp__context th,
+.sfb-cmp__context td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #ececec;
+    text-align: left;
+    vertical-align: top;
+}
+
+.sfb-cmp__table th {
+    color: #696969;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sfb-cmp__checkCell {
+    width: 1%;
+}
+
+.sfb-cmp__check {
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+    cursor: pointer;
+}
+
+.sfb-cmp__nowrap {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.sfb-cmp__number {
+    color: var(--sfb-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sfb-cmp__row--active {
+    background: #f2f6fa;
+}
+
+/* Erledigte stehen unten und sind zurückgenommen (Kontrast bleibt lesbar) */
+.sfb-cmp__row--done td,
+.sfb-cmp__row--done .sfb-cmp__link {
+    color: var(--sfb-muted);
+}
+
+.sfb-cmp__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sfb-link);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sfb-cmp__link:hover {
+    text-decoration: underline;
+}
+
+/* Kennzeichen: Art, Dringend, Status */
+.sfb-cmp__tag,
+.sfb-cmp__status {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+.sfb-cmp__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.sfb-cmp__tag {
+    background: #ececec;
+    color: var(--sfb-text);
+}
+
+.sfb-cmp__tag--error {
+    background: #fdecea;
+    color: var(--sfb-danger);
+}
+
+.sfb-cmp__status--open {
+    background: #fff4d6;
+    color: #6b4800;
+}
+
+.sfb-cmp__status--done {
+    background: #e7f3e0;
+    color: #3a6d22;
+}
+
+.sfb-cmp__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--sfb-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.sfb-cmp__count svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+
+/* Details */
+.sfb-cmp__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sfb-cmp__title {
+    margin: 0;
+    color: var(--sfb-text);
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+.sfb-cmp__actions {
+    margin: 12px 0 16px;
+}
+
+/* Lesemodus ohne Aktionsleiste: Abstand zwischen Kopf und Beschreibung */
+.sfb-cmp--own .sfb-cmp__description {
+    margin-top: 14px;
+}
+
+/* Freitext der Meldung als abgesetzte Box */
+.sfb-cmp__description {
+    margin: 0 0 4px;
+    padding: 12px 14px;
+    border: 1px solid #e4e4e4;
+    border-left: 3px solid var(--sfb-link);
+    border-radius: 3px;
+    background: #f8f9fa;
+    color: var(--sfb-text);
+    line-height: 1.5;
+}
+
+.sfb-cmp__description,
+.sfb-cmp__commentBody {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sfb-cmp__subheading {
+    margin: 20px 0 8px;
+    color: var(--sfb-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sfb-cmp__images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sfb-cmp__image img {
+    display: block;
+    max-width: 160px;
+    max-height: 120px;
+    border: 1px solid var(--sfb-line);
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.sfb-cmp__image--more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    min-height: 64px; /* streckt sich auf die Höhe der Vorschaubilder */
+    border: 1px solid var(--sfb-line);
+    border-radius: 3px;
+    background: var(--sfb-subtle);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sfb-cmp__image--more:hover {
+    background: #ececec;
+}
+
+.sfb-cmp__context th {
+    width: 30%;
+    color: var(--sfb-text);
+    font-weight: 700;
+}
+
+.sfb-cmp__context td {
+    overflow-wrap: anywhere;
+}
+
+/* Technische Details zum Aufklappen */
+.sfb-cmp__technical {
+    margin-top: 12px;
+}
+
+.sfb-cmp__technical summary {
+    padding: 6px 0;
+    color: var(--sfb-link);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sfb-cmp__technical summary:focus-visible {
+    outline: 2px solid var(--sfb-link);
+    outline-offset: 2px;
+}
+
+.sfb-cmp__pre {
+    white-space: pre-line; /* Konsolenfehler je Zeile */
+}
+
+.sfb-cmp__comments {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sfb-cmp__comment {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--sfb-line);
+    border-radius: 0 3px 3px 0;
+    background: var(--sfb-subtle);
+}
+
+.sfb-cmp__comment--cli {
+    border-left-color: var(--sfb-link);
+}
+
+.sfb-cmp__commentForm {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    margin-top: 12px;
+}
+
+.sfb-cmp__textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--sfb-field);
+    background: var(--sfb-surface);
+    resize: vertical;
+}
+
+/* unsichtbares Textfeld zum Kopieren ohne Clipboard-API */
+.sfb-cmp__copy {
+    position: fixed;
+    left: -10000px;
+    opacity: 0;
+}
+
+/* Dialog „Zugriff“ */
+.sfb-cmp__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483003; /* über dem Feedback-Reiter */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 20, 20, 0.5);
+}
+
+.sfb-cmp__dialog {
+    width: min(460px, 100%);
+    max-height: 100%;
+    overflow: auto;
+    padding: 20px 22px;
+    border-radius: 3px;
+    background: var(--sfb-surface);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.sfb-cmp__dialogTitle {
+    margin: 0 0 6px;
+    color: var(--sfb-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sfb-cmp__accessList {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #ececec;
+}
+
+.sfb-cmp__accessList li {
+    border-bottom: 1px solid #ececec;
+}
+
+.sfb-cmp__accessItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 2px;
+}
+
+.sfb-cmp__accessItem .sfb-cmp__select {
+    flex: 0 0 190px;
+}
+
+.sfb-cmp__dialogActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+/* Lightbox für Bilder */
+.sfb-cmp__lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483003; /* über dem Feedback-Reiter */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 72px;
+    background: rgba(20, 20, 20, 0.88);
+}
+
+.sfb-cmp__lightboxImage {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.sfb-cmp__lightboxClose,
+.sfb-cmp__lightboxNav {
+    position: absolute;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1a1a1a;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sfb-cmp__lightboxClose {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+}
+
+.sfb-cmp__lightboxNav {
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    font-size: 30px;
+}
+
+.sfb-cmp__lightboxNav[hidden] {
+    display: none; /* Lightbox hängt an <body>, außerhalb von .sfb-cmp */
+}
+
+.sfb-cmp__lightboxNav--prev {
+    left: 14px;
+}
+
+.sfb-cmp__lightboxNav--next {
+    right: 14px;
+}
+
+.sfb-cmp__lightboxClose:focus-visible,
+.sfb-cmp__lightboxNav:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.sfb-cmp__lightboxCount {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    color: #fff;
+    font-size: 13px;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 600px) {
+    .sfb-cmp {
+        padding: 15px 15px 30px;
+    }
+
+    .sfb-cmp__lightbox {
+        padding: 56px 8px;
+    }
+}

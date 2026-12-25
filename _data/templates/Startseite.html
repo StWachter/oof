@@ -1,78 +1,149 @@
 id: 1
 templatename: Startseite
-description: ''
+description: 'Design Pop: Startseite mit Intro, Laufband, „Neu im Shop“ (3 neueste Produkte), Kategorien, Work-Collage, Über mich, Infoleiste. Texte im Lexikon (site, oo.home.*).'
 category: Admin
 icon: icon-home
 properties: 'a:0:{}'
 
 -----
 
-[[$htmlHeaderLanding]]
-                
-        [[$header]]
-        
-        <!-- introLogo -->
-        <div class="container">
-            <figure class="introLogo__wrapper animateIn animateIn--toTop animateIn--fade" data-animation-delay=".2">
-                <img src="[[*introAnimation]]" alt="Intro-Animation" class="introLogo">
-            </figure>
-            <div class="text content animateIn animateIn--toTop animateIn--fade" data-animation-delay=".4">
-                [[*content]]
+[[$htmlHeader]]
+
+<section class="intro">
+    <div class="intro__grid">
+        <div class="intro__text">
+            <p class="pill a-rise1">[[%oo.home.hello]]</p>
+            <h1 class="intro__title">
+                <span class="a-rise2">[[%oo.home.first]]</span>
+                <span class="a-rise3">[[%oo.home.last]]</span>
+                <span><span class="intro__badge a-wiggle">[[%oo.home.badge]]</span></span>
+            </h1>
+            <p class="lead a-rise4">[[%oo.home.intro]]</p>
+            <div class="actions a-rise4">
+                <a class="btn btn--accent" href="[[~[[++site_shop]]]]">[[%oo.btn.shop]] [[popIcon? &i=`arrow`]]</a>
+                <a class="btn btn--lime" href="[[~[[++site_work]]]]">[[%oo.btn.portfolio]]</a>
             </div>
         </div>
-        
-        [[-
-        <!-- instagram -->
-        <div class="pt6">
-            <div class="container">
-                <div class="text content">
-                    FOLLOW ME ON INSTAGRAM:
-                </div>
-                <ul class="instagram pt2">
-                    <li>
-                        <a target="_blank" href="">
-                            <img class="instagram__image" src="/assets/image-cache/poster-mockupcofffee-duplicate.fab3f405.3336beca.jpg" alt="">
-                        </a>
-                    </li>
-                    <li>
-                        <a target="_blank" href="">
-                            <img class="instagram__image" src="/assets/image-cache/poster-mockupcofffee-duplicate.fab3f405.3336beca.jpg" alt="">
-                        </a>
-                    </li>
-                    <li>
-                        <a target="_blank" href="">
-                            <img class="instagram__image" src="/assets/image-cache/poster-mockupcofffee-duplicate.fab3f405.3336beca.jpg" alt="">
-                          </a>
-                    </li>
-               
-                    
-                    !socialFeed?
-                        &tpl=`instagramTpl`
-                        &limit=`3`
-                        &cacheTime=`3600`
-                        &cacheKey=`socialFeed`
-                    
-                </ul>
-            </div>
-        </div>
-        ]]
-        
-        
-        <!-- backgroundImage -->
-        <figure class="backgroundImage__wrapper animateIn animateIn--toTop animateIn--fade" data-animation-delay=".6" style="margin-top:-50px">
+        <div class="intro__art">
+            [[$popStar? &c=`#ced34c` &s=`44` &a=`tw1` &pos=`left:4%;top:14%`]]
+            [[$popStar? &c=`#fec4ef` &s=`30` &a=`tw2` &pos=`left:16%;top:46%`]]
+            [[$popStar? &c=`#becdf8` &s=`36` &a=`tw3` &pos=`right:30%;top:2%`]]
+            [[$popStar? &c=`#ff8e24` &s=`26` &a=`tw2` &pos=`right:4%;top:52%`]]
             <picture>
-                <source type="image/webp" srcset="[[*backgroundImage:pThumb=`w=600&f=webp`]] 600w, [[*backgroundImage:pThumb=`w=1000&f=webp`]] 1000w, [[*backgroundImage:pThumb=`w=1500&f=webp`]] 1500w" sizes="(max-width: 1000px) 100vw, 1000px">
-                <img class="backgroundImage" width="900" height="900" src="[[*backgroundImage:pThumb=`w=1000`]]" alt="[[*pagetitle:htmlent]]" fetchpriority="high">
+                <source type="image/webp" srcset="[[*backgroundImage:pThumb=`w=600&f=webp`]] 600w, [[*backgroundImage:pThumb=`w=1080&f=webp`]] 1080w" sizes="(max-width: 700px) 100vw, 540px">
+                <img src="[[*backgroundImage:pThumb=`w=1080`]]" width="540" height="540" alt="[[%oo.home.art.alt]]" fetchpriority="high">
             </picture>
-        </figure>
-        
-        [[$footer?
-            &footerClass=`footer--landing`
-        ]]
-        
-        
-        
-        [[$scripts]]
+            [[pdoResources?
+                &parents=`[[++site_shop]]`
+                &depth=`0`
+                &limit=`1`
+                &where=`{"hidemenu:=":"1"}`
+                &sortby=`{"publishedon":"DESC","createdon":"DESC"}`
+                &tpl=`ringNewTpl`
+                &ringPos=`top:0;right:0`
+            ]]
+        </div>
+    </div>
+</section>
 
+[[popBand?
+    &words=`[[%oo.home.band]]`
+    &images=`[[pdoResources? &parents=`[[++site_shop]]` &depth=`0` &limit=`4` &where=`{"hidemenu:=":"1"}` &sortby=`menuindex` &includeTVs=`productImage` &processTVs=`1` &tvPrefix=`` &tpl=`popBandImgTpl` &outputSeparator=`||`]]`
+]]
+
+<section class="section section--cream">
+    [[$popStar? &c=`#ced34c` &s=`40` &a=`tw3` &pos=`left:5%;top:120px`]]
+    [[$popStar? &c=`#ff8e24` &s=`30` &a=`tw1` &pos=`right:7%;top:200px`]]
+    <div class="wrap wrap--s stack stack--l">
+        <div class="head-block">
+            <p class="eyebrow rv-pop">[[%oo.shop.eyebrow]]</p>
+            <h2 class="display display--l rv">[[%oo.home.shop.title]]</h2>
+            <p class="lead rv d3">[[%oo.home.shop.sub]]</p>
+        </div>
+        <ul class="grid grid--3">
+            [[pdoResources?
+                &parents=`[[++site_shop]]`
+                &depth=`0`
+                &limit=`3`
+                &where=`{"hidemenu:=":"1"}`
+                &sortby=`{"publishedon":"DESC","createdon":"DESC"}`
+                &includeTVs=`productVariants,productImage,productPrice,productMarketingPrice,productOverlayColor,productOverlay,productButton,productCategory,productCategorySecond`
+                &processTVs=`1`
+                &tvPrefix=``
+                &tpl=`galleryTpl`
+            ]]
+        </ul>
+        <nav class="rows" aria-label="[[%oo.home.cats]]">
+            <a class="row rv-l" href="[[~[[++site_shop]]]]#cards"><span class="row__title">[[%product.category.2]]</span><span class="row__meta">[[%oo.home.cat.cards]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
+            <a class="row rv-l d2" href="[[~[[++site_shop]]]]#prints"><span class="row__title">[[%product.category.1]]</span><span class="row__meta">[[%oo.home.cat.prints]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
+            <a class="row rv-l d3" href="[[~[[++site_shop]]]]#large"><span class="row__title">Large Prints</span><span class="row__meta">[[%oo.home.cat.large]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
+            <a class="row rv-l d4" href="[[~[[++site_shop]]]]#more"><span class="row__title">[[%product.category.3]]</span><span class="row__meta">[[%oo.home.cat.more]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
+        </nav>
+    </div>
+</section>
+
+<section class="section section--accent">
+    [[$popStar? &c=`#ced34c` &s=`60` &a=`tw2` &flat=`1` &pos=`left:4%;top:56px`]]
+    [[$popStar? &c=`#fec4ef` &s=`44` &a=`tw1` &flat=`1` &pos=`right:5%;bottom:56px`]]
+    <div class="wrap split">
+        <div class="stack">
+            <p class="eyebrow eyebrow--lime rv-pop">Work</p>
+            <h2 class="display display--m rv">[[%oo.work.title]]</h2>
+            <p class="lead rv d2">[[%oo.work.text]]</p>
+            <div class="actions rv d3">
+                <a class="btn btn--orange" href="[[~[[++site_work]]]]">[[%oo.btn.toportfolio]] [[popIcon? &i=`arrow`]]</a>
+                <a class="link-line link-line--on-dark" href="mailto:[[++contactEmail:default=`hej@ohofi.de`]]">[[++contactEmail:default=`hej@ohofi.de`]]</a>
+            </div>
+        </div>
+        <div class="collage">
+            [[pdoResources?
+                &parents=`[[++site_work]]`
+                &depth=`0`
+                &limit=`4`
+                &sortby=`menuindex`
+                &sortdir=`ASC`
+                &includeTVs=`portfolioImage,productOverlayColor`
+                &processTVs=`1`
+                &tvPrefix=``
+                &tpl=`collageTpl`
+            ]]
+        </div>
+    </div>
+</section>
+
+[[popBand? &words=`[[%oo.work.band]]` &cls=`orange` &reverse=`1` &small=`1`]]
+
+<section class="section section--pink">
+    <div class="wrap wrap--s stack">
+        <h2 class="hello">
+            <span class="rv">[[%oo.home.about.t1]]</span> <span class="rv d2">[[%oo.home.about.t2]]</span>
+            <span class="rv-pop d3">[[pdoResources? &parents=`0` &resources=`[[++site_about]]` &limit=`1` &includeTVs=`megaImage` &processTVs=`1` &tvPrefix=`` &tpl=`popFaceTpl`]]</span>
+            <span class="rv d4">[[%oo.home.about.t3]]</span>
+        </h2>
+        <div class="duo">
+            <p class="rv">[[%oo.home.about.text]]</p>
+            <div class="stack rv d2">
+                <p><strong>[[%oo.home.about.cta]]</strong></p>
+                <div class="actions">
+                    <a class="btn" href="[[~[[++site_about]]]]">[[%oo.btn.more]]</a>
+                    <a class="link-line link-line--purple" href="https://www.instagram.com/oh.ofi/" target="_blank" rel="noopener">[[%oo.instagram]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    [[popRing?
+        &text=`[[%oo.ring.write]]`
+        &href=`mailto:[[++contactEmail:default=`hej@ohofi.de`]]`
+        &label=`[[%oo.ring.write.label]]`
+        &core=`[[popIcon? &i=`mail` &size=`34`]]`
+        &coreClear=`1`
+        &size=`132`
+        &font=`13.5`
+        &cls=`hello-ring rv-spin`
+    ]]
+</section>
+
+[[$infoStrip]]
+
+[[$footer]]
 [[$htmlFooter]]
-

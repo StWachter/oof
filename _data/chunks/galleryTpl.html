@@ -1,36 +1,30 @@
 id: 12
 source: 2
 name: galleryTpl
-description: ''
+description: 'Design Pop: Produktkarte (Shop, Startseite „Neu im Shop“). Filterklassen aus productCategory/-Second, Sale aus Streichpreis.'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-
-
-<li class="js-filter-element all [[+productMarketingPrice:notempty=`sale`]] [[+productCategory:tvLabel:filterPathSegment]] [[+productCategorySecond:tvLabel:filterPathSegment]]">
-    <a href="[[~[[+id]]]]" class="gallery__item gallery__item--[[+productOverlayColor]]" id="produkt-[[+id]]">
-        <figure class="gallery__imageWrapper">
+<li class="js-shop-item" id="produkt-[[+id]]" data-cats="all[[+productMarketingPrice:notempty=` sale`]] [[+productCategory:tvLabel:filterPathSegment]] [[+productCategorySecond:tvLabel:filterPathSegment]]" data-title="[[+pagetitle:htmlent]]">
+    <a class="card card--t[[+idx:mod=`4`:add=`1`]] card--[[+productOverlayColor:default=`color1`]] rv-tilt d[[+idx:mod=`3`:add=`2`]]" href="[[~[[+id]]]]">
+        <span class="card__media">
             <picture>
-                <source type="image/webp" srcset="[[+productImage:pThumb=`w=400&f=webp`]] 400w, [[+productImage:pThumb=`w=800&f=webp`]] 800w" sizes="(max-width: 700px) calc(100vw - 80px), (max-width: 1000px) calc(50vw - 65px), 400px">
-                <img class="gallery__image" width="400" height="400" src="[[+productImage:pThumb=`w=800`]]" alt="[[+pagetitle:htmlent]]" loading="lazy" decoding="async">
+                <source type="image/webp" srcset="[[+productImage:pThumb=`w=400&f=webp`]] 400w, [[+productImage:pThumb=`w=800&f=webp`]] 800w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 60px), 400px">
+                <img src="[[+productImage:pThumb=`w=800`]]" width="400" height="400" alt="[[+pagetitle:htmlent]]" loading="lazy" decoding="async">
             </picture>
-            <figcaption class="gallery__overlay">
-                [[+productOverlay]]
-            </figcaption>
-        </figure>
-        [[+productButton:notempty=`<img src="[[++checksumfile.assets_path]]img/[[+productButton]].png" alt="" class="gallery__button gallery__button[[+productButtonPosition]]">`]]
+        </span>
+        [[+productOverlay:notempty=`<span class="card__overlay" aria-hidden="true">[[+productOverlay]]</span>`]]
+        [[+productButton:popBadge=`[[+productMarketingPrice]]`]]
+        <span class="card__body">
+            <span class="card__title">[[+pagetitle]]</span>
+            <span class="card__price">[[getImageList:notempty=`[[%oo.from]] `?
+                &tvname=`productVariants`
+                &tpl=`productTestTpl`
+                &limit=`1`
+                &docid=`[[+id]]`
+            ]][[+productMarketingPrice:notempty=`<s>[[+productMarketingPrice:formatPrice]] €</s> `]][[+productPrice:formatPrice]] €</span>
+        </span>
     </a>
-    <div class="gallery__caption">
-        <div>[[+pagetitle]]</div>
-        
-        <div style="font-size:.8em;">[[getImageList:notempty=`from `?
-            &tvname=`productVariants`
-            &tpl=`productTestTpl`
-            &limit=`1`
-            &docid=`[[+id]]`
-        ]][[+productMarketingPrice:notempty=`<span class="cartForm__price" style="text-decoration:line-through;margin-right:10px;">[[+productMarketingPrice:formatPrice]] €</span>`]]
-[[+productMarketingPrice:is=``:then=`[[+productPrice:formatPrice]]€`:else=`<span style="color:#BBFF33">[[+productPrice:formatPrice]]€</span>`]]</div>
-    </div>
 </li>

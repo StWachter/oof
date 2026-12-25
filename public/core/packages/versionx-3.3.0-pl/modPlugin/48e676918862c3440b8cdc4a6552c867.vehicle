@@ -1,0 +1,320 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'PluginEvents' => 
+    array (
+      '797b29fbed23f5bc360712206f9a25e5' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnMODXInit","priority":10,"propertyset":0}',
+        'guid' => '3c795d2fcf36b145f8648006fb5b8bfd',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnMODXInit',
+        ),
+        'signature' => 'd7991ab93ef47cd61b662df063c8652e',
+      ),
+      '817845f4fe85ccea7053ee1a4d377165' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnDocFormSave","priority":10,"propertyset":0}',
+        'guid' => '7901b301177b1d4aaca502d5bd546c73',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnDocFormSave',
+        ),
+        'signature' => '0c580425933ca16d359e080754eb66a0',
+      ),
+      '09219163575fc05f43131efad6b75c5e' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTempFormSave","priority":10,"propertyset":0}',
+        'guid' => 'a24bbd23c027b6c7beecbd29d94e0d7e',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTempFormSave',
+        ),
+        'signature' => 'b3f0a83f62c620c0bcfdb3b077fee8d4',
+      ),
+      '2ee566d614cc58b1caf3a7e009c9e4ee' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTVFormSave","priority":10,"propertyset":0}',
+        'guid' => '6099870c36d7796823d247e40a4a3277',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTVFormSave',
+        ),
+        'signature' => 'f13ea7f60de869eff1f4dcd0064b7da4',
+      ),
+      'e5874e0cc3337eea109bab5ad3f8d459' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnChunkFormSave","priority":10,"propertyset":0}',
+        'guid' => '31f55c659785ddf596a725b4bd06d62f',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnChunkFormSave',
+        ),
+        'signature' => 'b2024a44e9951fa54097090424a2b14a',
+      ),
+      'a98b58c2bb86616e7070ed8f0e4226a5' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnSnipFormSave","priority":10,"propertyset":0}',
+        'guid' => '831845682bb9265ca3a18e38fce730ca',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnSnipFormSave',
+        ),
+        'signature' => '18681bb32d41ea2a090ad419e3b489b7',
+      ),
+      '17ff0a7a80405fae29857c1f55d3054b' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnPluginFormSave","priority":10,"propertyset":0}',
+        'guid' => 'b9d224eb1316bd73d56f7aca226683c7',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnPluginFormSave',
+        ),
+        'signature' => '1c4579bdbe11fe4d9354cb02a556f2bf',
+      ),
+      'bd21914bd708f3a59f763f78aa75ad9b' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnDocFormPrerender","priority":10,"propertyset":0}',
+        'guid' => 'ef4ebf42d869b915c80bceb66be41b8a',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnDocFormPrerender',
+        ),
+        'signature' => 'f8de5029e5be5c81169e0fb70238b467',
+      ),
+      'e27871cd7ce69728612331a9b1b52ed4' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTempFormPrerender","priority":10,"propertyset":0}',
+        'guid' => 'cfa28dfa13364cb35d20ed1b5ce46329',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTempFormPrerender',
+        ),
+        'signature' => '4735abd03f589f96a33aac6ab505bc9b',
+      ),
+      '3fe9264960cd451de4aacc31c690b958' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTVFormPrerender","priority":10,"propertyset":0}',
+        'guid' => 'e646dc3b4d6674de66779a719f9e4e82',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTVFormPrerender',
+        ),
+        'signature' => '92cf954c5f4fd5751158a91bfb5c8a3a',
+      ),
+      '94252cb4b06f085a3b91f15557f02ad1' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnChunkFormPrerender","priority":10,"propertyset":0}',
+        'guid' => '95abba5017b45a2a0b01b0b6a75b9495',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnChunkFormPrerender',
+        ),
+        'signature' => '993e7db7b5ec0a8ca6c4c894cacbc802',
+      ),
+      '538592a626b9c03b7d45f172aaca6d97' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnSnipFormPrerender","priority":10,"propertyset":0}',
+        'guid' => '5e1bc8119919a62f23a9e886fb6bb99a',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnSnipFormPrerender',
+        ),
+        'signature' => '5fa2b86308c081563c345f1c420431ae',
+      ),
+      '42a5b4d3ee7d83a1f670b1f65edab562' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnPluginFormPrerender","priority":10,"propertyset":0}',
+        'guid' => 'beed8697f0a7d88646acccb7deac397c',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnPluginFormPrerender',
+        ),
+        'signature' => 'daf329fa6d03bf23066c5928ecc8a745',
+      ),
+      'c1c8acff6e0f4af4124ee5d6fbf622ca' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"FredOnFredResourceSave","priority":10,"propertyset":0}',
+        'guid' => 'e1e965b9c9a29193bc06a9fc8c967eaa',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'FredOnFredResourceSave',
+        ),
+        'signature' => '688409ffac47bd04ae2c038332adb175',
+      ),
+      'c7eead5d719c6b1e7afcb2916b3266df' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnSiteRefresh","priority":10,"propertyset":0}',
+        'guid' => '63e16ea10c80b3acdf4e56b16f1c07e7',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnSiteRefresh',
+        ),
+        'signature' => '5d4e6bfacbfeac28006573ace94ba3f5',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'PluginEvents' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => false,
+      'unique_key' => 
+      array (
+        0 => 'pluginid',
+        1 => 'event',
+      ),
+    ),
+  ),
+  'namespace' => 'versionx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'f10c81036bcd9b1a736d5f6bf7132bc4',
+  'package' => 'modx',
+  'class' => 'modPlugin',
+  'signature' => '48e676918862c3440b8cdc4a6552c867',
+  'native_key' => 1,
+  'object' => '{"id":1,"source":0,"property_preprocess":0,"name":"VersionX","description":"The plugin that enables VersionX of tracking your content.","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * VersionX\\n *\\n * @package versionx\\n *\\n * @var modX $modx\\n * @var VersionX $versionX\\n * @var int $id\\n * @var string $mode\\n * @var modResource $resource\\n * @var modTemplate|\\\\MODX\\\\Revolution\\\\modTemplate $template\\n * @var modTemplateVar $tv\\n * @var modChunk|\\\\MODX\\\\Revolution\\\\modChunk $chunk\\n * @var modSnippet|\\\\MODX\\\\Revolution\\\\modSnippet $snippet\\n * @var modPlugin|\\\\MODX\\\\Revolution\\\\modPluginEvent $plugin\\n*\\/\\n\\nuse Carbon\\\\Carbon;\\nuse modmore\\\\VersionX\\\\Enums\\\\RevertAction;\\nuse modmore\\\\VersionX\\\\Types\\\\Chunk;\\nuse modmore\\\\VersionX\\\\Types\\\\Plugin;\\nuse modmore\\\\VersionX\\\\Types\\\\Snippet;\\nuse modmore\\\\VersionX\\\\Types\\\\TV;\\nuse modmore\\\\VersionX\\\\Types\\\\Resource;\\nuse modmore\\\\VersionX\\\\Types\\\\Template;\\nuse modmore\\\\VersionX\\\\VersionX;\\n\\n$eventName = $modx->event->name;\\n\\n$path = $modx->getOption(\'versionx.core_path\', null, MODX_CORE_PATH . \'components\\/versionx\\/\');\\nrequire $path . \'vendor\\/autoload.php\';\\n\\nif (!$versionX = new VersionX($modx)) {\\n    $modx->log(modX::LOG_LEVEL_ERROR, \'Could not load VersionX\');\\n    return;\\n}\\n\\nswitch($eventName) {\\n    case \'OnDocFormSave\':\\n    case \'FredOnFredResourceSave\':\\n        if ($modx->getOption(\'versionx.enable.resources\',null,true) && $id) {\\n            $type = new Resource($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnTempFormSave\':\\n        if ($modx->getOption(\'versionx.enable.templates\',null,true) && $id) {\\n            $type = new Template($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnTVFormSave\':\\n        if ($modx->getOption(\'versionx.enable.templatevariables\',null,true) && $id) {\\n            $type = new TV($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnChunkFormSave\':\\n        if ($modx->getOption(\'versionx.enable.chunks\',null,true) && $id) {\\n            $type = new Chunk($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnSnipFormSave\':\\n        if ($modx->getOption(\'versionx.enable.snippets\',null,true) && $id) {\\n            $type = new Snippet($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnPluginFormSave\':\\n        if ($modx->getOption(\'versionx.enable.plugins\',null,true) && $id) {\\n            $type = new Plugin($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnBeforeManagerPageInit\': \\/\\/ Required for autoloading\\n    case \'OnManagerPageInit\':\\n    case \'OnHandleRequest\':\\n\\n        break;\\n\\n    \\/* Add tabs *\\/\\n    case \'OnDocFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.resource\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Resource($versionX));\\n        }\\n        break;\\n\\n    case \'OnTempFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.template\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Template($versionX));\\n        }\\n        break;\\n\\n    case \'OnTVFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.templatevariable\',null,true)) {\\n            $versionX->outputVersionsTab($id, new TV($versionX));\\n        }\\n        break;\\n\\n    case \'OnChunkFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.chunk\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Chunk($versionX));\\n        }\\n        break;\\n\\n    case \'OnSnipFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.snippet\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Snippet($versionX));\\n        }\\n        break;\\n\\n    case \'OnPluginFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.plugin\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Plugin($versionX));\\n        }\\n        break;\\n\\n    case \'OnResourceMagicPreview\':\\n        \\/**  @var array $properties *\\/\\n        if (empty($properties[\'versionx\'])) {\\n            break;\\n        }\\n\\n        $versionX = new VersionX($modx);\\n        $deltaId = $properties[\'delta_id\'];\\n\\n        $delta = $modx->getObject(\\\\vxDelta::class, [\'id\' => $deltaId]);\\n        if ($delta->get(\'type_class\') !== Resource::class) {\\n            break;\\n        };\\n\\n        $previewType = new \\\\modmore\\\\VersionX\\\\Types\\\\ResourcePreview($versionX);\\n\\n        \\/\\/ Check type of revert preview (\'delta\' or \'point in time\')\\n        if ($properties[\'revert\'] === \'delta\') {\\n            $now = Carbon::now()->toDateTimeString();\\n            $fields = $modx->getCollection(\\\\vxDeltaField::class, [\\n                \'delta\' => $deltaId,\\n            ]);\\n            foreach ($fields as $field) {\\n                $resource->set($field->get(\'field\'), $field->get(\'before\'));\\n            }\\n            $resource = $previewType->afterRevert(RevertAction::DELTA, $fields, $resource, $now);\\n        }\\n        elseif ($properties[\'revert\'] === \'pit\') {\\n            \\/\\/ Get the first version of every field after the \\"time_end\\" on the selected delta\\n            $fields = [];\\n            foreach ($versionX->deltas()->getClosestDeltaFields($previewType, $resource, [], $delta->get(\'time_start\')) as $item) {\\n                $fields[$item->get(\'field\')] = $item;\\n            }\\n            \\/\\/ Apply the field values to the object\\n            \\/\\/ We want to revert to all fields to the after value of a specific point in time.\\n            foreach ($fields as $field) {\\n                $resource->set($field->get(\'field\'), $field->get(\'before\'));\\n            }\\n        }\\n\\n        break;\\n    case \'OnSiteRefresh\':\\n        $versionX->deltas()->cleanup();\\n        break;\\n}\\n\\nreturn true;","locked":0,"properties":null,"disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * VersionX\\n *\\n * @package versionx\\n *\\n * @var modX $modx\\n * @var VersionX $versionX\\n * @var int $id\\n * @var string $mode\\n * @var modResource $resource\\n * @var modTemplate|\\\\MODX\\\\Revolution\\\\modTemplate $template\\n * @var modTemplateVar $tv\\n * @var modChunk|\\\\MODX\\\\Revolution\\\\modChunk $chunk\\n * @var modSnippet|\\\\MODX\\\\Revolution\\\\modSnippet $snippet\\n * @var modPlugin|\\\\MODX\\\\Revolution\\\\modPluginEvent $plugin\\n*\\/\\n\\nuse Carbon\\\\Carbon;\\nuse modmore\\\\VersionX\\\\Enums\\\\RevertAction;\\nuse modmore\\\\VersionX\\\\Types\\\\Chunk;\\nuse modmore\\\\VersionX\\\\Types\\\\Plugin;\\nuse modmore\\\\VersionX\\\\Types\\\\Snippet;\\nuse modmore\\\\VersionX\\\\Types\\\\TV;\\nuse modmore\\\\VersionX\\\\Types\\\\Resource;\\nuse modmore\\\\VersionX\\\\Types\\\\Template;\\nuse modmore\\\\VersionX\\\\VersionX;\\n\\n$eventName = $modx->event->name;\\n\\n$path = $modx->getOption(\'versionx.core_path\', null, MODX_CORE_PATH . \'components\\/versionx\\/\');\\nrequire $path . \'vendor\\/autoload.php\';\\n\\nif (!$versionX = new VersionX($modx)) {\\n    $modx->log(modX::LOG_LEVEL_ERROR, \'Could not load VersionX\');\\n    return;\\n}\\n\\nswitch($eventName) {\\n    case \'OnDocFormSave\':\\n    case \'FredOnFredResourceSave\':\\n        if ($modx->getOption(\'versionx.enable.resources\',null,true) && $id) {\\n            $type = new Resource($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnTempFormSave\':\\n        if ($modx->getOption(\'versionx.enable.templates\',null,true) && $id) {\\n            $type = new Template($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnTVFormSave\':\\n        if ($modx->getOption(\'versionx.enable.templatevariables\',null,true) && $id) {\\n            $type = new TV($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnChunkFormSave\':\\n        if ($modx->getOption(\'versionx.enable.chunks\',null,true) && $id) {\\n            $type = new Chunk($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnSnipFormSave\':\\n        if ($modx->getOption(\'versionx.enable.snippets\',null,true) && $id) {\\n            $type = new Snippet($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnPluginFormSave\':\\n        if ($modx->getOption(\'versionx.enable.plugins\',null,true) && $id) {\\n            $type = new Plugin($versionX);\\n            $result = $versionX->deltas()->createDelta($id, $type);\\n        }\\n        break;\\n\\n    case \'OnBeforeManagerPageInit\': \\/\\/ Required for autoloading\\n    case \'OnManagerPageInit\':\\n    case \'OnHandleRequest\':\\n\\n        break;\\n\\n    \\/* Add tabs *\\/\\n    case \'OnDocFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.resource\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Resource($versionX));\\n        }\\n        break;\\n\\n    case \'OnTempFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.template\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Template($versionX));\\n        }\\n        break;\\n\\n    case \'OnTVFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.templatevariable\',null,true)) {\\n            $versionX->outputVersionsTab($id, new TV($versionX));\\n        }\\n        break;\\n\\n    case \'OnChunkFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.chunk\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Chunk($versionX));\\n        }\\n        break;\\n\\n    case \'OnSnipFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.snippet\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Snippet($versionX));\\n        }\\n        break;\\n\\n    case \'OnPluginFormPrerender\':\\n        if ($mode == modSystemEvent::MODE_UPD && $modx->getOption(\'versionx.formtabs.plugin\',null,true)) {\\n            $versionX->outputVersionsTab($id, new Plugin($versionX));\\n        }\\n        break;\\n\\n    case \'OnResourceMagicPreview\':\\n        \\/**  @var array $properties *\\/\\n        if (empty($properties[\'versionx\'])) {\\n            break;\\n        }\\n\\n        $versionX = new VersionX($modx);\\n        $deltaId = $properties[\'delta_id\'];\\n\\n        $delta = $modx->getObject(\\\\vxDelta::class, [\'id\' => $deltaId]);\\n        if ($delta->get(\'type_class\') !== Resource::class) {\\n            break;\\n        };\\n\\n        $previewType = new \\\\modmore\\\\VersionX\\\\Types\\\\ResourcePreview($versionX);\\n\\n        \\/\\/ Check type of revert preview (\'delta\' or \'point in time\')\\n        if ($properties[\'revert\'] === \'delta\') {\\n            $now = Carbon::now()->toDateTimeString();\\n            $fields = $modx->getCollection(\\\\vxDeltaField::class, [\\n                \'delta\' => $deltaId,\\n            ]);\\n            foreach ($fields as $field) {\\n                $resource->set($field->get(\'field\'), $field->get(\'before\'));\\n            }\\n            $resource = $previewType->afterRevert(RevertAction::DELTA, $fields, $resource, $now);\\n        }\\n        elseif ($properties[\'revert\'] === \'pit\') {\\n            \\/\\/ Get the first version of every field after the \\"time_end\\" on the selected delta\\n            $fields = [];\\n            foreach ($versionX->deltas()->getClosestDeltaFields($previewType, $resource, [], $delta->get(\'time_start\')) as $item) {\\n                $fields[$item->get(\'field\')] = $item;\\n            }\\n            \\/\\/ Apply the field values to the object\\n            \\/\\/ We want to revert to all fields to the after value of a specific point in time.\\n            foreach ($fields as $field) {\\n                $resource->set($field->get(\'field\'), $field->get(\'before\'));\\n            }\\n        }\\n\\n        break;\\n    case \'OnSiteRefresh\':\\n        $versionX->deltas()->cleanup();\\n        break;\\n}\\n\\nreturn true;"}',
+);

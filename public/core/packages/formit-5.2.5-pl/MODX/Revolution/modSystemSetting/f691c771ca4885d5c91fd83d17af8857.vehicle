@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'c386375eb29dd9c97d54c95bb07cf113',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'f691c771ca4885d5c91fd83d17af8857',
+  'native_key' => 'formit.recaptcha_min_score',
+  'object' => '{"key":"formit.recaptcha_min_score","value":0.5,"xtype":"textfield","namespace":"formit","area":"formit_recaptcha","editedon":null}',
+);

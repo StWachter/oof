@@ -1,0 +1,489 @@
+/* SiteFeedback – eigenständig, alles unter .sfb, unabhängig vom Seiten-CSS und vom Manager */
+
+.sfb {
+    /* Reiter: Farben aus den Einstellungen (setzt feedback.js) */
+    --sfb-tab: #1a1a1a;
+    --sfb-tab-text: #fff;
+    /* Formular: feste Farben, damit Buttons auf weißem Grund immer erkennbar sind */
+    --sfb-ink: #1a1a1a;
+    --sfb-muted: #5c5c5c;
+    --sfb-line: #c8c8c8;
+    --sfb-focus: #2f80ed;
+    --sfb-danger: #b42318;
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--sfb-ink);
+}
+
+.sfb *,
+.sfb *::before,
+.sfb *::after {
+    box-sizing: border-box;
+}
+
+.sfb [hidden] {
+    display: none !important; /* gegen display-Regeln der Seite */
+}
+
+/* Reiter am rechten Rand, um 90° gedreht; rutscht beim Scrollen bis auf 6px aus dem Bild */
+.sfb__toggle {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    z-index: 2147483000;
+    padding: 14px 10px;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: var(--sfb-tab);
+    color: var(--sfb-tab-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.sfb__toggle--away {
+    transform: translate(calc(100% - 6px), -50%) rotate(180deg);
+    opacity: 0.6;
+}
+
+.sfb__toggle:focus-visible,
+.sfb button:focus-visible,
+.sfb__input:focus-visible,
+.sfb__panel:focus-visible,
+.sfb input[type="checkbox"]:focus-visible,
+.sfb__file:focus-visible {
+    outline: 3px solid var(--sfb-focus);
+    outline-offset: 2px;
+}
+
+/* Formular: Desktop neben dem Reiter, mobil als Fläche von unten */
+.sfb__panel {
+    position: fixed;
+    right: 56px;
+    bottom: 20px;
+    z-index: 2147483001;
+    width: min(380px, calc(100vw - 72px));
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    padding: 16px 18px 18px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 600px) {
+    .sfb__panel {
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 88vh;
+        max-height: 88dvh;
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+        border-radius: 12px 12px 0 0;
+    }
+}
+
+.sfb__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.sfb__heading {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sfb__close,
+.sfb__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Schließen: Zielfläche mindestens 32 × 32 px */
+.sfb__close {
+    width: 32px;
+    height: 32px;
+    margin-right: -6px;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.sfb__close:hover {
+    background: #f1f1f1;
+}
+
+.sfb__form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.sfb__label {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.sfb__input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--sfb-line);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 16px; /* verhindert das Hineinzoomen auf iOS */
+    color: inherit;
+    background: #fff;
+}
+
+@media (min-width: 601px) {
+    .sfb__input {
+        font-size: 14px;
+    }
+}
+
+/* Auswahlfeld mit eigenem Pfeil und Abstand zum rechten Rand */
+select.sfb__input {
+    padding-right: 32px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231a1a1a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.sfb__input--area {
+    resize: vertical;
+}
+
+.sfb__check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 4px 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.sfb__check input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+}
+
+.sfb__hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--sfb-muted);
+}
+
+.sfb__hint:empty {
+    display: none;
+}
+
+/* Screenshot und Bereich: zwei gleich breite, farbig abgesetzte Buttons mit Symbol */
+.sfb__tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.sfb__tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Symbole bleiben auf einer Höhe, falls ein Text umbricht */
+    gap: 6px;
+    min-height: 64px;
+    padding: 12px 6px 10px;
+    border: 1px solid #c7d8f3;
+    border-radius: 6px;
+    background: #eef4fd;
+    color: #1a4fa0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+}
+
+.sfb__tool:hover {
+    border-color: #1a4fa0;
+    background: #e2ecfb;
+}
+
+.sfb__tool .sfb-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.sfb__primary,
+.sfb__secondary {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sfb__primary {
+    border: 1px solid var(--sfb-ink);
+    background: var(--sfb-ink);
+    color: #fff;
+}
+
+.sfb__primary:hover {
+    background: #333;
+}
+
+.sfb__primary:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.sfb__secondary {
+    border: 1px solid var(--sfb-line);
+    background: #fff;
+    color: var(--sfb-ink);
+}
+
+.sfb__secondary:hover {
+    border-color: var(--sfb-ink);
+}
+
+.sfb__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.sfb__status:not(:empty) {
+    color: var(--sfb-danger);
+}
+
+.sfb__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sfb__thumbs:empty {
+    display: none;
+}
+
+.sfb__thumb {
+    position: relative;
+    width: 72px;
+    height: 54px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.sfb__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sfb__thumb .sfb__remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Hinweis nach dem Senden */
+.sfb__toast {
+    position: fixed;
+    right: 56px;
+    bottom: 20px;
+    z-index: 2147483001;
+    max-width: min(320px, calc(100vw - 72px));
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--sfb-ink);
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.sfb__row--split {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.sfb__row--split > div {
+    flex: 1;
+}
+
+.sfb__row--split .sfb__check {
+    margin: 0 0 9px;
+}
+
+/* Bereich auswählen */
+.sfb__outline {
+    position: absolute;
+    z-index: 2147482999;
+    pointer-events: none;
+    border: 2px solid #eb5757;
+    background: rgba(235, 87, 87, 0.08);
+    border-radius: 2px;
+}
+
+.sfb__outline[hidden] {
+    display: none;
+}
+
+.sfb-selecting,
+.sfb-selecting * {
+    cursor: crosshair !important; /* gegen cursor-Regeln der Seite; auf iOS nötig, damit Klicks ankommen */
+}
+
+/* Screenshot markieren */
+.sfb-editor {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483002;
+    display: flex;
+    flex-direction: column;
+    background: rgba(20, 20, 20, 0.92);
+}
+
+.sfb-editor__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    background: #fff;
+}
+
+.sfb-editor__tools,
+.sfb-editor__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.sfb-editor__hint {
+    margin-right: auto;
+    color: var(--sfb-muted);
+}
+
+.sfb-editor__tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--sfb-line);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--sfb-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.sfb-editor__tool[aria-pressed="true"] {
+    border-color: var(--sfb-ink);
+    background: var(--sfb-ink);
+    color: #fff;
+}
+
+.sfb-icon {
+    display: inline-flex;
+}
+
+.sfb-editor__stage {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 16px;
+}
+
+.sfb-editor__canvas {
+    max-width: 100%;
+    max-height: 100%;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* Handy: Werkzeuge nur als Symbole, Abbrechen/Übernehmen unten über die ganze Breite */
+@media (max-width: 600px) {
+    .sfb-editor__bar {
+        padding: 8px;
+    }
+
+    .sfb-editor__label,
+    .sfb-editor__hint {
+        display: none;
+    }
+
+    .sfb-editor__tool {
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sfb-editor__actions {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: #fff;
+    }
+
+    .sfb-editor__actions button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .sfb-editor__stage {
+        padding: 8px 8px 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sfb__toggle {
+        transition: none;
+    }
+}
+
+/* Honeypot gegen Spam-Bots: für Menschen unsichtbar */
+.sfb__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}

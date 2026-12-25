@@ -1,0 +1,12 @@
+<?php return array (
+  'class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'seosuite-3.2.3-pl/xPDO/Transport/xPDOScriptVehicle/f71be4aace8db09b8bb24ffb561b70f8.gpm.script.sync_tables.script',
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOScriptVehicle',
+  'guid' => '0ec9eabe5bd0ddee2d352bd5786abcc3',
+  'package' => '',
+  'signature' => 'f71be4aace8db09b8bb24ffb561b70f8',
+  'native_key' => '0ec9eabe5bd0ddee2d352bd5786abcc3',
+);

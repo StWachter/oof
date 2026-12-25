@@ -1,0 +1,171 @@
+<?php return array (
+  'preserve_keys' => true,
+  'unique_key' => 
+  array (
+    0 => 'name',
+  ),
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Permissions' => 
+    array (
+      '309938161f7d57f9239b8422d411ff21' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_configurator","description":"redactor.permission.configurator","value":1}',
+        'guid' => 'b09d9650ec2f3a09b6ab595c6a9fe93b',
+        'native_key' => NULL,
+        'signature' => 'b0f79bae52ccfae6826d3cf194cb017c',
+      ),
+      'eccd33d2e73a75d5af55a3cd9f975b9d' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_view","description":"redactor.permission.sets_view","value":1}',
+        'guid' => '7d8c63f08d6f82ce1f7234ed9741a166',
+        'native_key' => NULL,
+        'signature' => '1f935d68c103e95893497d91cee51b6c',
+      ),
+      'a47b298a46cb08fdd47af03b0c7b5749' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_create","description":"redactor.permission.sets_create","value":1}',
+        'guid' => '7fc1231e63943606a283fbb1618125aa',
+        'native_key' => NULL,
+        'signature' => 'c9db3bd5146db2da701c29cd8511e851',
+      ),
+      'cdf41d832ac8145b8f62902dd98f634e' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_save","description":"redactor.permission.sets_save","value":1}',
+        'guid' => '1669d39174956f8333a6da66b4241c75',
+        'native_key' => NULL,
+        'signature' => '61c40d7907f52e4a8df54047d47c1a62',
+      ),
+      '9ee65c3b06c3c95b93238cd568e67db8' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_export","description":"redactor.permission.sets_export","value":1}',
+        'guid' => '289279f089f91cb404d2f0f20c16ab73',
+        'native_key' => NULL,
+        'signature' => 'e4f12f06829b0bed86eb12d37b1af6be',
+      ),
+      '80ff4f103e0750bac4cb3ceb70084b9d' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_import","description":"redactor.permission.sets_import","value":1}',
+        'guid' => 'a20d8659caaa64b2263f1b0182af2a55',
+        'native_key' => NULL,
+        'signature' => '5b5b722e43165488fa0e6b04e3aecc89',
+      ),
+      '8e263ab17f3be398f99780d6d91960b9' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"redactor_sets_delete","description":"redactor.permission.sets_delete","value":1}',
+        'guid' => 'e09bbc661614c1adfdb602358d234fd7',
+        'native_key' => NULL,
+        'signature' => '584e73ab56b2d1cfd334debb5cf56c0f',
+      ),
+    ),
+    'Policies' => 
+    array (
+      'dee0756580da1155bcc3addcc71c6aa6' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'modAccessPolicy',
+        'object' => '{"id":null,"name":"Redactor Full Access","description":"Access Policy for Redactor that gives full access to the configurator. Overwritten on upgrade.","parent":0,"template":0,"class":"","data":"{\\"redactor_configurator\\":true,\\"redactor_sets_view\\":true,\\"redactor_sets_create\\":true,\\"redactor_sets_save\\":true,\\"redactor_sets_export\\":true,\\"redactor_sets_import\\":true,\\"redactor_sets_delete\\":true}","lexicon":"redactor:permissions"}',
+        'guid' => '9380fc66ae127784c7beb7f0c272e1da',
+        'native_key' => NULL,
+        'signature' => 'cd936d6f50d2afee173e3bff22befaf2',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Permissions' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'template',
+        1 => 'name',
+      ),
+    ),
+    'Policies' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'template',
+        1 => 'name',
+      ),
+    ),
+  ),
+  'namespace' => 'redactor',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '8e90461b85a2cc8f7cf81d0e6a291046',
+  'package' => 'modx',
+  'class' => 'modAccessPolicyTemplate',
+  'signature' => '11dc87f1eecb86c43238c5ae218f9d94',
+  'native_key' => NULL,
+  'object' => '{"id":null,"template_group":1,"name":"RedactorTemplate","description":"Policy Template for access to the Redactor configurator.","lexicon":"redactor:permissions"}',
+);

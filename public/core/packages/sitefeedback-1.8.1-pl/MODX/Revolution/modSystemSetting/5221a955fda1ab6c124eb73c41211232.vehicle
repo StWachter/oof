@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'd8e686e0a84ff82a970263b79f57ae30',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '5221a955fda1ab6c124eb73c41211232',
+  'native_key' => 'sitefeedback.visibility',
+  'object' => '{"key":"sitefeedback.visibility","value":"manager","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_1_visibility","editedon":null}',
+);

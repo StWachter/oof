@@ -1,0 +1,97 @@
+<?php
+/**
+ * Replaces the TinyMCE extra's modxlink/search.php (SQL injection, TinyMCE <= 4.3.4-pl, no fixed release)
+ * with the officially patched version, when the client is installed or upgraded.
+ *
+ * A file that already pins the ctx to mgr is considered patched and left alone.
+ * Never fails the install: a client that cannot patch should still connect.
+ */
+
+// For convenient access to $modx
+if (!isset($modx) && isset($object) && isset($object->xpdo)) {
+    $modx = $object->xpdo;
+}
+
+$action = isset($options[xPDOTransport::PACKAGE_ACTION]) ? $options[xPDOTransport::PACKAGE_ACTION] : null;
+if ($action !== xPDOTransport::ACTION_INSTALL && $action !== xPDOTransport::ACTION_UPGRADE) {
+    return true;
+}
+
+$patched = <<<'PHP'
+<?php
+/**
+ * Handles dynamic search
+ *
+ * Patched by SiteDash against SQL injection (TinyMCE 4.3.4-pl and earlier).
+ *
+ * @package tinymce
+ */
+require_once dirname(dirname(dirname(dirname(dirname(dirname(dirname(dirname(__FILE__)))))))).'/config.core.php';
+require_once MODX_CORE_PATH.'config/'.MODX_CONFIG_KEY.'.inc.php';
+
+// Pin context before the connector initializes MODX.
+$_REQUEST['ctx'] = 'mgr';
+unset($_GET['ctx'], $_POST['ctx']);
+require_once MODX_CONNECTORS_PATH.'index.php';
+
+$searchMode = $modx->getOption('search-mode',$_REQUEST,'pagetitle');
+if (!is_string($searchMode)
+    || !in_array($searchMode, array('pagetitle', 'alias'), true)) {
+    http_response_code(400);
+    exit;
+}
+$query = $modx->getOption('q',$_REQUEST,'');
+if (!is_string($query)) {
+    http_response_code(400);
+    exit;
+}
+
+$c = $modx->newQuery('modResource');
+$c->where(array(
+    $searchMode.':LIKE' => '%'.$query.'%',
+));
+
+$count = $modx->getCount('modResource',$c);
+
+$c->select(array('id','pagetitle','alias'));
+$c->limit(10);
+
+$resources = $modx->getCollection('modResource',$c);
+
+foreach ($resources as $resource) {
+    echo $resource->get('pagetitle').' ('.$resource->get('id').')|'.$resource->get('id')."\n";
+}
+die();
+
+PHP;
+
+// The default location, and a custom one if the tiny.assets_path setting is used
+$files = array();
+foreach (array(MODX_ASSETS_PATH . 'components/tinymce/', $modx->getOption('tiny.assets_path')) as $base) {
+    $file = rtrim((string)$base, '/') . '/jscripts/tiny_mce/plugins/modxlink/search.php';
+    if ($base && is_file($file)) {
+        $files[realpath($file) ?: $file] = true;
+    }
+}
+
+if (empty($files)) {
+    $modx->log(modX::LOG_LEVEL_INFO, 'TinyMCE modxlink/search.php not found; no patch needed.');
+    return true;
+}
+
+foreach (array_keys($files) as $file) {
+    if (strpos((string)file_get_contents($file), "\$_REQUEST['ctx'] = 'mgr';") !== false) {
+        $modx->log(modX::LOG_LEVEL_WARN, '[SiteDashClient] TinyMCE security patch (already_patched): ' . $file);
+        continue;
+    }
+    if (@file_put_contents($file, $patched) !== strlen($patched)) {
+        $modx->log(modX::LOG_LEVEL_ERROR, '[SiteDashClient] TinyMCE security patch (failed): could not write ' . $file . '; the site is still vulnerable.');
+        continue;
+    }
+    if (function_exists('opcache_invalidate')) {
+        @opcache_invalidate($file, true);
+    }
+    $modx->log(modX::LOG_LEVEL_WARN, '[SiteDashClient] TinyMCE security patch (patched): ' . $file);
+}
+
+return true;

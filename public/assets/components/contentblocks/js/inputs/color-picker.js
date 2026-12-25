@@ -1,12 +1,8 @@
 (function ($, ContentBlocks) {
     ContentBlocks.fieldTypes.color_picker = function(dom, data) {
         var input = {
-            value: (function() {
-                if (data.value) {
-                    return data.value;
-                }
-                return '#fafafa';
-            })()
+            default_value: data.properties['default_value'] || '#fafafa',
+            value: data.value || data.properties['default_value'] || '#fafafa',
         };
 
         // Format swatch properties
@@ -27,7 +23,7 @@
                     input.element = document.getElementById('color-picker-widget');
                     input.colorPicker = new iro.ColorPicker(input.element, {
                         width: 280,
-                        color: input.value,
+                        color: input.value || input.default_value,
                         borderWidth: 0,
                         layout: [
                             {

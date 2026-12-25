@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '65c9cdaee483d2f608f49e43ee31693f',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '91ca547b3f37cb566cf177f746aa3626',
+  'native_key' => 'seosuite.tab_social.default_twitter_image',
+  'object' => '{"key":"seosuite.tab_social.default_twitter_image","value":"","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_social","editedon":null}',
+);

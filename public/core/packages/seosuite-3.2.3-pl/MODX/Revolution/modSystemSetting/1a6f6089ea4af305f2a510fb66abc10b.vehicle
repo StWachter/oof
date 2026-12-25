@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '17cb0171c23886ca75fa104de223ae4d',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '1a6f6089ea4af305f2a510fb66abc10b',
+  'native_key' => 'seosuite.meta.searchengine',
+  'object' => '{"key":"seosuite.meta.searchengine","value":"google","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_meta","editedon":null}',
+);

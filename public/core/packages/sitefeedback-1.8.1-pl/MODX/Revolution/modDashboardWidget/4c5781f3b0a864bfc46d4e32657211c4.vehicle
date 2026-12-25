@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'cb8589fffc519f0c487f5c5344adfb15',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modDashboardWidget',
+  'signature' => '4c5781f3b0a864bfc46d4e32657211c4',
+  'native_key' => NULL,
+  'object' => '{"id":null,"name":"sitefeedback.widget","description":"sitefeedback.widget_desc","type":"file","content":"[[++core_path]]components\\/sitefeedback\\/elements\\/widgets\\/open.widget.php","properties":null,"namespace":"sitefeedback","lexicon":"sitefeedback:default","size":"half","permission":"sitefeedback_view","name_trans":"SiteFeedback","description_trans":"Kennzahlen und die wichtigsten offenen Meldungen; mit \\u201eEigene Meldungen\\u201c die eigenen mit Status."}',
+);

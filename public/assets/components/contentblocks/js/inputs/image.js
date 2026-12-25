@@ -66,13 +66,14 @@
         };
 
         input.getThumbnailPreview = function(url) {
+            var source = data.source ?? data.properties.source ?? ContentBlocksConfig['image.source'];
             if (data.properties.thumbnail_crop
                 && input.cropData[data.properties.thumbnail_crop]
                 && input.cropData[data.properties.thumbnail_crop].url) {
                 return input.cropData[data.properties.thumbnail_crop].url;
             }
             else if (data.properties.thumbnail_size) {
-                return ContentBlocks.utilities.getThumbnailUrl(url, data.properties.thumbnail_size);
+                return ContentBlocks.utilities.getThumbnailUrl(url, data.properties.thumbnail_size, source);
             }
             var urls = ContentBlocks.utilities.normaliseUrls(url);
             return urls.displaySrc;
@@ -223,22 +224,31 @@
         };
 
         input.chooseImage = function() {
-            var fileBrowser = MODx.load({
+            var browserConfig = {
                 xtype: 'modx-browser',
                 id: Ext.id(),
                 multiple: true,
                 listeners: {
                     select: function(imageData) {
-                        imageData.source = this.config.source;
+                        imageData.source = imageData.source || this.config.source;
                         input.chooseImageCallback(imageData);
                     }
                 },
                 allowedFileTypes: data.properties.file_types,
                 hideFiles: true,
                 title: _('contentblocks.choose_image'),
-                source: input.source,
-                openTo: data.properties.directory
-            });
+                source: input.source
+            };
+            
+            // Only set openTo if the property is enabled (defaults to true)
+            var openToDirectory = (data.properties && typeof data.properties.open_to_directory !== 'undefined')
+                ? ContentBlocks.toBoolean(data.properties.open_to_directory)
+                : true;
+            if (openToDirectory) {
+                browserConfig.openTo = data.properties.directory;
+            }
+            
+            var fileBrowser = MODx.load(browserConfig);
             fileBrowser.setSource(input.source);
             fileBrowser.show();
             // After showing, set the zindex to make sure it shows in front of CB modals (zindex 1020x)
@@ -246,6 +256,7 @@
         };
 
         input.chooseImageCallback = function(imageData) {
+            console.log('imageData', imageData);
             var url = imageData.fullRelativeUrl;
             if (url.substr(0, 4) != 'http' && url.substr(0,1) != '/' ) {
                 url = MODx.config.base_url + url;
@@ -253,8 +264,8 @@
             var urls = ContentBlocks.utilities.normaliseUrls(url);
             input.fieldDom.find('.url').val(urls.cleanedSrc).change();
             input.fieldDom.find('.size').val(imageData.size);
-            input.fieldDom.find('.width').val(imageData.image_width);
-            input.fieldDom.find('.height').val(imageData.image_height);
+            input.fieldDom.find('.width').val(imageData.original_width || imageData.image_width);
+            input.fieldDom.find('.height').val(imageData.original_height || imageData.image_height);
             input.fieldDom.find('.extension').val(imageData.ext);
             input.fieldDom.find('.source').val(imageData.source);
             input.fieldDom.find('img.contentblocks-field-image-preview-img').attr('src', input.getThumbnailPreview(url));

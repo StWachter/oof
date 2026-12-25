@@ -1,0 +1,119 @@
+<?php
+/**
+ * SiteFeedback – Tabellen anlegen bzw. ergänzen (Installation und Update)
+ *
+ * @var xPDO\Transport\xPDOTransportVehicle $object
+ * @var array $options
+ */
+
+use MODX\Revolution\modMenu;
+use MODX\Revolution\modSystemSetting;
+use MODX\Revolution\modX;
+use SiteFeedback\Model\Comment;
+use SiteFeedback\Model\Item;
+use xPDO\Transport\xPDOTransport;
+
+if (!$object->xpdo) {
+    return true;
+}
+/** @var modX $modx */
+$modx = $object->xpdo;
+
+switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+    case xPDOTransport::ACTION_INSTALL:
+    case xPDOTransport::ACTION_UPGRADE:
+        $path = MODX_CORE_PATH . 'components/sitefeedback/src/';
+        modX::getLoader()->addPsr4('SiteFeedback\\', $path);
+        $modx->addPackage('SiteFeedback\Model', $path, null, 'SiteFeedback\\');
+        $manager = $modx->getManager();
+        foreach ([Item::class, Comment::class] as $class) {
+            $manager->createObjectContainer($class);
+            // bei einem Update fehlende Spalten ergänzen; $columns: Spaltenname => Typ
+            $columns = [];
+            $stmt = $modx->query('SHOW COLUMNS FROM ' . $modx->getTableName($class));
+            foreach ($stmt ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [] as $column) {
+                $columns[$column['Field']] = strtolower((string) $column['Type']);
+            }
+            foreach (array_keys($modx->getFields($class)) as $field) {
+                if ($columns && !isset($columns[$field])) {
+                    $manager->addField($class, $field);
+                }
+            }
+            // 1.1.0: erledigt am – bei älteren erledigten Einträgen die letzte Änderung übernehmen
+            if ($class === Item::class && $columns && !isset($columns['doneon'])) {
+                $modx->exec('UPDATE ' . $modx->getTableName($class) . " SET `doneon` = `updatedon` WHERE `status` = 'done'");
+            }
+            // nur beim Umstieg von 1.0.0 (Spalte type noch varchar(20)): Spalte verlängern und die damaligen
+            // Schlüssel in Bezeichnungen umschreiben; bei späteren Updates bleiben eigene Arten unangetastet
+            if ($class === Item::class && ($columns['type'] ?? '') === 'varchar(20)') {
+                $manager->alterField($class, 'type');
+                $labels = ['bug' => 'Fehler', 'content' => 'Text oder Inhalt', 'wish' => 'Wunsch', 'question' => 'Frage'];
+                $update = $modx->prepare('UPDATE ' . $modx->getTableName($class) . ' SET `type` = ? WHERE `type` = ?');
+                foreach ($labels as $key => $label) {
+                    $update->execute([$label, $key]);
+                }
+            }
+        }
+
+        // Spalten und Einstellungen aus 1.0.0 entfernen (GitHub-Anbindung, alter Gast-Link)
+        $obsolete = [Item::class => ['issues', 'github_error', 'syncedon', 'seenon'], Comment::class => ['github_id', 'github_ids']];
+        foreach ($obsolete as $class => $fields) {
+            $stmt = $modx->query('SHOW COLUMNS FROM ' . $modx->getTableName($class));
+            $columns = $stmt ? $stmt->fetchAll(\PDO::FETCH_COLUMN) : [];
+            foreach (array_intersect($fields, $columns) as $field) {
+                $modx->exec('ALTER TABLE ' . $modx->getTableName($class) . ' DROP COLUMN `' . $field . '`');
+            }
+        }
+        // 1.1.0: umbenannte Einstellungen, Werte übernehmen (Reihenfolge in den Bereichen folgt dem Schlüssel)
+        foreach (['color' => 'button_color', 'text_color' => 'button_text_color', 'public_hosts' => 'visibility_hosts'] as $oldKey => $newKey) {
+            $old = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.' . $oldKey]);
+            $new = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.' . $newKey]);
+            if ($old && $new) {
+                $new->set('value', $old->get('value'));
+                $new->save();
+                $old->remove();
+            }
+        }
+        // 1.1.0: sitefeedback.enabled geht in sitefeedback.visibility auf (Nein = off)
+        $enabled = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.enabled']);
+        if ($enabled) {
+            $visibility = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.visibility']);
+            if ($visibility && !$enabled->get('value')) {
+                $visibility->set('value', 'off');
+                $visibility->save();
+            }
+            $enabled->remove();
+        }
+        // Bereiche auch für vorhandene Einstellungen setzen (Vehikel ändern bestehende nicht)
+        // wie in _build/config.json; die Nummern im Bereich bestimmen die Reihenfolge in den Systemeinstellungen
+        $areas = [
+            'visibility' => 'sitefeedback_1_visibility', 'visibility_hosts' => 'sitefeedback_1_visibility', 'off_hosts' => 'sitefeedback_1_visibility',
+            'types' => 'sitefeedback_2_form',
+            'button_color' => 'sitefeedback_3_button', 'button_text_color' => 'sitefeedback_3_button',
+            'notify_emails' => 'sitefeedback_4_notify',
+            'files_path' => 'sitefeedback_5_advanced', 'ignore_classes' => 'sitefeedback_5_advanced',
+        ];
+        foreach ($areas as $key => $area) {
+            $setting = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.' . $key]);
+            if ($setting && $setting->get('area') !== $area) {
+                $setting->set('area', $area);
+                $setting->save();
+            }
+        }
+
+        // 1.0.0 hatte den Menüpunkt unter dem Text „sitefeedback“, ab 1.1.0 „sitefeedback.menu“ mit Berechtigung
+        $oldMenu = $modx->getObject(modMenu::class, ['text' => 'sitefeedback']);
+        if ($oldMenu) {
+            $oldMenu->remove();
+        }
+        // admin_groups und manager_editors wertet resolve.permissions.php aus und entfernt sie danach
+        foreach (['dry_run', 'guest_token', 'guest_token_expires', 'github_enabled', 'credentials_file', 'repo_project', 'issue_label', 'repo_secondary', 'repo_secondary_text', 'repo_secondary_label'] as $key) {
+            $old = $modx->getObject(modSystemSetting::class, ['key' => 'sitefeedback.' . $key]);
+            if ($old) {
+                $old->remove();
+            }
+        }
+        break;
+}
+
+return true;

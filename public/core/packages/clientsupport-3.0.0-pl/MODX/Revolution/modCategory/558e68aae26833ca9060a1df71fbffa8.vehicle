@@ -1,0 +1,197 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Plugins' => 
+    array (
+      'f618d62c95187576b9adaa39a7232377' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '02ec8549b6a8d2f9a214ddc5193c1742' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnManagerPageBeforeRender","priority":0,"propertyset":0}',
+              'guid' => '9e8905e0ef9b0c7e6fb6f76a969a134d',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnManagerPageBeforeRender',
+              ),
+              'signature' => '2da827167232735f64df5d1bf0705759',
+            ),
+            '6c23b51e1a9574eee803cf435684a042' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'related_objects' => true,
+              'related_object_attributes' => 
+              array (
+                'PropertySet' => 
+                array (
+                  'unique_key' => 'name',
+                  'preserve_keys' => false,
+                  'update_object' => false,
+                ),
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnDocFormRender","priority":0,"propertyset":0}',
+              'guid' => '9b0580ccb3b3b5ec6d419c6a2e23da0a',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnDocFormRender',
+              ),
+              'signature' => '48458697209346c3ca10f06a066733f4',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => true,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+            'related_objects' => true,
+            'related_object_attributes' => 
+            array (
+              'PropertySet' => 
+              array (
+                'unique_key' => 'name',
+                'preserve_keys' => false,
+                'update_object' => false,
+              ),
+            ),
+          ),
+        ),
+        'class' => 'MODX\\Revolution\\modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"ClientSupport","description":"","editor_type":0,"category":0,"cache_type":0,"plugincode":"switch ($modx->event->name) {\\n    case \'OnManagerPageBeforeRender\':\\n        if (!($modx->services->has(\'clientsupport\'))) {\\n            return;\\n        }\\n\\n        $clientsupport = $modx->services->get(\'clientsupport\');\\n        $assetsUrl     = $clientsupport->getOption(\'assetsUrl\');\\n\\n        if ($modx->user) {\\n            $name  = $modx->user->get(\'username\');\\n            $email = \'\';\\n\\n            if ($profile = $modx->user->getOne(\'Profile\')) {\\n                $name  = $profile->get(\'fullname\');\\n                $email = $profile->get(\'email\');\\n            }\\n        }\\n\\n        $modx->regClientStartupHTMLBlock(\'\\n            <script type=\\"text\\/javascript\\">\\n                Ext.onReady(function() {\\n                    ClientSupport.config = \' . $modx->toJSON($clientsupport->options) . \';\\n                    ClientSupport.config.user_name = \\"\' . $name . \'\\";\\n                    ClientSupport.config.user_email = \\"\' . $email . \'\\";\\n                    ClientSupport.config.connector_url = \\"\' . $clientsupport->options[\'connectorUrl\'] . \'\\";\\n                    ClientSupport.config.ticket_system = \\"\' . $modx->getOption(\'clientsupport.ticket_system\', null, \'\') . \'\\";\\n                    ClientSupport.config.custom_icon = \\"\' . $modx->getOption(\'clientsupport.custom_icon\', null, \'\') . \'\\";\\n\\n                    if (ClientSupport.config.ticket_system.length) {\\n                        Ext.get(\\"limenu-clientsupport.menu\\")\\n                            .addClass(\\"brand-custom brand-\\" + ClientSupport.config.ticket_system)\\n                    } else if (ClientSupport.config.custom_icon.length) {\\n                        Ext.get(\\"limenu-clientsupport.menu\\")\\n                            .addClass(\\"icon-custom\\")\\n                            .setStyle(\\"background-image\\", \\"url(\\"+MODx.config.base_url+ClientSupport.config.custom_icon+\\")\\");\\n                    } else {\\n                        Ext.get(\\"limenu-clientsupport.menu\\").addClass(\\"brand-default\\");\\n                    }\\n                });\\n            <\\/script>\'\\n        );\\n\\n        $modx->regClientCSS($assetsUrl . \'css\\/mgr.css\');\\n\\n        \\/* Add custom styling for modx3. *\\/\\n        $version = $modx->getVersionData();\\n        if ((int) $version[\'version\'] === 3) {\\n            $modx->regClientCSS($assetsUrl . \'css\\/mgr-modx3.css\');\\n        }\\n\\n        $modx->regClientStartupScript($assetsUrl . \'js\\/mgr\\/clientsupport.js\');\\n\\n        $modx->controller->addLexiconTopic(\'clientsupport:default\');\\n        break;\\n}\\nreturn;","locked":0,"properties":"a:0:{}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"switch ($modx->event->name) {\\n    case \'OnManagerPageBeforeRender\':\\n        if (!($modx->services->has(\'clientsupport\'))) {\\n            return;\\n        }\\n\\n        $clientsupport = $modx->services->get(\'clientsupport\');\\n        $assetsUrl     = $clientsupport->getOption(\'assetsUrl\');\\n\\n        if ($modx->user) {\\n            $name  = $modx->user->get(\'username\');\\n            $email = \'\';\\n\\n            if ($profile = $modx->user->getOne(\'Profile\')) {\\n                $name  = $profile->get(\'fullname\');\\n                $email = $profile->get(\'email\');\\n            }\\n        }\\n\\n        $modx->regClientStartupHTMLBlock(\'\\n            <script type=\\"text\\/javascript\\">\\n                Ext.onReady(function() {\\n                    ClientSupport.config = \' . $modx->toJSON($clientsupport->options) . \';\\n                    ClientSupport.config.user_name = \\"\' . $name . \'\\";\\n                    ClientSupport.config.user_email = \\"\' . $email . \'\\";\\n                    ClientSupport.config.connector_url = \\"\' . $clientsupport->options[\'connectorUrl\'] . \'\\";\\n                    ClientSupport.config.ticket_system = \\"\' . $modx->getOption(\'clientsupport.ticket_system\', null, \'\') . \'\\";\\n                    ClientSupport.config.custom_icon = \\"\' . $modx->getOption(\'clientsupport.custom_icon\', null, \'\') . \'\\";\\n\\n                    if (ClientSupport.config.ticket_system.length) {\\n                        Ext.get(\\"limenu-clientsupport.menu\\")\\n                            .addClass(\\"brand-custom brand-\\" + ClientSupport.config.ticket_system)\\n                    } else if (ClientSupport.config.custom_icon.length) {\\n                        Ext.get(\\"limenu-clientsupport.menu\\")\\n                            .addClass(\\"icon-custom\\")\\n                            .setStyle(\\"background-image\\", \\"url(\\"+MODx.config.base_url+ClientSupport.config.custom_icon+\\")\\");\\n                    } else {\\n                        Ext.get(\\"limenu-clientsupport.menu\\").addClass(\\"brand-default\\");\\n                    }\\n                });\\n            <\\/script>\'\\n        );\\n\\n        $modx->regClientCSS($assetsUrl . \'css\\/mgr.css\');\\n\\n        \\/* Add custom styling for modx3. *\\/\\n        $version = $modx->getVersionData();\\n        if ((int) $version[\'version\'] === 3) {\\n            $modx->regClientCSS($assetsUrl . \'css\\/mgr-modx3.css\');\\n        }\\n\\n        $modx->regClientStartupScript($assetsUrl . \'js\\/mgr\\/clientsupport.js\');\\n\\n        $modx->controller->addLexiconTopic(\'clientsupport:default\');\\n        break;\\n}\\nreturn;"}',
+        'guid' => '95f9f8e79547a01bbae9540099e64cec',
+        'native_key' => NULL,
+        'signature' => '0f10e0f5a27856ad1f6f5f4f4e4de5a5',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'parent',
+        1 => 'category',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Chunks' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Templates' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'templatename',
+    ),
+    'TemplateVars' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'PropertySets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => true,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+          'related_objects' => true,
+          'related_object_attributes' => 
+          array (
+            'PropertySet' => 
+            array (
+              'unique_key' => 'name',
+              'preserve_keys' => false,
+              'update_object' => false,
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","snippets":[],"chunks":[],"plugins":{"ClientSupport":[]},"templates":[],"source":"clientsupport-3.0.0-pl\\/MODX\\/Revolution\\/modCategory\\/558e68aae26833ca9060a1df71fbffa8.gpm.resolve.element_property_set.resolver","name":"gpm.resolve.element_property_set"}',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '6831b9ab238526c14b73d0be07eff1b9',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modCategory',
+  'signature' => '558e68aae26833ca9060a1df71fbffa8',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"ClientSupport","rank":0}',
+);

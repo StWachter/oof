@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'd785ebcc2aae684102f743715deb2719',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'e4b61931ae9db894e30edde385d017ca',
+  'native_key' => 'pdotools_paginator_class',
+  'object' => '{"key":"pdotools_paginator_class","value":"ModxPro\\\\PdoTools\\\\Support\\\\Paginator","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

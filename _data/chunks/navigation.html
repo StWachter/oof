@@ -1,18 +1,38 @@
 id: 16
 source: 2
 name: navigation
-description: ''
+description: 'Design Pop: Menü mobil als Vollbild (öffnet über den Menü-Knopf in der Kopfzeile).'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-<!-- navMobile -->
-<div class="navMobile js-nav-mobile">
-    <nav class="navMobile__nav">
+<div class="menu js-menu" id="menu" role="dialog" aria-modal="true" aria-label="[[%oo.menu]]" hidden>
+    [[$popStar? &c=`#ced34c` &s=`54` &a=`tw1` &pos=`right:36px;top:46%`]]
+    [[$popStar? &c=`#fec4ef` &s=`34` &a=`tw2` &pos=`right:120px;top:62%`]]
+    <div class="menu__top">
+        <button class="circle js-menu-close" type="button" aria-label="[[%oo.menu.close]]">[[popIcon? &i=`close` &size=`24`]]</button>
+    </div>
+    <nav class="menu__nav" aria-label="[[%oo.nav.main]]">
+        <a class="a-rise1" href="[[~[[++site_start]]]]"[[*id:is=`[[++site_start]]`:then=` aria-current="page"`]]>[[%oo.home]]</a>
         [[pdoMenu?
             &parents=`0`
             &level=`1`
+            &resources=`-[[++site_start]]`
+            &tplOuter=`@INLINE [[+wrapper]]`
+            &tpl=`@INLINE <a class="a-rise2 [[+classnames]]" href="[[+link]]">[[+menutitle]]</a>`
+            &tplHere=`@INLINE <a class="a-rise2" href="[[+link]]" aria-current="page">[[+menutitle]]</a>`
+            &firstClass=``
+            &lastClass=``
+            &hereClass=``
+            &activeClass=`is-active`
         ]]
     </nav>
+    <div class="menu__lang">
+        [[BabelLinks?
+            &tpl=`langMenuTpl`
+            &showCurrent=`1`
+            &includeUnlinked=`1`
+        ]]
+    </div>
 </div>

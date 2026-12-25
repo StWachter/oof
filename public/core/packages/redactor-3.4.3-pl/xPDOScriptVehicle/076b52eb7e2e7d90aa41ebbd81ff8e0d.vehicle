@@ -1,0 +1,16 @@
+<?php return array (
+  'class' => 'xPDOScriptVehicle',
+  'object' => 
+  array (
+    'source' => 'redactor-3.4.3-pl/xPDOScriptVehicle/076b52eb7e2e7d90aa41ebbd81ff8e0d.encryption.resolver.script',
+  ),
+  'vehicle_class' => 'xPDOScriptVehicle',
+  'namespace' => 'redactor',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'guid' => '24f0a0f3e85c9b4edbd876e241b691f4',
+  'package' => '',
+  'signature' => '076b52eb7e2e7d90aa41ebbd81ff8e0d',
+  'native_key' => '24f0a0f3e85c9b4edbd876e241b691f4',
+);

@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '6a84b347f8d85f3b38c822c142998a90',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'd6bc7899f5dc399403e396f0f4f20523',
+  'native_key' => 'clientsupport.custom_icon',
+  'object' => '{"key":"clientsupport.custom_icon","value":"","xtype":"textfield","namespace":"clientsupport","area":"general","editedon":null}',
+);

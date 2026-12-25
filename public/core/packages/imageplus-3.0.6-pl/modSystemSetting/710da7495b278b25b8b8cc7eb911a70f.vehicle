@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'imageplus',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'ae17a21a85633361ba7e0e8ab6dba666',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '710da7495b278b25b8b8cc7eb911a70f',
+  'native_key' => 'imageplus.crop_path',
+  'object' => '{"key":"imageplus.crop_path","value":"crop\\/","xtype":"textfield","namespace":"imageplus","area":"imageplus","editedon":null}',
+);

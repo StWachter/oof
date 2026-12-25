@@ -1,0 +1,86 @@
+# modmore Premium Extra License, v2.0.0
+
+*Effective Date: 2025-04-11*
+
+## 1. Definitions
+
+- **“Software”** refers to the distributed software product provided by modmore, including any updates, enhancements, and derivative works supplied by modmore.
+- **“Licensee”** means the client receiving this Software.
+- **“Licensed Website”** is defined as one MODX installation identified by its primary domain.
+- **“Private Distribution”** means the limited, internal use of the Software for development, staging, or as part of a skeleton website used solely for building new in-house websites.
+
+## 2. Grant of License
+
+modmore grants the Licensee a non-exclusive, non-transferable, proprietary license to install and use the Software only on the Licensed Website. This license is strictly limited to the primary domain of the MODX installation as specified in this Agreement.
+
+## 3. License Restrictions
+
+The Licensee agrees that it shall not:
+- Modify, alter, or create derivative works of the Software.
+- Include the Software in any distribution, public or commercial, except for Private Distribution as defined above.
+- Redistribute, sublicense, or otherwise transfer the Software to any third party outside the scope of internal use for development, staging, or building new in-house websites.
+
+## 4. Use on Behalf of Third Parties
+
+If the Licensee is using the Software to develop websites for a Third Party, the Licensee may deploy the Software on a Licensed Website on behalf of a third party. In such cases, the Licensee remains responsible for ensuring that the Licensed Website complies with all terms of this Agreement. Should management of the Licensed Website be transferred to a third party, the Licensee is responsible for effecting a license transfer to the new responsible party. Instructions on the process to do so can be found here: https://support.modmore.com/article/140-how-can-i-move-a-license-to-a-different-account
+
+## 5. License Verification and Key
+
+The Software requires a valid license key to operate. modmore reserves the right to verify the license key against the Licensed Website’s primary domain through automated server-to-server communication. Any attempt to disable, bypass, or otherwise circumvent this verification may result in immediate termination of the license without refund.
+
+## 6. Contributions and Assignment of Rights
+
+Any suggestions, modifications, or enhancements (“Contributions”) provided by the Licensee to modmore shall be deemed non-confidential and are hereby irrevocably assigned to modmore. modmore may use, modify, or incorporate such Contributions into the Software without any obligation to the Licensee.
+
+## 7. Support
+
+modmore provides free email support under a fair-use policy covering normal use of currently supported versions of the Software.
+
+For paid support, please refer to the modmore website or contact support@modmore.com for current availability, pricing, and terms.
+
+## 8. Maintenance and Updates
+
+modmore will provide updates for the current major release as it sees fit. Upon the release of a new major version, the previous version is deprecated, and modmore guarantees updates and support for a period of at least one year following the announcement of the new major version.
+
+modmore reserves the right to end support for and/or discontinue the Software with a one-year notice period. modmore reserves the right to no longer issue new licenses during the notice period.
+
+The Licensee agrees to take reasonable responsibility for keeping the Software updated with new releases and understands that support may be limited if Licensee fails to stay up-to-date.
+
+## 9. Privacy and Data Collection
+
+modmore minimizes data collection where possible. The Software may communicate with modmore servers for license verification and for optional data collection designed to provide insight into product usage.
+
+For technical requirements, modmore collects data such as the domain name, MODX version, PHP version, and the site’s unique UUID. Additional information—such as details regarding the Software’s configuration—is collected only as part of the optional data collection, which can be configured and/or disabled through the Software’s configuration.
+
+All data processed or collected is handled in accordance with modmore’s privacy policy, available at https://modmore.com/privacy/
+
+## 10. License Revocation and Transfer
+
+modmore may revoke, terminate, or re-issue a license when the Licensed Website changes. Such actions are subject to the limitations and procedures.
+
+License transfers may be initiated by the Licensee via the self-serve portal on the modmore website if available, or by contacting modmore for assistance.
+
+In the event of a license revocation or transfer, the license on the original site is considered to be terminated, and a new license goes into effect on the new site.
+
+## 11. Warranty Disclaimer
+
+THE SOFTWARE IS PROVIDED “AS IS” WITHOUT ANY WARRANTY OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+## 12. Limitation of Liability
+
+IN NO EVENT SHALL modmore BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+## 13. Term and Termination
+
+This license is effective until terminated by either party as provided herein. Upon termination, the Licensee must cease using the Software and destroy all copies in its possession immediately.
+
+modmore reserves the right to terminate this license immediately if the Licensee breaches any term or condition herein or if the Licensee breaches modmore’s Terms of Service, available at https://modmore.com/tos/
+
+## 14. Governing Law and Jurisdiction
+
+This Agreement shall be governed by and construed in accordance with Dutch law. Any disputes arising out of this Agreement shall be subject to the exclusive jurisdiction of the Dutch courts.
+
+## 15. Entire Agreement
+
+This Agreement, together with the modmore Terms of Service (available at https://modmore.com/tos/), constitutes the entire understanding between modmore and the Licensee regarding the Software and supersedes all prior communications, proposals, or agreements, whether oral or written. Any modifications must be made in writing and signed by authorized representatives of both parties.
+

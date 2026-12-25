@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'smartrouting',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '1d6659693e5c7b478be18773a3700038',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'e8c95303136067c35edecc8f639e6445',
+  'native_key' => 'smartrouting.include_www',
+  'object' => '{"key":"smartrouting.include_www","value":"1","xtype":"combo-boolean","namespace":"smartrouting","area":"system","editedon":null}',
+);

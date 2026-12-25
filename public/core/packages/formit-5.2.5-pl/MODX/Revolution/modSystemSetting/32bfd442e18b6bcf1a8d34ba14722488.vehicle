@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '21ab8ecb48cdd5611a1df8ca609014d3',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '32bfd442e18b6bcf1a8d34ba14722488',
+  'native_key' => 'formit.frontend_js',
+  'object' => '{"key":"formit.frontend_js","value":"js\\/web\\/formit.js","xtype":"textfield","namespace":"formit","area":"formit","editedon":null}',
+);

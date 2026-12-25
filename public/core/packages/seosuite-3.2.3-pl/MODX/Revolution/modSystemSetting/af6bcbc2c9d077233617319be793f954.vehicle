@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'e8f4fccfd475018b3ff3181828e29761',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'af6bcbc2c9d077233617319be793f954',
+  'native_key' => 'seosuite.meta.keywords_field_counters',
+  'object' => '{"key":"seosuite.meta.keywords_field_counters","value":"longtitle:4,description:8,content","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_meta","editedon":null}',
+);

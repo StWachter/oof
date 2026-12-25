@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'baa825e6426f3ecc7b6c3957f8026753',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '6d108ffa104488f913e2e834a6b305af',
+  'native_key' => 'pdotools_menubuilder_class',
+  'object' => '{"key":"pdotools_menubuilder_class","value":"ModxPro\\\\PdoTools\\\\Support\\\\MenuBuilder","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'versionx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '6982aed4b57924143755aae707211b76',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '826aef5a8ec2a3c77c11ece4df943bdf',
+  'native_key' => 'versionx.enable.chunks',
+  'object' => '{"key":"versionx.enable.chunks","value":true,"xtype":"modx-combo-boolean","namespace":"versionx","area":"Enable","editedon":1769685659}',
+);

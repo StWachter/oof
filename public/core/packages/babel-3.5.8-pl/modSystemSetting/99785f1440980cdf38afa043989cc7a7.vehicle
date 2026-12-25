@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '32531294f8c26b92a0b29e6e476e6fa1',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '99785f1440980cdf38afa043989cc7a7',
+  'native_key' => 'babel.debug',
+  'object' => '{"key":"babel.debug","value":"0","xtype":"combo-boolean","namespace":"babel","area":"system","editedon":null}',
+);

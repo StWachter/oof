@@ -1,4 +1,4 @@
-@use "sass:map";
+@use 'sass:map';
 @use 'sass:color';
 
 /*
@@ -123,8 +123,7 @@ Use @include var(property, varname) to include a variable, e.g.
 to create a white background.
 */
 @mixin var($property, $varName) {
-    #{$property}: map.get($vars, $varName);
-    #{$property}: var(--#{$varName}, map.get($vars, $varName));
+    #{$property}: var(--consentfriend-#{$varName}, var(--#{$varName}, map.get($vars, $varName)));
 }
 
 /* Spacing */

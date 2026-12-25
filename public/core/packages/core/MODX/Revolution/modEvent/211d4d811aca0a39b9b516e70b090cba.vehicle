@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '3fc4f434992cb2e7a69cf8fd26b6ec54',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '211d4d811aca0a39b9b516e70b090cba',
+  'native_key' => 'OnMediaSourceDuplicate',
+  'object' => '{"name":"OnMediaSourceDuplicate","service":1,"groupname":"Media Sources"}',
+);

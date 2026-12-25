@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitedashclient',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'c52971ac3a80b4880e88b2b03fa6094f',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '3b6be7861197dec18610043688349fb6',
+  'native_key' => 'sitedashclient.mysqldump_binary',
+  'object' => '{"key":"sitedashclient.mysqldump_binary","value":"mysqldump","xtype":"textfield","namespace":"sitedashclient","area":"executables","editedon":1797885395}',
+);

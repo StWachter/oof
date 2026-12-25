@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'upgrademodx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '1fa9b2002f393dd5c0e169b51d73e9a8',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'd8caf1d0a47d311cd98185845bfa8214',
+  'native_key' => 'ugm_show_modx3',
+  'object' => '{"key":"ugm_show_modx3","value":"0","xtype":"combo-boolean","namespace":"upgrademodx","area":"Form","editedon":null,"name":"Show MODX 3 versions","description":"Show MODX 3 versions in list"}',
+);

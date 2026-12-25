@@ -1,6 +1,6 @@
 id: 3
 templatename: Shop
-description: ''
+description: 'Design Pop: Shop-Übersicht mit Filter (#hash), Suche, Produktkarten (Chunk galleryTpl). Mobil 1 Kachel pro Zeile.'
 category: Admin
 icon: icon-shopping-cart
 properties: 'a:0:{}'
@@ -8,88 +8,72 @@ properties: 'a:0:{}'
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        
-        <style>
-            .temp {
-                font-size: 1.2rem;
-                text-align:center;
-                max-width: 900px;
-                margin: 0 auto;
-                background: #ff9036;
-                padding: 20px 1rem;
-            }
-            
-            @media(max-width:600px) {
-                .temp {
-                    font-size: 0.9rem;
-                }
-            }
-        </style>
-        
-        
-        [[–
-        <!-- wenn text unsichtbar: in zeile 24 eintragen: [[- , in zeile 39: ]] -->
-        <div class="pt4">
-           <div class="container">
-                <div class="temp content">
-[[++cultureKey:is=`en`:then=`
-Attention: SHIPPING BREAK! Next shipping day july 14                    
-`:else=`
-Achtung: VERSANDPAUSE! Nächster Versandtag: 14. Juli  
-`]]
-                </div>
-            </div>
-        </div> 
-         
-        
+
+<section class="hero">
+    <div class="hero__deco hide-m" aria-hidden="false">
+        [[$popStar? &c=`#ced34c` &s=`50` &a=`tw1` &pos=`right:32%;top:70px`]]
+        [[$popStar? &c=`#fec4ef` &s=`32` &a=`tw3` &pos=`right:22%;top:230px`]]
+        [[pdoResources?
+            &parents=`[[*id]]`
+            &depth=`0`
+            &limit=`1`
+            &where=`{"hidemenu:=":"1"}`
+            &sortby=`{"publishedon":"DESC","createdon":"DESC"}`
+            &tpl=`ringNewTpl`
+            &ringSize=`144`
+            &ringPos=`right:6%;top:64px`
         ]]
-        
-        
-        
+    </div>
+    <div class="wrap">
+        <p class="eyebrow a-rise1">[[%oo.shop.eyebrow]]</p>
+        <h1 class="display display--xl a-rise2">[[*menutitle:default=`[[*pagetitle]]`]]</h1>
+        <p class="lead a-rise3">[[%oo.shop.sub]]</p>
+        <a class="pill a-rise4" href="[[~[[++site_shipping]]]]">[[%oo.shop.ship]] [[popIcon? &i=`arrow`]]</a>
+        [[*content:popClean:notempty=`<div class="prose a-rise4">[[*content:popClean]]</div>`]]
+    </div>
+</section>
 
-        <!-- filter -->
-        <div class="pt4">
-            <div class="container">
-                <ul class="filter__wrapper">
-                    <li class="filter js-filter" data-filter=".all">[[%product.category.all? &namespace=`site` &language=`[[++cultureKey]]`]]</li>
-                
-                    <li class="filter js-filter" data-filter=".cards">[[%product.category.2]]</li>
-            
-                    <li class="filter js-filter" data-filter=".prints">[[%product.category.1]]</li>
-                    <li class="filter js-filter" data-filter=".large">Large Prints</li>
-                    
-                    
-                    <li class="filter js-filter" data-filter=".sale"><b>SALE</b></li>
-                    <li class="filter js-filter" data-filter=".more">[[%product.category.3]]</li>
-                </ul>
+<section class="section section--cream section--line section--tight js-shop" data-text-one="[[%oo.shop.one]]" data-text-many="[[%oo.shop.many]]">
+    <div class="wrap stack stack--l">
+        <div class="shopbar">
+            <div class="chips" role="group" aria-label="[[%oo.shop.filter]]">
+                <button class="chip js-filter" type="button" data-filter="all" aria-pressed="true">[[%product.category.all]]</button>
+                <button class="chip js-filter" type="button" data-filter="cards" aria-pressed="false">[[%product.category.2]]</button>
+                <button class="chip js-filter" type="button" data-filter="prints" aria-pressed="false">[[%product.category.1]]</button>
+                <button class="chip js-filter" type="button" data-filter="large" aria-pressed="false">Large Prints</button>
+                <button class="chip js-filter" type="button" data-filter="sale" aria-pressed="false">SALE</button>
+                <button class="chip js-filter" type="button" data-filter="more" aria-pressed="false">[[%product.category.3]]</button>
+            </div>
+            <div class="search" role="search">
+                <label class="visually-hidden" for="shop-suche">[[%oo.shop.search]]</label>
+                <span class="search__icon">[[popIcon? &i=`search` &size=`20`]]</span>
+                <input class="search__input js-search" id="shop-suche" type="search" placeholder="[[%oo.shop.search.ph]]" autocomplete="off" enterkeyhint="search">
             </div>
         </div>
-        
-        <!-- gallery -->
-        <div class="pt3 pb0">
-            <div class="container">
-                <ul class="gallery js-filter-elements">
-                    
-                    [[pdoResources?
-                        &depth=`0`
-                        &limit=`0`
-                        &tpl=`galleryTpl`
-                        &includeTVs=`productVariants,productImage,productPrice,productMarketingPrice,productOverlayColor,productOverlay,productButton,productButtonPosition,productHide,productCategory,productCategorySecond`
-                        &processTVs=`1`
-                        &where=`{"hidemenu:=":"1"}`
-                        &sortby=`menuindex`
-                        &tvPrefix=``
-                    ]]
-
-                </ul>
-            </div>
+        <p class="shop-status js-shop-status" role="status" aria-live="polite"></p>
+        <ul class="grid grid--shop">
+            [[pdoResources?
+                &parents=`[[*id]]`
+                &depth=`0`
+                &limit=`0`
+                &tpl=`galleryTpl`
+                &includeTVs=`productVariants,productImage,productPrice,productMarketingPrice,productOverlayColor,productOverlay,productButton,productCategory,productCategorySecond`
+                &processTVs=`1`
+                &where=`{"hidemenu:=":"1"}`
+                &sortby=`menuindex`
+                &tvPrefix=``
+            ]]
+        </ul>
+        <div class="empty js-shop-empty" hidden>
+            <p class="text-big">[[%oo.shop.empty]]</p>
+            <button class="btn btn--lime js-shop-reset" type="button">[[%oo.shop.reset]]</button>
         </div>
-        
-        [[$footer]]
-                
-        [[$scripts]]
+    </div>
+</section>
 
+[[popBand? &words=`[[%oo.shop.band]]` &cls=`lime` &reverse=`1`]]
+
+[[$infoStrip]]
+
+[[$footer]]
 [[$htmlFooter]]

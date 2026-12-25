@@ -1,0 +1,21 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => true,
+      'unique_key' => 'text',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '2e2bb6c96a933dbbdfd7f267098ef264',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modMenu',
+  'signature' => '07b1d7785510fdeed2ca7fe77ee6a4be',
+  'native_key' => 'clientsupport.menu',
+  'object' => '{"text":"clientsupport.menu","parent":"usernav","action":"","description":"clientsupport.menu_desc","icon":"<i class=\\"icon-info-circle icon icon-2x clientsupport-icon\\"><\\/i>","menuindex":0,"params":"","handler":"ClientSupport.supportWindow(); return false;","permissions":"","namespace":"clientsupport","menundex":"","permission":""}',
+);

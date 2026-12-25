@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 
+  array (
+    0 => 'name',
+    1 => 'namespace',
+  ),
+  'preserve_keys' => false,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '9eca91e71ccc4bf00339352c19841fae',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modDashboardWidget',
+  'signature' => '82c429cd217be146a9de5567c6635435',
+  'native_key' => NULL,
+  'object' => '{"id":null,"name":"seosuite.widget","description":"seosuite.widget_desc","type":"file","content":"[[++core_path]]components\\/seosuite\\/elements\\/widgets\\/seosuite.widget.php","properties":"[]","namespace":"seosuite","lexicon":"seosuite:default","size":"half","permission":"","name_trans":"SEO Suite","description_trans":"SEO Suite-dashboardwidget"}',
+);

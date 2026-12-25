@@ -20,10 +20,21 @@ $consentfriend = $modx->getService('consentfriend', ConsentFriend::class, $coreP
     'core_path' => $corePath
 ]);
 
+// Without the dependencies, getService returns an empty class, see the class file
+if (!$consentfriend instanceof \TreehillStudio\ConsentFriend\ConsentFriend) {
+    $modx->lexicon->load('consentfriend:default');
+    @session_write_close();
+    header('Content-Type: application/json; charset=UTF-8');
+    // Report the failure to the cron daemon and to monitoring tools
+    http_response_code(503);
+    echo $modx->toJSON(['success' => false, 'message' => $modx->lexicon('consentfriend.err_dependencies')]);
+    exit(1);
+}
+
 $_SERVER['HTTP_MODAUTH'] = $modx->user->getUserToken($modx->context->get('key'));
 
 // Set GET parameter in CLI mode
-if (php_sapi_name() == 'cli') {
+if (!empty($argv)) {
     parse_str(implode('&', array_slice($argv, 1)), $_GET);
 }
 

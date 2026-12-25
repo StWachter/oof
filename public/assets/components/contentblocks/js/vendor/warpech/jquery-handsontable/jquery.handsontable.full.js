@@ -6306,7 +6306,7 @@ CopyPasteClass.prototype.init = function () {
     parent.appendChild(this.elDiv);
 
     this.elTextarea = document.createElement('TEXTAREA');
-    this.elTextarea.className = 'copyPaste';
+    this.elTextarea.className = 'copyPaste';``
     style = this.elTextarea.style;
     style.width = '1px';
     style.height = '1px';
@@ -6334,7 +6334,10 @@ CopyPasteClass.prototype.init = function () {
     }
 
     if (isCtrlDown) {
-      if (document.activeElement !== that.elTextarea && (that.getSelectionText() != '' || ['INPUT', 'SELECT', 'TEXTAREA'].indexOf(document.activeElement.nodeName) != -1)) {
+      // @TODO THIS HAS BEEN PATCHED - DO NOT REMOVE #605
+      // @TODO THIS HAS BEEN PATCHED - DO NOT REMOVE #605
+      // @TODO THIS HAS BEEN PATCHED - DO NOT REMOVE #605
+      if (document.activeElement !== that.elTextarea && (that.getSelectionText() != '' || ['INPUT', 'SELECT', 'TEXTAREA'].indexOf(document.activeElement.nodeName) != -1 || document.activeElement.className.indexOf('redactor') != -1)) {
         return; //this is needed by fragmentSelection in Handsontable. Ignore copypaste.js behavior if fragment of cell text is selected
       }
 

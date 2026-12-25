@@ -88,12 +88,34 @@ switch ($params['request']) {
         $cmd->run();
         break;
 
-    case 'package/update':
-        $package = isset($params['params']['package']) && !empty($params['params']['package']) ? (string)$params['params']['package'] : '';
-        $cmd = new \modmore\SiteDashClient\Package\Update($modx, $package);
+    case 'system/sessionhealth':
+        $cmd = new \modmore\SiteDashClient\System\SessionHealth($modx);
         $cmd->run();
         break;
 
+    case 'system/deliverabilitytest':
+        $cmd = new \modmore\SiteDashClient\System\DeliverabilityTest($modx, $params['params']);
+        $cmd->run();
+        break;
+
+    case 'package/update':
+        $package = isset($params['params']['package']) && !empty($params['params']['package']) ? (string)$params['params']['package'] : '';
+        $target = isset($params['params']['target']) && !empty($params['params']['target']) ? (string)$params['params']['target'] : '';
+        $cmd = new \modmore\SiteDashClient\Package\Update($modx, $package, $target);
+        $cmd->run();
+        break;
+
+    case 'package/checkupdates':
+        $packages = isset($params['params']['packages']) && !empty($params['params']['packages']) ? (string)$params['params']['packages'] : '';
+        $cmd = new \modmore\SiteDashClient\Package\CheckUpdates($modx, $packages);
+        $cmd->run();
+        break;
+
+    case 'package/purge':
+        $packageName = isset($params['params']['packagename']) ? (string)$params['params']['packagename'] : '*';
+        $cmd = new \modmore\SiteDashClient\Package\Purge($modx, $packageName);
+        $cmd->run();
+        break;
 
     case 'upgrade/backup':
         $cmd = new \modmore\SiteDashClient\Upgrade\Backup($modx);

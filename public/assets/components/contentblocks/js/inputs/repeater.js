@@ -15,7 +15,6 @@
 
         var input = {
             init: function () {
-
                 if (data.rows && $.isArray(data.rows) && data.rows.length > 0) {
                     $.each(data.rows, function(i, rowData) {
                         input.addRow(rowData);
@@ -65,6 +64,16 @@
                     });
                 });
 
+                // Close all expanders except the first if the layout style is set to collapsed
+                if (data.properties.layout_style === 'collapsed') {
+                    wrapper.children('.contentblocks-repeater-row').each(function(idx, row) {
+                        if (idx < 1) {
+                            return;
+                        }
+                        $(row).find('.contentblocks-repeater-item-expanded').trigger('click');
+                    });
+                }
+
                 if (maxItems === '0' || maxItems === 0 || maxItems > 1) {
                     wrapper.sortable({
                         items: '> li',
@@ -82,43 +91,16 @@
 
                         start: function (event, ui) {
                             ui.placeholder.height(ui.item.height());
-                            if (window.CKEDITOR) {
-                                var ckeditorInstance = ui.item.find('.cke');
-                                if (ckeditorInstance.length > 0) {
-                                    var ckeditorId = ckeditorInstance.attr('id').replace('cke_', '');
-                                    console.log(ckeditorId, CKEDITOR.instances[ckeditorId]);
-                                    if (CKEDITOR.instances[ckeditorId]) {
-                                        ui.item.data('ckeditor-id', ckeditorId);
-                                        ui.item.data('ckeditor-config', CKEDITOR.instances[ckeditorId].config);
-                                        CKEDITOR.instances[ckeditorId].destroy();
-                                        CKEDITOR.remove(ckeditorId);
-                                    }
-                                }
-                            }
+                            // Detach editors on the dragged item to prevent crashes while moving
+                            var state = ContentBlocks.utilities.detachEditors(ui.item);
+                            ui.item.data('editorState', state);
                         },
 
                         stop: function (event, ui) {
-                            if (window.tinymce) {
-                                var tinymceInstance = ui.item.find('.mceEditor');
-                                if (tinymceInstance.length > 0) {
-                                    var tinymceId = $(tinymceInstance[0]).attr('id').replace('textarea_parent', 'textarea');
-                                    tinymce.execCommand('mceRemoveControl', true, tinymceId);
-                                    tinymce.execCommand('mceAddControl', true, tinymceId);
-                                }
-                                var tinymcerteInstance = ui.item.find('.mce-tinymce');
-                                if (tinymcerteInstance.length > 0) {
-                                    var tinymcerteId = tinymcerteInstance.siblings('textarea').attr('id');
-                                    tinymce.execCommand('mceRemoveEditor', true, tinymcerteId);
-                                    tinymce.execCommand('mceAddEditor', true, tinymcerteId);
-                                }
-                            }
-                            if (window.CKEDITOR) {
-                                var ckId = ui.item.data('ckeditor-id'),
-                                    ckConfig = ui.item.data('ckeditor-config');
-                                if (ckId) {
-                                    CKEDITOR.replace(ckId, ckConfig);
-                                }
-                            }
+                            // Restore editors after item has been dropped
+                            var state = ui.item.data('editorState');
+                            ContentBlocks.utilities.restoreEditors(state);
+                            ContentBlocks.fixColumnHeights();
                         }
                     });
                 }

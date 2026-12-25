@@ -1,0 +1,62 @@
+/**
+ * ImagePX Plugin Styles
+ * Controls for image width and height in the image modal
+ */
+.redactor-modal-side .form-item-dimensions {
+  margin-top: 1em;
+  
+  .form-item-dimension {
+    margin-bottom: 0.75em;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25em;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 120px;
+    }
+  }
+}
+
+// Fallback for when fields are in the main form area (shouldn't happen with new positioning)
+.redactor-modal .form-item-dimensions {
+  display: flex;
+  gap: 1em;
+  margin-bottom: 1em;
+
+  .form-item-dimension {
+    flex: 1;
+    margin-bottom: 0;
+
+    label {
+      display: block;
+      margin-bottom: 0.25em;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+}
+
+// Responsive adjustments for smaller modals
+@media (max-width: 400px) {
+  .redactor-modal .form-item-dimensions {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+}

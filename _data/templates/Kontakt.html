@@ -1,0 +1,47 @@
+id: 9
+templatename: Kontakt
+description: 'Design Pop: Kontakt. E-Mail-Link aus der TV centredButton (Text centredButtonText), Texte im Lexikon oo.contact.*; optionaler Text im Editor.'
+category: Admin
+icon: icon-envelope
+properties: 'a:0:{}'
+
+-----
+
+[[$htmlHeader]]
+
+<section class="section section--tight contact">
+    [[$popStar? &c=`#ced34c` &s=`60` &a=`tw1` &pos=`left:54%;top:60px`]]
+    [[$popStar? &c=`#fec4ef` &s=`36` &a=`tw2` &pos=`left:8%;bottom:60px`]]
+    [[$popStar? &c=`#ff8e24` &s=`44` &a=`tw3` &pos=`right:10%;bottom:120px`]]
+    <div class="wrap wrap--m split">
+        <div class="stack">
+            <p class="eyebrow a-rise1">[[%oo.contact.eyebrow]]</p>
+            <h1 class="display display--xl a-rise2">[[%oo.contact.title]]</h1>
+            <a class="mail-big a-rise3" href="[[*centredButton:default=`mailto:hej@ohofi.de`]]">[[*centredButton:default=`mailto:hej@ohofi.de`:replace=`mailto:==`]]</a>
+            <p class="lead a-rise4">[[%oo.contact.text]]</p>
+            [[*content:popClean:notempty=`<div class="prose a-rise4">[[*content:popClean]]</div>`]]
+            <a class="pill a-rise4" href="https://www.instagram.com/oh.ofi/" target="_blank" rel="noopener">[[popIcon? &i=`insta` &size=`20`]] [[%oo.instagram]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
+        </div>
+        <div class="contact-art">
+            <span class="a-pop" style="position:absolute;inset:0;display:block">
+                <img class="contact-art__img a-bob" src="[[pdoResources? &parents=`0` &resources=`[[++site_start]]` &limit=`1` &includeTVs=`backgroundImage` &processTVs=`1` &tvPrefix=`` &tpl=`popHeroTpl`]]" width="400" height="400" alt="">
+            </span>
+            <span class="contact-art__hej a-wiggle" aria-hidden="true">[[%oo.contact.hej]]</span>
+            [[popRing?
+                &text=`[[%oo.ring.write]]`
+                &href=`[[*centredButton:default=`mailto:hej@ohofi.de`]]`
+                &label=`[[%oo.ring.write.label]]`
+                &core=`[[popIcon? &i=`mail` &size=`34`]]`
+                &coreClear=`1`
+                &size=`132`
+                &font=`13.5`
+                &cls=`a-pop`
+            ]]
+        </div>
+    </div>
+</section>
+
+[[popBand? &words=`[[%oo.contact.band]]` &cls=`orange` &small=`1`]]
+
+[[$footer]]
+[[$htmlFooter]]

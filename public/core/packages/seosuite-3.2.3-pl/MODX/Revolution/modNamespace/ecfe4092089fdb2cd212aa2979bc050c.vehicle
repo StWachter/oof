@@ -1,0 +1,40 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => true,
+  'update_object' => true,
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modNamespace\\/ecfe4092089fdb2cd212aa2979bc050c\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"seosuite"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modNamespace\\/ecfe4092089fdb2cd212aa2979bc050c\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"seosuite"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modNamespace\\/ecfe4092089fdb2cd212aa2979bc050c.gpm.resolve.bootstrap.resolver","name":"gpm.resolve.bootstrap"}',
+    ),
+    3 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modNamespace\\/ecfe4092089fdb2cd212aa2979bc050c\\/3\\/","target":"return MODX_CORE_PATH . \'components\\/seosuite\\/docs\\/\';","name":"LICENSE.md"}',
+    ),
+    4 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"seosuite-3.2.3-pl\\/MODX\\/Revolution\\/modNamespace\\/ecfe4092089fdb2cd212aa2979bc050c\\/4\\/","target":"return MODX_CORE_PATH . \'components\\/seosuite\\/docs\\/\';","name":"CHANGELOG.md"}',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '5be10d6735b89a4512d0575e3a2bb2a0',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modNamespace',
+  'signature' => 'ecfe4092089fdb2cd212aa2979bc050c',
+  'native_key' => 'seosuite',
+  'object' => '{"name":"seosuite","path":"{core_path}components\\/seosuite\\/","assets_path":"{assets_path}components\\/seosuite\\/"}',
+);

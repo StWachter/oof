@@ -341,7 +341,8 @@ ContentBlocksComponent.combo.RepeaterLayoutStyle = function(config) {
             data: [
                 [_('contentblocks.repeater.default'), 'default'],
                 // [_('contentblocks.repeater.condensed'), 'condensed'],
-                [_('contentblocks.repeater.mini'), 'mini']
+                [_('contentblocks.repeater.mini'), 'mini'],
+                [_('contentblocks.repeater.collapsed'), 'collapsed'],
             ]
         }),
         fields: ['value','display'],

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '91cef1c6811549ae0e3224a2022414be',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'ec542ecd30f15a87a405b8f06f307ad3',
+  'native_key' => 'consentfriend.cronjob_id',
+  'object' => '{"key":"consentfriend.cronjob_id","value":"","xtype":"textfield","namespace":"consentfriend","area":"system","editedon":null}',
+);

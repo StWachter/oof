@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '8f6b3d0eb17f7dedb15336904841b4b8',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'bf96419337506fbc00f68fc0f5b7d55d',
+  'native_key' => 'seosuite.tab_social.twitter_creator_id',
+  'object' => '{"key":"seosuite.tab_social.twitter_creator_id","value":"","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_social","editedon":null}',
+);

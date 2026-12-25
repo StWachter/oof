@@ -1,0 +1,202 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Plugins' => 
+    array (
+      'fec5e2f7b4659a6d0b560ce6f021eb87' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '1883800048d5726ada1fbd842d5e9774' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnHandleRequest","priority":0,"propertyset":0}',
+              'guid' => '2267c3d56edf96defe1f32e66d2c0d64',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnHandleRequest',
+              ),
+              'signature' => '826206066431e27bd8f912c95c7e44e9',
+            ),
+            '58e348faee1adab886ee1726a9e89850' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnContextSave","priority":0,"propertyset":0}',
+              'guid' => '327ccce41cd5986734f28afd7e15e269',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnContextSave',
+              ),
+              'signature' => '40df9c30fe54012b170ebf21a5cba08c',
+            ),
+            '7eb0cc75f6fc3ff07e83f03016957b5a' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnContextRemove","priority":0,"propertyset":0}',
+              'guid' => '6591798c50dc6e4425641acf5da95104',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnContextRemove',
+              ),
+              'signature' => '493e45daeb0bcb2d818636a2d6ab984a',
+            ),
+            'c2e4b944176512ecdef6fd5b4b5ce24d' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnSiteRefresh","priority":0,"propertyset":0}',
+              'guid' => '9d9d4d7264c19925373fcbfe5f2804f4',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnSiteRefresh',
+              ),
+              'signature' => '534ebf30e65cccc6c5b829cb5ca25964',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => false,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+          ),
+        ),
+        'class' => 'modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SmartRouting","description":"Switch the context based on a (sub)domain and\\/or subfolder","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * SmartRouting Plugin\\n *\\n * @package smartrouting\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'TreehillStudio\\\\SmartRouting\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'smartrouting.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/smartrouting\\/\');\\n\\/** @var SmartRouting $smartrouting *\\/\\n$smartrouting = $modx->getService(\'smartrouting\', \'SmartRouting\', $corePath . \'model\\/smartrouting\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($smartrouting) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' could not be initialized!\', \'\', \'SmartRouting Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' was not found!\', \'\', \'SmartRouting Plugin\');\\n    }\\n}\\n\\nreturn;","locked":0,"properties":"a:0:{}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * SmartRouting Plugin\\n *\\n * @package smartrouting\\n * @subpackage plugin\\n *\\n * @var modX $modx\\n * @var array $scriptProperties\\n *\\/\\n\\n$className = \'TreehillStudio\\\\SmartRouting\\\\Plugins\\\\Events\\\\\\\\\' . $modx->event->name;\\n\\n$corePath = $modx->getOption(\'smartrouting.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/smartrouting\\/\');\\n\\/** @var SmartRouting $smartrouting *\\/\\n$smartrouting = $modx->getService(\'smartrouting\', \'SmartRouting\', $corePath . \'model\\/smartrouting\\/\', [\\n    \'core_path\' => $corePath\\n]);\\n\\nif ($smartrouting) {\\n    if (class_exists($className)) {\\n        $handler = new $className($modx, $scriptProperties);\\n        if (get_class($handler) == $className) {\\n            $handler->run();\\n        } else {\\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' could not be initialized!\', \'\', \'SmartRouting Plugin\');\\n        }\\n    } else {\\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className. \' was not found!\', \'\', \'SmartRouting Plugin\');\\n    }\\n}\\n\\nreturn;"}',
+        'guid' => '04f404abadc3f45a05ef5e2f5421b878',
+        'native_key' => NULL,
+        'signature' => '6c4da13bcab33152db4544f9a65bdff6',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'parent',
+        1 => 'category',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Chunks' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Templates' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'templatename',
+    ),
+    'TemplateVars' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+    ),
+    'Plugins' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => false,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'smartrouting',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"smartrouting-1.0.5-pl\\/modCategory\\/2fa18504a0e9e52d45036a4cd5f429fe\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"smartrouting"}',
+    ),
+    1 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"smartrouting-1.0.5-pl\\/modCategory\\/2fa18504a0e9e52d45036a4cd5f429fe.resolve.migrate.resolver","type":"php","name":"resolve.migrate"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"smartrouting-1.0.5-pl\\/modCategory\\/2fa18504a0e9e52d45036a4cd5f429fe.resolve.treehillstudio.resolver","type":"php","name":"resolve.treehillstudio"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '48ec6a9bd9027bb30f33d6c20375a466',
+  'package' => 'modx',
+  'class' => 'modCategory',
+  'signature' => '2fa18504a0e9e52d45036a4cd5f429fe',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"SmartRouting","rank":0}',
+);

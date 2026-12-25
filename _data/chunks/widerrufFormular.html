@@ -1,0 +1,77 @@
+id: 39
+name: widerrufFormular
+description: 'Widerrufsfunktion, Schritt 1: Angaben zum Vertrag erfassen (nur Name, Kontakt, Vertragsdaten).'
+category: Widerruf
+properties: 'a:0:{}'
+
+-----
+
+[[!FormIt?
+    &submitVar=`widerruf-weiter`
+    &preHooks=`widerrufVorbelegen`
+    &hooks=`widerrufMerken`
+    &validate=`nospam:blank,vorname:required,nachname:required,email:email:required`
+    &validationErrorMessage=`[[%oo.revoke.err.form]]`
+    &vTextRequired=`[[%oo.revoke.err.required]]`
+    &vTextEmail=`[[%oo.revoke.err.email]]`
+]]
+
+<div class="revoke">
+    <p class="steps-label">[[%oo.revoke.step1]]</p>
+
+    [[!+fi.validation_error_message:notempty=`<p class="form__error form__error--top" role="alert">[[!+fi.validation_error_message]]</p>`]]
+
+    <form class="form" action="[[~[[*id]]]]#widerruf" method="post" novalidate>
+        <div class="hp" aria-hidden="true">
+            <label>Bitte leer lassen <input type="text" name="nospam" value="" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form__grid">
+            <div class="field[[!+fi.error.vorname:notempty=` field--error`]]">
+                <label class="field__label" for="w-vorname">[[%oo.revoke.firstname]] *</label>
+                <input class="field__input" id="w-vorname" type="text" name="vorname" value="[[!+fi.vorname]]" autocomplete="given-name" required[[!+fi.error.vorname:notempty=` aria-invalid="true" aria-describedby="w-vorname-err"`]]>
+                [[!+fi.error.vorname:notempty=`<p class="field__error" id="w-vorname-err">[[!+fi.error.vorname]]</p>`]]
+            </div>
+            <div class="field[[!+fi.error.nachname:notempty=` field--error`]]">
+                <label class="field__label" for="w-nachname">[[%oo.revoke.lastname]] *</label>
+                <input class="field__input" id="w-nachname" type="text" name="nachname" value="[[!+fi.nachname]]" autocomplete="family-name" required[[!+fi.error.nachname:notempty=` aria-invalid="true" aria-describedby="w-nachname-err"`]]>
+                [[!+fi.error.nachname:notempty=`<p class="field__error" id="w-nachname-err">[[!+fi.error.nachname]]</p>`]]
+            </div>
+        </div>
+
+        <div class="field[[!+fi.error.email:notempty=` field--error`]]">
+            <label class="field__label" for="w-email">[[%oo.revoke.email]] * <span class="field__hint">([[%oo.revoke.email.hint]])</span></label>
+            <input class="field__input" id="w-email" type="email" name="email" value="[[!+fi.email]]" autocomplete="email" required[[!+fi.error.email:notempty=` aria-invalid="true" aria-describedby="w-email-err"`]]>
+            [[!+fi.error.email:notempty=`<p class="field__error" id="w-email-err">[[!+fi.error.email]]</p>`]]
+        </div>
+
+        <div class="form__grid">
+            <div class="field[[!+fi.error.bestellnummer:notempty=` field--error`]]">
+                <label class="field__label" for="w-bestellnummer">[[%oo.revoke.order]] *</label>
+                <input class="field__input" id="w-bestellnummer" type="text" name="bestellnummer" value="[[!+fi.bestellnummer]]"[[!+fi.error.bestellnummer:notempty=` aria-invalid="true" aria-describedby="w-bestellnummer-err"`]]>
+                [[!+fi.error.bestellnummer:notempty=`<p class="field__error" id="w-bestellnummer-err">[[!+fi.error.bestellnummer]]</p>`]]
+            </div>
+            <div class="field">
+                <label class="field__label" for="w-bestelldatum">[[%oo.revoke.orderdate]] <span class="field__hint">([[%oo.revoke.orderdate.ph]])</span></label>
+                <input class="field__input" id="w-bestelldatum" type="text" name="bestelldatum" value="[[!+fi.bestelldatum]]" inputmode="numeric">
+            </div>
+        </div>
+        <p class="form__hint">[[%oo.revoke.required]]</p>
+
+        <div class="field">
+            <label class="field__label" for="w-artikel">[[%oo.revoke.items]] <span class="field__hint">([[%oo.revoke.items.hint]])</span></label>
+            <textarea class="field__input field__input--area" id="w-artikel" name="artikel" rows="3">[[!+fi.artikel]]</textarea>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="w-anmerkung">[[%oo.revoke.note]] <span class="field__hint">([[%oo.revoke.optional]])</span></label>
+            <textarea class="field__input field__input--area" id="w-anmerkung" name="anmerkung" rows="3">[[!+fi.anmerkung]]</textarea>
+        </div>
+
+        <p class="form__hint">[[%oo.revoke.privacy]]</p>
+
+        <div class="form__actions">
+            <button class="btn btn--accent" type="submit" name="widerruf-weiter" value="1">[[%oo.revoke.next]] [[popIcon? &i=`arrow`]]</button>
+        </div>
+    </form>
+</div>

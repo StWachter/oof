@@ -1,0 +1,27 @@
+id: 11
+templatename: Fehler
+description: 'Design Pop: Fehlerseite 404. Text aus dem Editor.'
+category: Admin
+icon: icon-warning
+properties: 'a:0:{}'
+
+-----
+
+[[$htmlHeader]]
+
+<section class="section section--tight err">
+    [[$popStar? &c=`#ced34c` &s=`56` &a=`tw1` &pos=`left:12%;top:80px`]]
+    [[$popStar? &c=`#fec4ef` &s=`36` &a=`tw2` &pos=`right:14%;top:140px`]]
+    [[$popStar? &c=`#ff8e24` &s=`44` &a=`tw3` &pos=`right:22%;bottom:120px`]]
+    <div class="wrap wrap--text stack stack--center">
+        <p class="err-num" aria-hidden="true"><span class="a-rise2">4</span><span class="err-num__zero a-pop"><img class="a-spin" src="[[pdoResources? &parents=`0` &resources=`[[++site_start]]` &limit=`1` &includeTVs=`backgroundImage` &processTVs=`1` &tvPrefix=`` &tpl=`popHeroTpl`]]" width="200" height="200" alt=""></span><span class="a-rise3">4</span></p>
+        <div class="prose a-rise3">[[*content:popClean]]</div>
+        <div class="actions a-rise4">
+            <a class="btn btn--accent" href="[[~[[++site_start]]]]">[[%oo.error.home]] [[popIcon? &i=`arrow`]]</a>
+            <a class="btn btn--lime" href="[[~[[++site_shop]]]]">[[%oo.btn.shop]]</a>
+        </div>
+    </div>
+</section>
+
+[[$footer]]
+[[$htmlFooter]]

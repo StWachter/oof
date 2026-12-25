@@ -1,0 +1,37 @@
+<?php return array (
+  'class' => 'xPDOFileVehicle',
+  'object' => 
+  array (
+    'source' => 'guzzle7-7.8.2-pl/xPDOFileVehicle/eadcb7a4041518207f7149f5194e9e84/',
+    'target' => 'return MODX_CORE_PATH . \'components/\';',
+    'name' => 'guzzle7',
+  ),
+  'abort_install_on_vehicle_fail' => true,
+  'vehicle_class' => 'xPDOFileVehicle',
+  'validate' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"guzzle7-7.8.2-pl\\/xPDOFileVehicle\\/eadcb7a4041518207f7149f5194e9e84.requirements.script.validator","name":"requirements.script"}',
+    ),
+  ),
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"guzzle7-7.8.2-pl\\/xPDOFileVehicle\\/eadcb7a4041518207f7149f5194e9e84.composer.resolver.resolver","name":"composer.resolver"}',
+    ),
+    1 => 
+    array (
+      'type' => 'php',
+      'body' => '{"type":"php","source":"guzzle7-7.8.2-pl\\/xPDOFileVehicle\\/eadcb7a4041518207f7149f5194e9e84.extension_package.resolver.resolver","name":"extension_package.resolver"}',
+    ),
+  ),
+  'vehicle_package' => 'transport',
+  'guid' => '948886365c884b5b8378eeded7ee7a10',
+  'package' => '',
+  'signature' => 'eadcb7a4041518207f7149f5194e9e84',
+  'native_key' => '948886365c884b5b8378eeded7ee7a10',
+);

@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '35218f38d2fc87f6c236e25dc2e91229',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '44adfb2a0ae51f809f894cc728d741ca',
+  'native_key' => 'seosuite.sitemap.default_priority',
+  'object' => '{"key":"seosuite.sitemap.default_priority","value":"0.5","xtype":"textfield","namespace":"seosuite","area":"seosuite_sitemap","editedon":null}',
+);

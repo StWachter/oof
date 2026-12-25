@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '9b67dccb1ad4b90e330b7d139ed70689',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '655537ba72274967f82bf1aba1e06b8b',
+  'native_key' => 'OnSnippetBeforeSave',
+  'object' => '{"name":"OnSnippetBeforeSave","service":1,"groupname":"Snippets"}',
+);

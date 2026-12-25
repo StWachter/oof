@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'imageplus',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'b342083752366c3384357f76b3bd119e',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'b6f54bec3ffeb62a76d5630e5d116c4a',
+  'native_key' => 'imageplus.thumbnail_height',
+  'object' => '{"key":"imageplus.thumbnail_height","value":"","xtype":"textfield","namespace":"imageplus","area":"imageplus","editedon":null}',
+);

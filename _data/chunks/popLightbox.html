@@ -1,0 +1,14 @@
+id: 44
+name: popLightbox
+description: 'Design Pop: Lightbox (dialog) für Produktbilder und Projektgalerien, gesteuert von pop.js.'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+<dialog class="lightbox js-lightbox" aria-label="[[%oo.product.images]]">
+    <button class="circle lightbox__close js-lightbox-close" type="button" aria-label="[[%oo.close]]">[[popIcon? &i=`close` &size=`22`]]</button>
+    <button class="circle lightbox__nav lightbox__nav--prev js-lightbox-prev" type="button" aria-label="[[%oo.prev]]">[[popIcon? &i=`back` &size=`22`]]</button>
+    <button class="circle lightbox__nav lightbox__nav--next js-lightbox-next" type="button" aria-label="[[%oo.next]]">[[popIcon? &i=`arrow` &size=`22`]]</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+</dialog>

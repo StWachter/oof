@@ -1,0 +1,30 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_objects' => true,
+  'related_object_attributes' => 
+  array (
+    'Action' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'namespace',
+        1 => 'controller',
+      ),
+    ),
+  ),
+  'namespace' => 'consentfriend',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '3a48e3b93b47b4b4be1e287094f7fdcf',
+  'package' => 'modx',
+  'class' => 'modMenu',
+  'signature' => 'b4d0e9a48bbc0d60bb37a0299aee7407',
+  'native_key' => 'consentfriend.menu_home',
+  'object' => '{"text":"consentfriend.menu_home","parent":"components","action":"home","description":"consentfriend.menu_home_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"","namespace":"consentfriend"}',
+);

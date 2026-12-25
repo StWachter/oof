@@ -1,6 +1,6 @@
 id: 7
 templatename: Portfolio-Detailseite
-description: ''
+description: 'Design Pop: Projektseite; Inhalt aus ContentBlocks (Info-Intro, Galerie), Bilder öffnen in der Lightbox.'
 category: Admin
 icon: icon-star
 properties: 'a:0:{}'
@@ -8,13 +8,30 @@ properties: 'a:0:{}'
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        [[*content]]
-        
-        [[$footer]]
-                
-        [[$scripts]]
 
+<section class="project">
+    [[$popStar? &c=`#ced34c` &s=`50` &a=`tw1` &pos=`right:6%;top:60px`]]
+    [[$popStar? &c=`#fec4ef` &s=`30` &a=`tw3` &pos=`right:16%;top:170px`]]
+    <div class="wrap wrap--m">
+        <a class="pill js-back a-rise1" href="[[~[[*parent]]]]">[[popIcon? &i=`back`]] [[%oo.work.all]]</a>
+    </div>
+    <div class="cb js-cb">
+        [[*content]]
+    </div>
+</section>
+
+<section class="section section--pink section--line">
+    <div class="wrap wrap--s stack">
+        <h2 class="display display--m rv">[[%oo.project.cta.title]]</h2>
+        <p class="lead rv d2">[[%oo.project.cta.text]]</p>
+        <div class="actions rv d3">
+            <a class="btn btn--accent" href="mailto:[[++contactEmail:default=`hej@ohofi.de`]]?subject=[[*pagetitle:urlencode]]">[[popIcon? &i=`mail` &size=`20`]] [[%oo.work.ask]]</a>
+            <a class="btn" href="[[~[[*parent]]]]">[[%oo.work.all]]</a>
+        </div>
+    </div>
+</section>
+
+[[$popLightbox]]
+
+[[$footer]]
 [[$htmlFooter]]

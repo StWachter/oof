@@ -1,6 +1,6 @@
 id: 6
 templatename: Portfolio
-description: ''
+description: 'Design Pop: Work-Übersicht (Projekte = Unterseiten mit Template Portfolio-Detailseite).'
 category: Admin
 icon: icon-star
 properties: 'a:0:{}'
@@ -8,29 +8,55 @@ properties: 'a:0:{}'
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        <!-- portfolio -->
-        <div class="pt7">
-            <div class="containerSmall animateIn animateIn--toTop">
-                <h1 class="portfolio__headline">Work</h1>
-                <div class="js-portfolio portfolio__wrapper">
-                    [[pdoResources?
-                        &includeTVs=`portfolioImage,productOverlayColor`
-                        &processTVs=`1`
-                        &tvPrefix=``
-                        &tpl=`portfolioTpl`
-                        &sortby=`menuindex`
-                        &sortdir=`ASC`
-                    ]]
-                </div>
-            </div>
+
+<section class="hero hero--accent">
+    <div class="hero__deco hide-m">
+        [[$popStar? &c=`#ced34c` &s=`64` &a=`tw1` &flat=`1` &pos=`right:24%;top:64px`]]
+        [[$popStar? &c=`#fec4ef` &s=`40` &a=`tw2` &flat=`1` &pos=`right:30%;top:220px`]]
+        [[$popStar? &c=`#ff8e24` &s=`30` &a=`tw3` &flat=`1` &pos=`right:4%;top:280px`]]
+        [[popRing?
+            &text=`[[%oo.ring.work]]`
+            &href=`mailto:[[++contactEmail:default=`hej@ohofi.de`]]?subject=[[%oo.work.subject:urlencode]]`
+            &label=`[[%oo.work.mail.label]]`
+            &core=`[[popIcon? &i=`mail` &size=`34`]]`
+            &coreClear=`1`
+            &size=`136`
+            &font=`13.5`
+            &bg=`var(--color4)`
+            &cls=`a-pop`
+            &pos=`right:8%;top:70px`
+        ]]
+    </div>
+    <div class="wrap">
+        <p class="eyebrow eyebrow--lime a-rise1">[[%oo.work.eyebrow]]</p>
+        <h1 class="display display--xl a-rise2">[[*menutitle:default=`[[*pagetitle]]`]]</h1>
+        <p class="lead a-rise3">[[%oo.work.text]]</p>
+        <div class="actions a-rise4">
+            <a class="btn btn--orange" href="mailto:[[++contactEmail:default=`hej@ohofi.de`]]?subject=[[%oo.work.subject:urlencode]]">[[popIcon? &i=`mail` &size=`20`]] [[%oo.work.ask]]</a>
+            <a class="link-line link-line--on-dark" href="https://www.instagram.com/oh.ofi/" target="_blank" rel="noopener">[[%oo.instagram]] <span class="visually-hidden">[[%oo.newtab]]</span></a>
         </div>
+    </div>
+</section>
 
-        
-        [[$footer]]
-                
-        [[$scripts]]
+<section class="section">
+    <div class="wrap wrap--s">
+        <ul class="work-grid">
+            [[pdoResources?
+                &parents=`[[*id]]`
+                &depth=`0`
+                &limit=`0`
+                &includeTVs=`portfolioImage,productOverlayColor`
+                &processTVs=`1`
+                &tvPrefix=``
+                &tpl=`portfolioTpl`
+                &sortby=`menuindex`
+                &sortdir=`ASC`
+            ]]
+        </ul>
+    </div>
+</section>
 
+[[popBand? &words=`[[%oo.work.band]]` &cls=`orange` &small=`1`]]
+
+[[$footer]]
 [[$htmlFooter]]

@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'upgrademodx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'b54510879713ddd5664ae5485d9cb925',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '65f45206b23d3a8cd7ef66f1add24e4f',
+  'native_key' => 'ugm_language',
+  'object' => '{"key":"ugm_language","value":"en","xtype":"textfield","namespace":"upgrademodx","area":"Form","editedon":null,"name":"Language","description":"Two-letter language code for language to use; default: en"}',
+);

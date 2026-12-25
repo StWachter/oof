@@ -416,6 +416,7 @@ var vcJquery = $.noConflict();
                 tolerance: 'pointer',
                 cursor: 'move',
                 cancel: 'input,textarea,button,select,option,.prevent-drag',
+                editorState: null,
                 update: function(event, ui) {
                     ui.item.trigger('contentblocks:field_dragged');
                     ContentBlocks.fixColumnHeights();
@@ -424,48 +425,16 @@ var vcJquery = $.noConflict();
 
                 start: function(event, ui) {
                     ui.placeholder.height(ui.item.height());
-                    if (window.CKEDITOR) {
-                        var ckeditorInstance = ui.item.find('.cke');
-                        if (ckeditorInstance.length > 0) {
-                            var ckeditorId = ckeditorInstance.attr('id').replace('cke_', '');
-                            if (CKEDITOR.instances[ckeditorId]) {
-                                ui.item.data('ckeditor-id', ckeditorId);
-                                ui.item.data('ckeditor-config', CKEDITOR.instances[ckeditorId].config);
-                                CKEDITOR.instances[ckeditorId].destroy();
-                                CKEDITOR.remove(ckeditorId);
-                            }
-                        }
-                    }
+                    // Detach editors on the dragged item to prevent crashes while moving
+                    var $scope = ui.item;
+                    var state = ContentBlocks.utilities.detachEditors($scope);
+                    $(this).sortable('option', 'editorState', state);
                 },
 
                 stop: function(event, ui) {
-                    if (window.tinymce) {
-                        var tinymceInstance = ui.item.find('.mceEditor');
-                        if (tinymceInstance.length > 0) {
-                            var tinymceId = $(tinymceInstance[0]).attr('id').replace('textarea_parent', 'textarea');
-                            tinymce.execCommand('mceRemoveControl', true, tinymceId);
-                            tinymce.execCommand('mceAddControl', true, tinymceId);
-                        }
-                        var tinymcerteInstance = ui.item.find('.mce-tinymce');
-                        if (tinymcerteInstance.length > 0) {
-                            var tinymcerteId = tinymcerteInstance.siblings('textarea').attr('id');
-                            tinymce.execCommand('mceRemoveEditor', true, tinymcerteId);
-                            tinymce.execCommand('mceAddEditor', true, tinymcerteId);
-                        }
-                        var tinymcerte2Instance = ui.item.find('.tox-tinymce');
-                        if (tinymcerte2Instance.length > 0) {
-                            var tinymcerte2Id = tinymcerte2Instance.siblings('textarea').attr('id');
-                            tinymce.execCommand('mceRemoveEditor', true, tinymcerte2Id);
-                            tinymce.execCommand('mceAddEditor', true, tinymcerte2Id);
-                        }
-                    }
-                    if (window.CKEDITOR) {
-                        var ckId = ui.item.data('ckeditor-id'),
-                            ckConfig = ui.item.data('ckeditor-config');
-                        if (ckId) {
-                            CKEDITOR.replace(ckId, ckConfig);
-                        }
-                    }
+                    // Restore editors after item has been dropped
+                    var state = $(this).sortable('option', 'editorState');
+                    ContentBlocks.utilities.restoreEditors(state);
                     $('.contentblocks-content').each(function() {
                         if($(this).children().length == 1) {
                             $(this).addClass('contentblocks-column-is-empty');
@@ -497,7 +466,11 @@ var vcJquery = $.noConflict();
             container = container || $('.contentblocks-wrapper > .contentblocks-layout-wrapper').first();
 
             $.each(meta.content, function(i, layout) {
-                ContentBlocks.buildLayout(layout.layout, layout.content, layout.settings, container, layout.title, position);
+                var insertPosition = position;
+                if ($.isNumeric(position)) {
+                    insertPosition = parseInt(position, 10) + i;
+                }
+                ContentBlocks.buildLayout(layout.layout, layout.content, layout.settings, container, layout.title, insertPosition);
             });
         },
 
@@ -869,6 +842,7 @@ var vcJquery = $.noConflict();
                         e.preventDefault();
 
                         var settings = currentData;
+                        ContentBlocks.utilities.syncEditors(modal);
                         modal.find(':input[data-name]').each(function(i, fld) {
                             settings[$(fld).data('name')] = $(fld).val();
                         });
@@ -876,15 +850,7 @@ var vcJquery = $.noConflict();
                         ContentBlocks.fireChange();
                         ContentBlocks.closeModal();
                     });
-                    if (MODx.loadRTE) {
-                        modal.find('.contentblocks-setting-richtext').each(function () {
-                            MODx.loadRTE($(this).attr('id'));
-                            if (MODx.config.which_editor === 'TinyMCE RTE') {
-                                tinymce.execCommand('mceRemoveEditor', true, $(this).attr('id'));
-                                tinymce.execCommand('mceAddEditor', true, $(this).attr('id'));
-                            }
-                        });
-                    }
+                    ContentBlocks.utilities.initializeModalRteSettings(modal);
                 }
             });
         },
@@ -1044,18 +1010,11 @@ var vcJquery = $.noConflict();
                         });
 
                     });
-                    if (MODx.loadRTE) {
-                        modal.find('.contentblocks-setting-richtext').each(function() {
-                            MODx.loadRTE($(this).attr('id'));
-                            if (MODx.config.which_editor === 'TinyMCE RTE') {
-                                tinymce.execCommand('mceRemoveEditor', true, $(this).attr('id'));
-                                tinymce.execCommand('mceAddEditor', true, $(this).attr('id'));
-                            }
-                        });
-                    }
+                    ContentBlocks.utilities.initializeModalRteSettings(modal);
                     modal.find('.save-field_settings-button').on('click', function(e) {
                         e.preventDefault();
                         var settings = currentData; // this means we get any data from the modal fields
+                        ContentBlocks.utilities.syncEditors(modal);
                         modal.find(':input[data-name]').each(function(i, fld) {
                             settings[$(fld).data('name')] = $(fld).val();
                         });
@@ -1635,6 +1594,10 @@ var vcJquery = $.noConflict();
             var that = this,
                 args = arguments;
 
+            if (ContentBlocks.modal) {
+                ContentBlocks.utilities.detachEditors(ContentBlocks.modal);
+            }
+
             ContentBlocks.modal.fadeOut();
             ContentBlocks.modal = null;
             ContentBlocks.modalMask.fadeOut(400, function testCallback() {
@@ -1694,6 +1657,7 @@ var vcJquery = $.noConflict();
             field.closest('.contentblocks-field').addClass('has-tinyrte');
         },
 
+        requestCache: {},
         fieldTypes: {},
         utilities: {
             confirm: function(message) {
@@ -1726,9 +1690,12 @@ var vcJquery = $.noConflict();
                         if (normalised.cleanedSrc.indexOf('png') > 0) {
                             thumbUrl += '&f=png';
                         }
-                        if (source) {
-                            thumbUrl += '&source=' + source;
-                        }
+                        // Specifying the source breaks rendering. It's silly but until we separate out
+                        // the source-relative url and the full url passed to the front-end,
+                        // we can't provide the source here.
+                        // if (source) {
+                        //     thumbUrl += '&source=' + source;
+                        // }
                         thumbUrl += '&HTTP_MODAUTH=' + MODx.siteId;
                         return thumbUrl;
                     }
@@ -1799,6 +1766,213 @@ var vcJquery = $.noConflict();
                         fn.apply(context, args);
                     }, delay);
                 };
+            },
+
+            // Sync rich text editor content back to underlying textareas before reading form values
+            syncEditors: function(root) {
+                var $root = $(root);
+
+                if (window.tinymce) {
+                    $root.find('textarea').each(function() {
+                        var id = $(this).attr('id');
+                        if (!id) return;
+                        var ed = tinymce.get(id);
+                        if (ed && typeof ed.save === 'function') {
+                            ed.save();
+                        }
+                    });
+                }
+
+                if (window.CKEDITOR) {
+                    $root.find('textarea').each(function() {
+                        var id = $(this).attr('id');
+                        if (id && CKEDITOR.instances[id]) {
+                            CKEDITOR.instances[id].updateElement();
+                        }
+                    });
+                }
+            },
+
+            // Detach rich text editors before DOM moves and return a state object for restoration
+            detachEditors: function(root) {
+                var $root = $(root);
+                var state = {
+                    tinymceControlIds: [],    // TinyMCE 3 (mceAddControl/mceRemoveControl)
+                    tinymceEditorIds: [],     // TinyMCE 4/5/6 (mceAddEditor/mceRemoveEditor)
+                    ckeditors: [],            // CKEditor instances to restore [{id, config}]
+                    tinymceConfigs: {}        // TinyMCE full settings captured per id for robust re-init
+                };
+
+                if (window.tinymce) {
+                    var collectAndRemoveTiny = function(textareaId) {
+                        if (!textareaId) return;
+                        var ed = tinymce.get(textareaId);
+                        
+                        if (ed) {
+                            var settings = {};
+                            
+                            // For TinyMCE 6, we need to extract config from the options registry
+                            if (ed.options && typeof ed.options.get === 'function') {
+                                try {
+                                    // Try to get common configuration keys
+                                    var commonKeys = ['selector', 'target', 'plugins', 'toolbar', 'menubar', 'statusbar', 'resize', 'height', 'width', 'content_css', 'body_class', 'body_id', 'content_style', 'branding', 'promotion', 'external_plugins', 'custom_ui_selector', 'setup', 'init_instance_callback', 'urlconverter_callback', 'preinit_callback', 'postrender_callback'];
+                                    for (var i = 0; i < commonKeys.length; i++) {
+                                        var key = commonKeys[i];
+                                        if (ed.options.isSet(key)) {
+                                            settings[key] = ed.options.get(key);
+                                        }
+                                    }
+                                } catch (e) {
+                                    console.error('ContentBlocks.detachEditors: Error extracting TinyMCE 6 options:', e);
+                                }
+                            } else if (ed.settings) {
+                                // Fallback for older versions
+                                settings = ed.settings;
+                            } else if (ed.config) {
+                                // Another fallback
+                                settings = ed.config;
+                            }
+                            
+                            if (Object.keys(settings).length > 0) {
+                                state.tinymceConfigs[textareaId] = settings;
+                            }
+                        }
+                        
+                        // Prefer supported API in v5/6
+                        if (ed && typeof tinymce.remove === 'function') {
+                            try { tinymce.remove(ed); } catch (e) {
+                                console.error('ContentBlocks.detachEditors: Error removing TinyMCE editor', textareaId, ':', e);
+                            }
+                            return;
+                        }
+                        // Fallbacks for older versions
+                        if ($root.find('#' + textareaId).length) {
+                            tinymce.execCommand('mceRemoveEditor', true, textareaId);
+                            state.tinymceEditorIds.push(textareaId);
+                        }
+                    };
+
+                    // TinyMCE 3 container -> textarea id
+                    $root.find('.mceEditor').each(function(i, instance) {
+                        var tinyId = $(instance).attr('id');
+                        if (tinyId) {
+                            tinyId = tinyId.replace('textarea_parent', 'textarea');
+                            collectAndRemoveTiny(tinyId);
+                            // Track as TinyMCE 3 style for fallback restore
+                            if (state.tinymceControlIds.indexOf(tinyId) === -1) state.tinymceControlIds.push(tinyId);
+                        }
+                    });
+                    
+                    // TinyMCE 4/5 skin
+                    $root.find('.mce-tinymce').each(function(i, instance) {
+                        collectAndRemoveTiny($(instance).siblings('textarea').attr('id'));
+                    });
+                    
+                    // TinyMCE 6 (tox skin)
+                    $root.find('.tox-tinymce').each(function(i, instance) {
+                        collectAndRemoveTiny($(instance).siblings('textarea').attr('id'));
+                    });
+                    
+                    // Also check for any textareas that might have TinyMCE instances
+                    $root.find('textarea').each(function(i, textarea) {
+                        var id = $(textarea).attr('id');
+                        if (id && tinymce.get(id)) {
+                            collectAndRemoveTiny(id);
+                        }
+                    });
+                }
+
+                if (window.CKEDITOR) {
+                    var ckInstances = $root.find('.cke');
+                    ckInstances.each(function(i, instance) {
+                        var id = $(instance).attr('id');
+                        if (!id) return;
+                        id = id.replace('cke_', '');
+                        if (CKEDITOR.instances[id]) {
+                            state.ckeditors.push({id: id, config: CKEDITOR.instances[id].config});
+                            CKEDITOR.instances[id].destroy();
+                            CKEDITOR.remove(id);
+                        }
+                    });
+                }
+
+                return state;
+            },
+
+            // Initialize rich text editors inside modal setting windows.
+            // Detach/restore cycle ensures TinyMCE 6 re-inits correctly in modal context.
+            initializeModalRteSettings: function(modal) {
+                if (!MODx.loadRTE) return;
+                var $modal = $(modal);
+
+                $modal.find('.contentblocks-setting-richtext').each(function() {
+                    var id = $(this).attr('id');
+                    if (!id) return;
+
+                    // Remove stale instances from a previous modal open with the same field id
+                    if (window.tinymce && tinymce.get(id)) {
+                        try { tinymce.remove(id); } catch (e) {
+                            console.error('ContentBlocks.initializeModalRteSettings: Error removing stale TinyMCE editor', id, ':', e);
+                        }
+                    }
+
+                    MODx.loadRTE(id);
+                });
+
+                if (window.tinymce) {
+                    var state = ContentBlocks.utilities.detachEditors($modal);
+                    ContentBlocks.utilities.restoreEditors(state);
+                }
+            },
+
+            // Restore rich text editors after DOM moves using the provided state
+            restoreEditors: function(state) {
+                if (!state) return;
+
+                if (window.tinymce) {
+                    // Preferred path for TinyMCE 5/6: re-init with captured configs per specific target
+                    if (state.tinymceConfigs) {
+                        $.each(state.tinymceConfigs, function(id, cfg) {
+                            var el = document.getElementById(id);
+                            if (!el) return;
+                            var options;
+                            try {
+                                options = JSON.parse(JSON.stringify(cfg));
+                            } catch (e) {
+                                options = $.extend(true, {}, cfg);
+                            }
+                            // Force a single-target init to avoid selector-based mass init
+                            delete options.selector;
+                            delete options.targets;
+                            delete options.target;
+                            delete options.content;
+                            options.target = el;
+                            // Avoid errors if plugins config objects are missing after cloning
+                            options.external_plugins = options.external_plugins || {};
+                            try { 
+                                tinymce.init(options); 
+                            } catch (e) { 
+                                console.error('ContentBlocks.restoreEditors: Failed to re-initialize TinyMCE for id:', id, 'error:', e);
+                            }
+                        });
+                    }
+                    if (state.tinymceControlIds && state.tinymceControlIds.length) {
+                        $.each(state.tinymceControlIds, function(i, id) {
+                            tinymce.execCommand('mceAddControl', true, id);
+                        });
+                    }
+                    if (state.tinymceEditorIds && state.tinymceEditorIds.length) {
+                        $.each(state.tinymceEditorIds, function(i, id) {
+                            tinymce.execCommand('mceAddEditor', true, id);
+                        });
+                    }
+                }
+
+                if (window.CKEDITOR && state.ckeditors && state.ckeditors.length) {
+                    $.each(state.ckeditors, function(i, item) {
+                        CKEDITOR.replace(item.id, item.config);
+                    });
+                }
             }
         },
         generatedContentFields: {},
@@ -1904,38 +2078,9 @@ var vcJquery = $.noConflict();
                 targetPosition = target.position(),
                 targetWidth = target.width();
 
-            // TinyMCE compatibility; grab tiny instances and store the IDs
-            var tinyInstances = element.find('.mceEditor'),
-                tinyIds = [];
-            tinyInstances.add(target.find('.mceEditor'));
-            tinyInstances.each(function(i, instance) {
-                var tinyId = $(instance).attr('id').replace('textarea_parent','textarea');
-                tinymce.execCommand('mceRemoveControl', true, tinyId);
-                tinyIds.push(tinyId);
-            });
-
-            // TinyMCE RTE compatibility
-            var tinymcerteInstances = element.find('.mce-tinymce'),
-                tinymcerteIds = [];
-            tinymcerteInstances.add(target.find('.mce-tinymce'));
-            tinymcerteInstances.each(function(i, instance) {
-                var id = $(instance).siblings('textarea').attr('id');
-                tinymce.execCommand('mceRemoveEditor', true, id);
-                tinymcerteIds.push(id);
-            });
-
-            // CKEditor compatibility
-            var ckeditorInstances = element.find('.cke'),
-                ckeditorIds = {};
-            ckeditorInstances.add(target.find('.cke'));
-            ckeditorInstances.each(function(i, instance) {
-                var id = $(instance).attr('id').replace('cke_', '');
-                if (CKEDITOR.instances[id]) {
-                    ckeditorIds[id] = CKEDITOR.instances[id].config;
-                    CKEDITOR.instances[id].destroy();
-                    CKEDITOR.remove(id);
-                }
-            });
+            // Detach editors in both moving and target areas before DOM manipulation
+            var detachStateElement = ContentBlocks.utilities.detachEditors(element);
+            var detachStateTarget = ContentBlocks.utilities.detachEditors(target);
 
             // Create a temp copy of the original absolutely positioned on top of it
             var tempOriginal = element.clone().insertBefore(element);
@@ -1975,17 +2120,9 @@ var vcJquery = $.noConflict();
             tempTarget.animate({top: newTargetPosition.top}, 600, 'linear', function() {
                 target.css('opacity', 1);
                 tempTarget.remove();
-
-                // Restore editors in the target
-                $.each(tinyIds, function(i, id) {
-                    tinymce.execCommand('mceAddControl', true, id);
-                });
-                $.each(tinymcerteIds, function(i, id) {
-                    tinymce.execCommand('mceAddEditor', true, id);
-                });
-                $.each(ckeditorIds, function(id, opts) {
-                    CKEDITOR.replace(id, opts);
-                });
+                // Restore editors in both areas after move
+                ContentBlocks.utilities.restoreEditors(detachStateElement);
+                ContentBlocks.utilities.restoreEditors(detachStateTarget);
             });
 
 

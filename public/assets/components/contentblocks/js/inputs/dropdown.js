@@ -31,39 +31,94 @@
                 this.select.attr('disabled', 'disabled');
             }
 
-            $.ajax({
-                dataType: 'json',
-                url: ContentBlocksConfig.connectorUrl,
-                data: {
-                    action: 'content/dropdown/getlist',
-                    context: MODx.activePage.record ? MODx.activePage.record.context_key : 'web',
-                    field: input.fieldId,
-                    resource: MODx.request.id || 0
-                },
-                context: this,
-                beforeSend:function(xhr, settings){
-                    if(!settings.crossDomain) {
-                        xhr.setRequestHeader('modAuth',MODx.siteId);
+            const rd = {
+                action: 'content/dropdown/getlist',
+                context: MODx.activePage.record ? MODx.activePage.record.context_key : 'web',
+                field: input.fieldId,
+                resource: MODx.request.id || 0
+            };
+            const rdKey = JSON.stringify(rd);
+
+            const processResult = function (result) {
+                if (result.results) {
+                    input.setOptions(result.results);
+                    input.optionsLoaded();
+                    if (data.properties.type_ahead === _('yes')) {
+                        input.select.select2({
+                            selectionCssClass: 'contentblocks-dropdown-inputtype',
+                            dropdownCssClass: 'contentblocks-dropdown-inputtype-dropdown'
+                        });
                     }
-                },
-                success: function(result) {
-                    if (result.results) {
-                        input.setOptions(result.results);
-                        this.optionsLoaded();
-                        if (data.properties.type_ahead === _('yes')) {
-                            input.select.select2({
-                                selectionCssClass: 'contentblocks-dropdown-inputtype',
-                                dropdownCssClass: 'contentblocks-dropdown-inputtype-dropdown'
-                            });
+                } else {
+                    ContentBlocks.alert(_('contentblocks.dropdown.none_available'))
+                }
+                dom.removeClass('contentblocks-field-loading');
+            };
+
+            // If dropdown options have already been cached by another dropdown input, use the cache.
+            if (
+                Object.hasOwn(ContentBlocks.requestCache, rdKey)
+                && ContentBlocks.requestCache[rdKey] !== 'pending'
+            ) {
+                processResult(ContentBlocks.requestCache[rdKey]);
+                return;
+            }
+
+            // If fetching options has started (by another identical dropdown) but not yet finished,
+            // wait until finished, and then use the cache values.
+            async function waitForCachedOptions() {
+                return new Promise(function(resolve, reject) {
+                    let interval = 500;
+                    const limit = 10000;
+                    function checkCache() {
+                        if (
+                            Object.hasOwn(ContentBlocks.requestCache, rdKey)
+                            && ContentBlocks.requestCache[rdKey] !== 'pending'
+                        ) {
+                            resolve();
+                        } else {
+                            // Error out if still nothing after 10 seconds
+                            if (interval > limit) {
+                                reject('Dropdown cache request timed out...');
+                            }
+
+                            // Checks the cache twice each second
+                            setTimeout(checkCache, interval);
+                            interval += interval;
                         }
                     }
-                    else {
-                        ContentBlocks.alert(_('contentblocks.dropdown.none_available'))
-                    }
-                    dom.removeClass('contentblocks-field-loading');
-                }
-            });
+                    // Start the checking the cache
+                    checkCache();
+                });
+            }
+            if (ContentBlocks.requestCache[rdKey] === 'pending') {
+                waitForCachedOptions().then(function () {
+                    processResult(ContentBlocks.requestCache[rdKey]);
+                }).catch(function(error) {
+                    console.error(error);
+                });
+            }
 
+            // Fetches dropdown options from server
+            async function fetchOptions() {
+                ContentBlocks.requestCache[rdKey] = 'pending';
+                const url = ContentBlocksConfig.connectorUrl + '?' + new URLSearchParams(rd);
+                const response = await fetch(url, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "modAuth": MODx.siteId,
+                    },
+                });
+                return response.json();
+            }
+
+            // If there's no cached options, and a request hasn't been sent yet, send it!
+            if (!Object.hasOwn(ContentBlocks.requestCache, rdKey)) {
+                fetchOptions().then(function(result) {
+                    ContentBlocks.requestCache[rdKey] = result;
+                    processResult(result);
+                });
+            }
         };
 
         input.setOptions = function(options) {

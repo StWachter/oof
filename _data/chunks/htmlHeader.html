@@ -1,7 +1,7 @@
 id: 5
 source: 2
 name: htmlHeader
-description: ''
+description: 'Design Pop: Dokumentkopf, Hinweisleiste, Kopfzeile und Menü; öffnet <main>.'
 category: Template
 properties: 'a:0:{}'
 
@@ -9,27 +9,38 @@ properties: 'a:0:{}'
 
 <!doctype html>
 <html lang="[[++cultureKey]]">
-    <head>
-        <meta charset="utf-8">
-        
-        <title>[[+seoPro.title:htmlspecial]]</title>
-        
-        [[*description:notempty=`<meta name="description" content="[[*description:htmlspecial]]">`]]
-        <meta name="robots" content="[[+seoTab.robotsTag]]">
-        
-        <base href="[[++site_url]]" />
-        
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-
-		<link rel="shortcut icon" href="/favicon.ico?" type="image/x-icon">
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-        <link rel="stylesheet" type="text/css" href="[[checksumFile? &file=`css/main.css`]]">
-        
-        <link rel="alternate" hreflang="x-default" href="[[~[[BabelTranslation? &contextKey=`de`]]? &scheme=`full`]]"/>
-        <link rel="alternate" hreflang="en-GB" href="[[~[[BabelTranslation? &contextKey=`en`]]? &scheme=`full`]]"/>
-        
-    </head>
-    <body class="body--[[*bodyColor]] test">
-
+<head>
+    <meta charset="utf-8">
+    [[!+ss_meta.meta_title]]
+    [[!+ss_meta.meta_description]]
+    [[!+ss_meta.robots]]
+    [[!+ss_meta.canonical]]
+    [[popHreflang]]
+    [[!+ss_meta.og_title]]
+    [[!+ss_meta.og_description]]
+    [[!+ss_meta.og_image]]
+    [[!+ss_meta.og_image_alt]]
+    [[!+ss_meta.og_type]]
+    [[!+ss_meta.twitter_site]]
+    [[!+ss_meta.twitter_title]]
+    [[!+ss_meta.twitter_description]]
+    [[!+ss_meta.twitter_image]]
+    [[!+ss_meta.twitter_image_alt]]
+    [[!+ss_meta.twitter_card]]
+    <base href="[[++site_url]]">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e1d3e2">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="[[++checksumfile.assets_path]]fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="[[checksumFile? &file=`css/pop.css`]]">
+    [[*template:is=`1`:then=`<meta name="facebook-domain-verification" content="fw7svjg8bqbhp3e2xqot8uuz17rvjq">`]]
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="tpl-[[*template]]">
+<a class="skip" href="[[~[[*id]]]]#inhalt">[[%oo.skip]]</a>
+<div class="site">
+    <div class="notice">[[%oo.notice]]</div>
+    [[$header]]
+    [[$navigation]]
+    <main id="inhalt">

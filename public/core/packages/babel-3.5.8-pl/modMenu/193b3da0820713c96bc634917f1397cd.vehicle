@@ -1,0 +1,30 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_objects' => true,
+  'related_object_attributes' => 
+  array (
+    'Action' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'namespace',
+        1 => 'controller',
+      ),
+    ),
+  ),
+  'namespace' => 'babel',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'dc11571b13ae1b1abe3dc67ae2483d75',
+  'package' => 'modx',
+  'class' => 'modMenu',
+  'signature' => '193b3da0820713c96bc634917f1397cd',
+  'native_key' => 'babel',
+  'object' => '{"text":"babel","parent":"components","action":"index","description":"babel.desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"","namespace":"babel"}',
+);

@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '4e81d06c07a7e99829b021fc59c5b7ce',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'f81262a9ac70cf477a02db087c4e98e0',
+  'native_key' => 'pdotools_sanitize_request',
+  'object' => '{"key":"pdotools_sanitize_request","value":"get","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

@@ -1,0 +1,129 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Plugins' => 
+    array (
+      'bbc66a4623d74aef1bb8f6b23e88e024' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'a7f73ea9b48548c3429318ec48388891' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => false,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnInitCulture","priority":0,"propertyset":0}',
+              'guid' => 'fc3af7a983985ed72b1f7177de038b6d',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnInitCulture',
+              ),
+              'signature' => '34f424f8cc63ca86a857f18dab5e9fdb',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'preserve_keys' => true,
+            'update_object' => false,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+          ),
+        ),
+        'class' => 'modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"SiteDashClient","description":"Backports cultureKey sanitization on OnInitCulture for MODX < 2.8.9 and 3.0.0 < version < 3.2.3.","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * Backport cultureKey sanitization for vulnerable MODX versions.\\n *\\n * OnInitCulture runs after _initCulture() has already copied a request-supplied\\n * cultureKey into $modx->config \\/ $modx->cultureKey, so getOption() and config\\n * cannot be trusted for the fallback. Use context\\/_systemConfig instead (setOption\\n * only writes $modx->config).\\n *\\n * Affected: MODX < 2.8.9, and MODX > 3.0.0 && < 3.2.3\\n * Compatible with PHP 5.5.9+ through current PHP 8.x.\\n *\\/\\n$versionData = $modx->getVersionData();\\n$version = (is_array($versionData) && !empty($versionData[\'full_version\']))\\n    ? (string)$versionData[\'full_version\']\\n    : \'\';\\n\\n$affected = ($version !== \'\' && (\\n    version_compare($version, \'2.8.9\', \'<\')\\n    || (version_compare($version, \'3.0.0\', \'>\') && version_compare($version, \'3.2.3\', \'<\'))\\n));\\nif (!$affected) {\\n    return;\\n}\\n\\n\\/\\/ Only act when the request supplied a cultureKey that fails the locale allowlist.\\nif (!array_key_exists(\'cultureKey\', $_REQUEST)) {\\n    return;\\n}\\n$cultureKey = is_string($_REQUEST[\'cultureKey\']) ? $_REQUEST[\'cultureKey\'] : \'\';\\nif ($cultureKey !== \'\' && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $cultureKey)) {\\n    return;\\n}\\n\\n\\/\\/ Infer the configured default the same way _initCulture does before request override:\\n\\/\\/ context setting, then system setting snapshot, then core default \\"en\\".\\n$defaultCultureKey = \'en\';\\nif (\\n    isset($modx->context)\\n    && is_object($modx->context)\\n    && isset($modx->context->config)\\n    && is_array($modx->context->config)\\n    && array_key_exists(\'cultureKey\', $modx->context->config)\\n    && is_string($modx->context->config[\'cultureKey\'])\\n    && $modx->context->config[\'cultureKey\'] !== \'\'\\n    && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $modx->context->config[\'cultureKey\'])\\n) {\\n    $defaultCultureKey = $modx->context->config[\'cultureKey\'];\\n} elseif (\\n    isset($modx->_systemConfig)\\n    && is_array($modx->_systemConfig)\\n    && array_key_exists(\'cultureKey\', $modx->_systemConfig)\\n    && is_string($modx->_systemConfig[\'cultureKey\'])\\n    && $modx->_systemConfig[\'cultureKey\'] !== \'\'\\n    && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $modx->_systemConfig[\'cultureKey\'])\\n) {\\n    $defaultCultureKey = $modx->_systemConfig[\'cultureKey\'];\\n}\\n\\n$_REQUEST[\'cultureKey\'] = $defaultCultureKey;\\nif (isset($_SESSION) && is_array($_SESSION)) {\\n    $_SESSION[\'cultureKey\'] = $defaultCultureKey;\\n}\\n$modx->setOption(\'cultureKey\', $defaultCultureKey);\\n$modx->cultureKey = $defaultCultureKey;","locked":0,"properties":null,"disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * Backport cultureKey sanitization for vulnerable MODX versions.\\n *\\n * OnInitCulture runs after _initCulture() has already copied a request-supplied\\n * cultureKey into $modx->config \\/ $modx->cultureKey, so getOption() and config\\n * cannot be trusted for the fallback. Use context\\/_systemConfig instead (setOption\\n * only writes $modx->config).\\n *\\n * Affected: MODX < 2.8.9, and MODX > 3.0.0 && < 3.2.3\\n * Compatible with PHP 5.5.9+ through current PHP 8.x.\\n *\\/\\n$versionData = $modx->getVersionData();\\n$version = (is_array($versionData) && !empty($versionData[\'full_version\']))\\n    ? (string)$versionData[\'full_version\']\\n    : \'\';\\n\\n$affected = ($version !== \'\' && (\\n    version_compare($version, \'2.8.9\', \'<\')\\n    || (version_compare($version, \'3.0.0\', \'>\') && version_compare($version, \'3.2.3\', \'<\'))\\n));\\nif (!$affected) {\\n    return;\\n}\\n\\n\\/\\/ Only act when the request supplied a cultureKey that fails the locale allowlist.\\nif (!array_key_exists(\'cultureKey\', $_REQUEST)) {\\n    return;\\n}\\n$cultureKey = is_string($_REQUEST[\'cultureKey\']) ? $_REQUEST[\'cultureKey\'] : \'\';\\nif ($cultureKey !== \'\' && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $cultureKey)) {\\n    return;\\n}\\n\\n\\/\\/ Infer the configured default the same way _initCulture does before request override:\\n\\/\\/ context setting, then system setting snapshot, then core default \\"en\\".\\n$defaultCultureKey = \'en\';\\nif (\\n    isset($modx->context)\\n    && is_object($modx->context)\\n    && isset($modx->context->config)\\n    && is_array($modx->context->config)\\n    && array_key_exists(\'cultureKey\', $modx->context->config)\\n    && is_string($modx->context->config[\'cultureKey\'])\\n    && $modx->context->config[\'cultureKey\'] !== \'\'\\n    && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $modx->context->config[\'cultureKey\'])\\n) {\\n    $defaultCultureKey = $modx->context->config[\'cultureKey\'];\\n} elseif (\\n    isset($modx->_systemConfig)\\n    && is_array($modx->_systemConfig)\\n    && array_key_exists(\'cultureKey\', $modx->_systemConfig)\\n    && is_string($modx->_systemConfig[\'cultureKey\'])\\n    && $modx->_systemConfig[\'cultureKey\'] !== \'\'\\n    && preg_match(\'\\/^[A-Za-z0-9_-]+$\\/\', $modx->_systemConfig[\'cultureKey\'])\\n) {\\n    $defaultCultureKey = $modx->_systemConfig[\'cultureKey\'];\\n}\\n\\n$_REQUEST[\'cultureKey\'] = $defaultCultureKey;\\nif (isset($_SESSION) && is_array($_SESSION)) {\\n    $_SESSION[\'cultureKey\'] = $defaultCultureKey;\\n}\\n$modx->setOption(\'cultureKey\', $defaultCultureKey);\\n$modx->cultureKey = $defaultCultureKey;"}',
+        'guid' => 'bf5e34cae51305d7b606a67e1461557d',
+        'native_key' => NULL,
+        'signature' => 'b3ce5360341ba68ffcb097cc067f939a',
+      ),
+    ),
+  ),
+  'abort_install_on_vehicle_fail' => true,
+  'related_object_attributes' => 
+  array (
+    'Plugins' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => true,
+      'unique_key' => 'name',
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'preserve_keys' => true,
+          'update_object' => false,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'sitedashclient',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"sitedashclient"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"sitedashclient"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304.sitekey.resolver.resolver","type":"php","name":"sitekey.resolver"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304.fix_name.resolver.resolver","type":"php","name":"fix_name.resolver"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304.tinymce_modxlink.resolver.resolver","type":"php","name":"tinymce_modxlink.resolver"}',
+    ),
+  ),
+  'validate' => 
+  array (
+    0 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"sitedashclient-1.10.3-pl\\/modCategory\\/5ae7c1b4d4bc67e527ea0ee25bcbd304.requirements.script.validator","type":"php","name":"requirements.script"}',
+    ),
+  ),
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '40629cbac4a0dee9b8567e4a970d2fbd',
+  'package' => 'modx',
+  'class' => 'modCategory',
+  'signature' => '5ae7c1b4d4bc67e527ea0ee25bcbd304',
+  'native_key' => 1,
+  'object' => '{"id":1,"parent":0,"category":"SiteDashClient","rank":0}',
+);

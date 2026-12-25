@@ -1,10 +1,11 @@
 # ignore backups
 /_backup/*
-/private/export/*
+/public/core/export/*
+/public/core/backup/*
 
 # ignore some MODX core/cache folders
-/private/config/*
-/private/cache/*
+/public/core/config/*
+/public/core/cache/*
 /public/assets/components/phpthumbof/cache/*
 /public/assets/image-cache/*
 /public/assets/uploads/*
@@ -24,7 +25,12 @@ setup/config.upgrade-advanced.xml
 
 # ignore some MODX files
 UpgradeMODXWidget.php
+.consentfriend.ts
+.consentfriend.pub
 
 
 # ignore mac files
 .DS_Store
+
+# SiteFeedback: Screenshots der Meldungen
+/public/core/sitefeedback/*

@@ -1,0 +1,55 @@
+// Link Rel Plugin Styles
+.form-item-rel {
+    .link-rel-checkboxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        
+        .checkbox-wrapper {
+            display: inline-block;
+            
+            .link-rel-checkbox {
+                margin: 0 6px 0 0;
+                vertical-align: text-bottom;
+            }
+            
+            .link-rel-label {
+                margin: 0;
+                font-size: 13px;
+                font-weight: 300;
+                cursor: pointer;
+                user-select: none;
+                color: #6c757d;
+                vertical-align: text-bottom;
+                display: inline !important;
+            }
+        }
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+    .form-item-rel {
+        .link-rel-checkboxes {
+            flex-direction: column;
+            gap: 12px;
+            
+            .checkbox-wrapper {
+                gap: 10px;
+            }
+        }
+    }
+}
+
+// Dark theme support
+.redactor-theme-dark {
+    .form-item-rel {
+        .link-rel-checkboxes {
+            .checkbox-wrapper {
+                .link-rel-label {
+                    color: #adb5bd;
+                }
+            }
+        }
+    }
+}

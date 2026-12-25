@@ -1,0 +1,33 @@
+id: 35
+name: infoStrip
+description: 'Design Pop: Leiste Versand, Papier, Preise (Startseite, Shop).'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+<section class="info">
+    <div class="wrap info__grid">
+        <div class="info__item">
+            <span class="info__icon rv-pop" style="background:var(--color4)" aria-hidden="true">[[popIcon? &i=`box` &size=`28`]]</span>
+            <div class="rv">
+                <p class="info__title">[[%oo.info.ship.title]]</p>
+                <div class="info__text"><p>[[%oo.info.ship.text]] <a href="[[~[[++site_shipping]]]]"><strong>[[%oo.info.ship.link]]</strong></a></p></div>
+            </div>
+        </div>
+        <div class="info__item">
+            <span class="info__icon rv-pop d2" style="background:var(--color9)" aria-hidden="true">[[popIcon? &i=`paper` &size=`28`]]</span>
+            <div class="rv d2">
+                <p class="info__title">[[%oo.info.paper.title]]</p>
+                <div class="info__text"><p>[[%oo.info.paper.text]]</p></div>
+            </div>
+        </div>
+        <div class="info__item">
+            <span class="info__icon rv-pop d3" style="background:var(--color6)" aria-hidden="true">[[popIcon? &i=`tag` &size=`28`]]</span>
+            <div class="rv d3">
+                <p class="info__title">[[%oo.info.price.title]]</p>
+                <div class="info__text"><p>[[%oo.info.price.text]]</p></div>
+            </div>
+        </div>
+    </div>
+</section>

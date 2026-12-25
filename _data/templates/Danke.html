@@ -1,0 +1,31 @@
+id: 10
+templatename: Danke
+description: 'Design Pop: Bestellbestätigung (Rückkehr aus dem EasyCart-Checkout). Text aus dem Editor.'
+category: Admin
+icon: icon-check
+properties: 'a:0:{}'
+
+-----
+
+[[$htmlHeader]]
+
+<section class="section section--tight yay">
+    <span class="confetti a-drop1" style="left:8%;top:14%" aria-hidden="true">[[$popStar? &c=`#ced34c` &s=`46` &a=`tw1` &pos=`position:static`]]</span>
+    <span class="confetti a-drop2" style="left:20%;top:62%" aria-hidden="true">[[$popStar? &c=`#fec4ef` &s=`30` &a=`tw2` &pos=`position:static`]]</span>
+    <span class="confetti a-drop3" style="left:34%;top:8%" aria-hidden="true">[[$popStar? &c=`#ff8e24` &s=`38` &a=`tw3` &pos=`position:static`]]</span>
+    <span class="confetti a-drop2" style="left:62%;top:18%" aria-hidden="true">[[$popStar? &c=`#becdf8` &s=`34` &a=`tw2` &pos=`position:static`]]</span>
+    <span class="confetti a-drop1" style="left:74%;top:60%" aria-hidden="true">[[$popStar? &c=`#ced34c` &s=`50` &a=`tw1` &pos=`position:static`]]</span>
+    <span class="confetti a-drop3" style="left:88%;top:24%" aria-hidden="true">[[$popStar? &c=`#ff8e24` &s=`28` &a=`tw3` &pos=`position:static`]]</span>
+    <span class="confetti a-drop1" style="left:48%;top:78%" aria-hidden="true">[[$popStar? &c=`#fec4ef` &s=`32` &a=`tw1` &pos=`position:static`]]</span>
+    <span class="confetti a-drop2" style="left:92%;top:70%" aria-hidden="true">[[$popStar? &c=`#b58ce3` &s=`40` &a=`tw2` &pos=`position:static`]]</span>
+    <div class="wrap wrap--text stack stack--center">
+        <div class="prose a-rise2">[[*content:popClean]]</div>
+        <div class="actions a-rise4">
+            <a class="btn btn--accent" href="[[~[[++site_shop]]]]">[[%oo.thanks.more]] [[popIcon? &i=`arrow`]]</a>
+            <a class="btn btn--lime" href="[[~[[++site_shipping]]]]">[[%oo.thanks.ship]]</a>
+        </div>
+    </div>
+</section>
+
+[[$footer]]
+[[$htmlFooter]]

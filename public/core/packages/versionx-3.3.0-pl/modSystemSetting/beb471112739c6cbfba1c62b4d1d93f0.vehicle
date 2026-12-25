@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'versionx',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '8a4ce2f25b9496a68236821038a2128b',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'beb471112739c6cbfba1c62b4d1d93f0',
+  'native_key' => 'versionx.enable.snippets',
+  'object' => '{"key":"versionx.enable.snippets","value":true,"xtype":"modx-combo-boolean","namespace":"versionx","area":"Enable","editedon":1769685659}',
+);

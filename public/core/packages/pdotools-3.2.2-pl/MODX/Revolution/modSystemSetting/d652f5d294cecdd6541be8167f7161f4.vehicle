@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'pdotools',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'dbfbb16f6217105cadaf8f07820a0463',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'd652f5d294cecdd6541be8167f7161f4',
+  'native_key' => 'pdotools_fenom_syntax',
+  'object' => '{"key":"pdotools_fenom_syntax","value":"#\\\\{(\\\\$|\\\\\\/|\\\\w+(\\\\s|\\\\(|\\\\|)|\\\\(|\')#","xtype":"textfield","namespace":"pdotools","area":"pdotools_main","editedon":null}',
+);

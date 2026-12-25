@@ -1,10 +1,10 @@
 id: 19
 source: 2
 name: languageTpl
-description: ''
+description: 'Design Pop: Sprachlink in der Kopfzeile (BabelLinks).'
 category: Template
 properties: 'a:0:{}'
 
 -----
 
-<li class="[[+active:notempty=`[[+active]]`]]"><a href="[[+url]]">[[+cultureKey]]</a></li>
+<a href="[[+url]]" hreflang="[[+cultureKey]]" lang="[[+cultureKey]]"[[+active:notempty=` class="is-current" aria-current="true"`]]>[[+cultureKey]]</a>

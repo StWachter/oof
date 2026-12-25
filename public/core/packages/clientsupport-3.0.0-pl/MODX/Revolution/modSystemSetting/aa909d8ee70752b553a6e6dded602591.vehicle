@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '6f15da22208a27112a520b58591f2ea3',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'aa909d8ee70752b553a6e6dded602591',
+  'native_key' => 'clientsupport.ticket_system',
+  'object' => '{"key":"clientsupport.ticket_system","value":"","xtype":"clientsupport-combo-ticket-systems","namespace":"clientsupport","area":"general","editedon":null}',
+);

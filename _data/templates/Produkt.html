@@ -1,6 +1,6 @@
 id: 4
 templatename: Produkt
-description: ''
+description: 'Design Pop: Produktseite mit Galerie/Lightbox, Varianten, Menge, „Einpacken!“ (EasyCart) und der gesetzlichen Gewährleistungs-Mitteilung direkt unter dem Kaufbereich.'
 category: Admin
 icon: icon-shopping-cart
 properties: 'a:0:{}'
@@ -8,178 +8,99 @@ properties: 'a:0:{}'
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        <style>
-            .cartForm__select {
-                appearance: none;
-                padding: 0 20px;
-                margin-top: 0.2em;
-                margin-left: 0;
-                margin-bottom: 1.5rem;
-            }
-            
-            .cartForm__extra,
-            .cartForm__field--extra{
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-            }
-            
-            .product {
-                align-items: flex-start;
-                position: relative;
-            }
-            
-            .product__slider {
-                position: sticky;
-                top: 100px;
-            }
-            
-            @media (max-width: 900px) {
-                .product__slider {
-                    position: static;
-                    top: auto;
-                }
-            }
 
+[[!easycartAddToCart?
+    &title=`[[*pagetitle]]`
+    &sku=`[[*id]]`
+    &price=`[[*productPrice:priceToCent]]`
+    &tax=`0`
+    &image=`https://www.ohofi.de/[[*productImage:replace=`/assets==assets`]]`
+    &url=`[[~[[*id]]? &scheme=`full`]]`
+    &redirect=`1`
+    &preHooks=`setVariation`
+    &language=`[[++cultureKey]]`
+]]
 
-        </style>
-        
-        <!-- product -->
-        <div class="pt7">
-            <div class="container">
-                <h1 class="product__title">[[*pagetitle]]</h1>
-            </div>
-            <div class="containerWide">
-                <div class="product">
-                    <div class="product__slider">
-                        <svg class="product__sliderIcon"><use xlink:href="[[checksumFile? &file=`img/sprite.svg#arrow-right`]]"></use></svg>
-                        <ul>
-                            <li>
-                                <a href="[[*productImage:pThumb=`w=2000&f=webp`]]" data-fancybox="gallery" data-fancybox data-caption="[[*productCaption]]">
-                                   <picture>
-                                        <source type="image/webp" srcset="[[*productImage:pThumb=`w=500&f=webp`]] 500w, [[*productImage:pThumb=`w=800&f=webp`]] 800w, [[*productImage:pThumb=`w=1200&f=webp`]] 1200w" sizes="(max-width: 900px) min(500px, 100vw), 40vw">
-                                        <img class="backgroundImage" width="1000" height="1000" src="[[*productImage:pThumb=`w=1000`]]" alt="[[*productCaption:htmlent]]" fetchpriority="high">
-                                    </picture>
-                                </a>
-                            </li>
-                            [[getImageList?
-                                &tvname=`productSliderWrapper`
-                                &tpl=`productImageTpl`
-                            ]]
-                        </ul>
-                    </div>
-                    <div class="product__info">
-                        <div class="product__introtext">
-                            <div class="content">
-                                [[*content]]
-                                <br><br>
-                                [[*productNotShow:is:=``:then=`
-                                [[%product.note? &namespace=`site` &language=`[[++cultureKey]]`]]
-                                `:else=``]]
-                            </div>
+[[getImageList?
+    &tvname=`productVariants`
+    &tpl=`productVariantsTpl`
+    &toPlaceholder=`variants`
+]]
+[[getImageList?
+    &tvname=`productSliderWrapper`
+    &tpl=`productImageTpl`
+    &toPlaceholder=`thumbs`
+]]
 
-                        </div>
-                        
-                        [[!easycartAddToCart?
-                            &title=`[[*pagetitle]]`
-                            &sku=`[[*id]]`
-                            &price=`[[*productPrice:priceToCent]]`
-                            &tax=`0`
-                            &image=`https://www.ohofi.de/[[*productImage:replace=`/assets==assets`]]`
-                            &url=`[[~[[*id]]? &scheme=`full`]]`
-                            &redirect=`1`
-                            &preHooks=`setVariation`
-                            &language=`[[++cultureKey]]`
-                        ]]
-                        
-                        
-                        [[getImageList? 
-                            &tvname=`productVariants` 
-                            &tpl=`productVariantsTpl`
-                            &toPlaceholder=`variants`
-                        ]]
-                        
-                        <form action="[[~[[*id]]]]" method="post">
-                            <input type="hidden" name="add_to_cart" value="1">
-                            
-                            <div class="cartForm">
-                                <div class="cartForm__extra">
-                                    
-                                    [[+variants:notempty=`
-                                    <div class="cartForm__field cartForm__field--extra">
-                                        <select class="cartForm__select" required name="variant">
-                                            <option disabled selected hidden value="">CLICK + CHOOSE OPTION &darr;</option>
-                                            [[+variants]]
-                                        </select>
-                                    </div>
-                                    `]]
-                                    
-                                    <div class="cartForm__field">
-                                        [[+variants:is=``:then=`
-                                        <span class="cartForm__label">[[*productLabel]]</span>
-                                        [[*productMarketingPrice:notempty=`<span class="cartForm__price" style="text-decoration:line-through">[[*productMarketingPrice:formatPrice]] €</span>`]]
-                                        <span class="cartForm__price" [[*productMarketingPrice:notempty=`style="color:red"`]]>[[*productPrice:formatPrice]] €</span>
-                                        `:else=``]]
-                                        <div class="js-increment-wrapper">
-                                            <div class="cartForm__incrementWrapper">
-                                                <div class="cartForm__increment cartForm__increment--plus js-increment-plus">+</div>
-                                                <div class="cartForm__increment cartForm__increment--minus js-increment-minus">-</div>
-                                            </div>
-                                            <input class="cartForm__incrementInput js-increment-counter" type="text" name="quantity" value="1">
-                                        </div>
-                                    </div>
-                                    
-                                    
-                                </div>
-                            </div>
-                            <div class="pt1">
-                                
-                                [[*productButton:is=`b-sold-o`:then=`<div class="button">[[%product.soldout? &namespace=`site` &language=`[[++cultureKey]]`]]</div>`:else=`
-                                <button type="submit" class="button">[[%product.add]]</button>
-                                `]]
-                                [[-
-                                <div style="opacity:0.6;pointer-events:none" class="button">SHOP CLOSED!</div>
-                                ]]
-                            </div>
-                        </form>
-                        <div class="content">
-                            <div style="font-size:.7rem; margin: 1rem auto 0;">
-                                Artikelnummer: [[*id]]<br>
-                                [[%product.prices]]
-                            </div>
-                            <style>
-                                .buttonSlide {
-                                    font-size: 0.7rem;
-                                    cursor: pointer;
-                                }
-                                
-                                .buttonSlideContent {
-                                    font-size: 0.7rem;
-                                    display: none;
-                                }
-                            </style>
-                            
-                            
-                            <div class="pt1">
-                                <div class="buttonSlide js-more-button"><strong>Herstellerangaben ↓</strong></div>
-                                <div class="buttonSlideContent js-more-content" style="display:none">
-                                    Sophie Kuhn<br>
-                                    Augustenburgstr. 53<br>
-                                    76229 Karlsruhe<br>
-                                    <a href="mailto:hej@ohofi.de">hej@ohofi.de</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<section class="product card--[[*productOverlayColor:default=`color6`]]">
+    [[$popStar? &c=`#ced34c` &s=`44` &a=`tw1` &pos=`left:3%;top:160px`]]
+    [[$popStar? &c=`#fec4ef` &s=`30` &a=`tw2` &pos=`right:4%;top:90px`]]
+    <div class="wrap wrap--m stack">
+        <a class="pill js-back a-rise1" href="[[~[[*parent]]]]">[[popIcon? &i=`back`]] [[%oo.product.back]]</a>
+        <div class="product__grid">
+            <div class="product__media js-gallery">
+                <div class="product__main a-rise2">
+                    <button class="product__frame js-gallery-main" type="button" data-large="[[*productImage:pThumb=`w=2000&f=webp`]]" aria-label="[[%oo.product.zoom]]">
+                        <picture>
+                            <source type="image/webp" srcset="[[*productImage:pThumb=`w=500&f=webp`]] 500w, [[*productImage:pThumb=`w=800&f=webp`]] 800w, [[*productImage:pThumb=`w=1200&f=webp`]] 1200w" sizes="(max-width: 900px) 100vw, 560px">
+                            <img src="[[*productImage:pThumb=`w=1000`]]" width="1000" height="1000" alt="[[*productCaption:default=`[[*pagetitle]]`:htmlent]]" fetchpriority="high">
+                        </picture>
+                    </button>
+                    [[*productButton:is=`b-new-p`:or:is=`b-new-o`:or:is=`b-new-y`:then=`[[popRing? &text=`[[%oo.ring.newshort]]` &href=`[[~[[*parent]]]]` &label=`[[%oo.new.label]]` &core=`[[%oo.new]]` &size=`136` &font=`15` &cls=`product__ring a-pop`]]`:else=``]]
                 </div>
+                [[+thumbs:notempty=`
+                <ul class="thumbs a-rise3" aria-label="[[%oo.product.images]]">
+                    <li>
+                        <button class="thumb js-thumb" type="button" aria-pressed="true" aria-label="[[%oo.product.image]]" data-src="[[*productImage:pThumb=`w=1000&f=webp`]]" data-large="[[*productImage:pThumb=`w=2000&f=webp`]]" data-alt="[[*productCaption:default=`[[*pagetitle]]`:htmlent]]">
+                            <img src="[[*productImage:pThumb=`w=200&h=200&zc=1&f=webp`]]" width="84" height="84" alt="" loading="lazy">
+                        </button>
+                    </li>
+                    [[+thumbs]]
+                </ul>
+                `]]
+            </div>
+
+            <div class="product__info">
+                <h1 class="product__title a-rise2">[[*pagetitle]]</h1>
+                <p class="price a-pop">[[+variants:notempty=`<span>[[%oo.from]]</span>`]][[*productMarketingPrice:notempty=`<s>[[*productMarketingPrice:formatPrice]] €</s>`]]<span>[[*productPrice:formatPrice]] €</span></p>
+                <div class="prose product__desc a-rise3">[[*content:popClean]]</div>
+
+                <form class="buy a-rise4" action="[[~[[*id]]]]" method="post">
+                    <input type="hidden" name="add_to_cart" value="1">
+                    [[+variants:notempty=`
+                    <label class="buy__label" for="variante">[[%oo.product.variant]]</label>
+                    <select class="select" id="variante" name="variant" required>
+                        <option value="" disabled selected hidden>[[%oo.product.choose]]</option>
+                        [[+variants]]
+                    </select>
+                    `]]
+                    <div class="buy__row">
+                        <p class="buy__label">[[*productLabel:default=`[[*pagetitle]]`]][[+variants:is=``:then=` <span>· [[*productPrice:formatPrice]] €</span>`:else=``]]</p>
+                        <div class="qty js-qty" role="group" aria-label="[[%oo.product.qty]]">
+                            <button class="qty__btn" type="button" data-step="-1" aria-label="[[%oo.product.less]]">−</button>
+                            <input class="qty__input" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="[[%oo.product.qty]]">
+                            <button class="qty__btn" type="button" data-step="1" aria-label="[[%oo.product.more]]">+</button>
+                        </div>
+                    </div>
+                    [[*productButton:is=`b-sold-o`:then=`<p class="btn btn--big btn--block btn--disabled" aria-disabled="true">[[%product.soldout]]</p>`:else=`<button class="btn btn--orange btn--big btn--block" type="submit">[[%product.add]] [[popIcon? &i=`arrow`]]</button>`]]
+                    [[*productNotShow:is=``:then=`<div class="note">[[%product.note]]</div>`:else=``]]
+                    <div class="small">[[%oo.product.sku]]: [[*id]]<br>[[%product.prices]]</div>
+                </form>
+
+                [[$guaranteeNotice]]
+
+                <a class="ship-link" href="[[~[[++site_shipping]]]]">[[popIcon? &i=`box` &size=`22`]][[%oo.product.ship]]</a>
+
+                <details class="details">
+                    <summary>[[%oo.product.maker]]</summary>
+                    <p>Sophie Kuhn<br>Augustenburgstr. 53<br>76229 Karlsruhe<br><a href="mailto:hej@ohofi.de">hej@ohofi.de</a></p>
+                </details>
             </div>
         </div>
-        
-        [[$footer]]
-                
-        [[$scripts]]
+    </div>
+</section>
 
+[[$popLightbox]]
+
+[[$footer]]
 [[$htmlFooter]]

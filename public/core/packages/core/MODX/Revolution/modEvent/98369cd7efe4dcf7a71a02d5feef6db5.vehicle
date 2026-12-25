@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '0f0859500c425da73251ad73daa1d181',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '98369cd7efe4dcf7a71a02d5feef6db5',
+  'native_key' => 'OnFileManagerUpload',
+  'object' => '{"name":"OnFileManagerUpload","service":1,"groupname":"System"}',
+);

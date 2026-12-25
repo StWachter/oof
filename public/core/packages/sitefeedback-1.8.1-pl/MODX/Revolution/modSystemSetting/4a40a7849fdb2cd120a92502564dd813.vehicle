@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'd76620211ac06ef38c50a7f9fc6ab8e5',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '4a40a7849fdb2cd120a92502564dd813',
+  'native_key' => 'sitefeedback.types',
+  'object' => '{"key":"sitefeedback.types","value":"Fehler, Text oder Inhalt, Wunsch, Frage","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_2_form","editedon":null}',
+);

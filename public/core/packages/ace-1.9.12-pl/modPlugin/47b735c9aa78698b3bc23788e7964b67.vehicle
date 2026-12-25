@@ -1,0 +1,243 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'PluginEvents' => 
+    array (
+      '9c3e8b363169a50702edcbaf5713c14d' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnChunkFormPrerender","priority":0,"propertyset":0}',
+        'guid' => '83d15d29c698005337784cda437d9903',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnChunkFormPrerender',
+        ),
+        'signature' => '9a1582fc0aedfd38e3f72ced75a99632',
+      ),
+      '2c531c34fdb81282747cdce3d48a71b3' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnPluginFormPrerender","priority":0,"propertyset":0}',
+        'guid' => 'e776ab4e7e6f5a85593d74d144ca32f2',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnPluginFormPrerender',
+        ),
+        'signature' => 'c262b1b03cfb2fb5a574a0135557fcc4',
+      ),
+      '1941c93995e2d74997a91c40019b9863' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnSnipFormPrerender","priority":0,"propertyset":0}',
+        'guid' => 'adc19f7bf2230ba1888f0d380cb95e19',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnSnipFormPrerender',
+        ),
+        'signature' => '19753776006def70475eae7ff6dc8612',
+      ),
+      '719b877db21b79b21ffc459e9f3cd9ed' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTempFormPrerender","priority":0,"propertyset":0}',
+        'guid' => '4a8eea9763298e1a53c0ae9201e8f14a',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTempFormPrerender',
+        ),
+        'signature' => '9e6506e10245bae7e3883460fd4b3447',
+      ),
+      '68c43ed329f4c9334f27585551938736' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnFileEditFormPrerender","priority":0,"propertyset":0}',
+        'guid' => 'afa0d2478eedc320d47f7aee7eea5156',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnFileEditFormPrerender',
+        ),
+        'signature' => 'e1dee4521d89dac43d2b79ce01331f88',
+      ),
+      'ec1fc8a97f163033614ce90c7b5e4f23' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnFileCreateFormPrerender","priority":0,"propertyset":0}',
+        'guid' => '4326b25444a2bcdec0ba2043528baecf',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnFileCreateFormPrerender',
+        ),
+        'signature' => 'a6b12530f5625887e57f01de94434162',
+      ),
+      '1f0fa287ec071b3e24ee36943b779352' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnDocFormPrerender","priority":0,"propertyset":0}',
+        'guid' => '05e31ce06508cf6d89193f6492fce9f3',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnDocFormPrerender',
+        ),
+        'signature' => 'b38130f2164c71f57007fe524849271d',
+      ),
+      '584eab8b282c86e35052561c91c9a2e4' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnRichTextEditorRegister","priority":0,"propertyset":0}',
+        'guid' => '70a6c9a0efb9bcae61f9237061cf68b6',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnRichTextEditorRegister',
+        ),
+        'signature' => 'dab296e99ee5aac417d597515fba4ab3',
+      ),
+      'b24e4be814edfe71298ee54a2537aacf' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnManagerPageBeforeRender","priority":0,"propertyset":0}',
+        'guid' => '6688df3a523cc8660c3c01e34db28afc',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnManagerPageBeforeRender',
+        ),
+        'signature' => 'eba696d2570e22fc3b84318c3689c44e',
+      ),
+      'c749d4fe2f56231d0fe8dbdb056a40d3' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => false,
+        'unique_key' => 
+        array (
+          0 => 'pluginid',
+          1 => 'event',
+        ),
+        'class' => 'modPluginEvent',
+        'object' => '{"pluginid":0,"event":"OnTVInputRenderList","priority":0,"propertyset":0}',
+        'guid' => '4f809e7d3a7d17fd5a87df6e8aa2e0b9',
+        'native_key' => 
+        array (
+          0 => 0,
+          1 => 'OnTVInputRenderList',
+        ),
+        'signature' => 'e0a2ea7bd20117eb89e857128d915d36',
+      ),
+    ),
+  ),
+  'preexisting_mode' => 1,
+  'related_object_attributes' => 
+  array (
+    'PluginEvents' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => false,
+      'unique_key' => 
+      array (
+        0 => 'pluginid',
+        1 => 'event',
+      ),
+    ),
+  ),
+  'namespace' => 'ace',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"ace-1.9.12-pl\\/modPlugin\\/47b735c9aa78698b3bc23788e7964b67\\/0\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"ace"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"ace-1.9.12-pl\\/modPlugin\\/47b735c9aa78698b3bc23788e7964b67\\/1\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"ace"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"ace-1.9.12-pl\\/modPlugin\\/47b735c9aa78698b3bc23788e7964b67.transport.resolver.resolver","name":"transport.resolver","type":"php"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '48a74432bc754608d1133d22a66b54cf',
+  'package' => 'modx',
+  'class' => 'modPlugin',
+  'signature' => '47b735c9aa78698b3bc23788e7964b67',
+  'native_key' => 1,
+  'object' => '{"id":1,"source":0,"property_preprocess":0,"name":"Ace","description":"Ace code editor plugin for MODx Revolution","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/**\\n * Ace Source Editor Plugin\\n *\\n * Events: OnManagerPageBeforeRender, OnRichTextEditorRegister, OnSnipFormPrerender,\\n * OnTempFormPrerender, OnChunkFormPrerender, OnPluginFormPrerender,\\n * OnFileCreateFormPrerender, OnFileEditFormPrerender, OnDocFormPrerender (incl. resource\\/data cache tab)\\n *\\n * @author Danil Kostin <danya.postfactum(at)gmail.com>\\n *\\n * @package ace\\n *\\n * @var array $scriptProperties\\n * @var Ace $ace\\n *\\/\\nif ($modx->event->name == \'OnRichTextEditorRegister\') {\\n    $modx->event->output(\'Ace\');\\n    return;\\n}\\n\\nif ($modx->getOption(\'which_element_editor\', null, \'Ace\') !== \'Ace\') {\\n    return;\\n}\\n\\n$corePath = $modx->getOption(\'ace.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/ace\\/\');\\n$ace = $modx->getService(\'ace\', \'Ace\', $corePath . \'model\\/ace\\/\');\\n$ace->initialize();\\n\\nrequire_once $corePath . \'includes\\/helpers.php\';\\n\\n$extensionMap = array(\\n    \'tpl\'   => \'text\\/x-smarty\',\\n    \'htm\'   => \'text\\/html\',\\n    \'html\'  => \'text\\/html\',\\n    \'css\'   => \'text\\/css\',\\n    \'scss\'  => \'text\\/x-scss\',\\n    \'less\'  => \'text\\/x-less\',\\n    \'svg\'   => \'image\\/svg+xml\',\\n    \'xml\'   => \'application\\/xml\',\\n    \'xsl\'   => \'application\\/xml\',\\n    \'js\'    => \'application\\/javascript\',\\n    \'json\'  => \'application\\/json\',\\n    \'php\'   => \'application\\/x-php\',\\n    \'sql\'   => \'text\\/x-sql\',\\n    \'md\'    => \'text\\/x-markdown\',\\n    \'txt\'   => \'text\\/plain\',\\n    \'twig\'  => \'text\\/x-twig\'\\n);\\n\\n\\/\\/ Define default mime for html elements(templates, chunks and html resources)\\n$html_elements_mime = $modx->getOption(\'ace.html_elements_mime\', null, false);\\nif (!$html_elements_mime) {\\n    \\/\\/ this may deprecated in future because components may set ace.html_elements_mime option now\\n    switch (true) {\\n        case $modx->getOption(\'twiggy_class\'):\\n            $html_elements_mime = \'text\\/x-twig\';\\n            break;\\n        case $modx->getOption(\'pdotools_fenom_parser\'):\\n            $html_elements_mime = \'text\\/x-smarty\';\\n            break;\\n        default:\\n            $html_elements_mime = \'text\\/html\';\\n    }\\n}\\n\\n\\/\\/ Defines wether we should highlight modx tags\\n$modxTags = false;\\n$useEditor = null;\\nswitch ($modx->event->name) {\\n    case \'OnSnipFormPrerender\':\\n        $field = \'modx-snippet-snippet\';\\n        $mimeType = \'application\\/x-php\';\\n        break;\\n    case \'OnTempFormPrerender\':\\n        $field = \'modx-template-content\';\\n        $mimeType = $html_elements_mime;\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnChunkFormPrerender\':\\n        $field = \'modx-chunk-snippet\';\\n        if ($modx->controller->chunk && $modx->controller->chunk->isStatic()) {\\n            $extension = pathinfo($modx->controller->chunk->name, PATHINFO_EXTENSION);\\n            if (!$extension || !isset($extensionMap[$extension])) {\\n                $extension = pathinfo($modx->controller->chunk->getSourceFile(), PATHINFO_EXTENSION);\\n            }\\n            $mimeType = isset($extensionMap[$extension]) ? $extensionMap[$extension] : \'text\\/plain\';\\n        } else {\\n            $mimeType = $html_elements_mime;\\n        }\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnPluginFormPrerender\':\\n        $field = \'modx-plugin-plugincode\';\\n        $mimeType = \'application\\/x-php\';\\n        break;\\n    case \'OnFileCreateFormPrerender\':\\n        $field = \'modx-file-content\';\\n        $mimeType = \'text\\/plain\';\\n        break;\\n    case \'OnFileEditFormPrerender\':\\n        $field = \'modx-file-content\';\\n        $extension = pathinfo($scriptProperties[\'file\'], PATHINFO_EXTENSION);\\n        $mimeType = isset($extensionMap[$extension])\\n            ? $extensionMap[$extension]\\n            : (\'@FILE:\' . pathinfo($scriptProperties[\'file\'], PATHINFO_BASENAME));\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnDocFormPrerender\':\\n        \\/\\/ Resource content: respect per-context use_editor (#35) and which_editor (#30).\\n        \\/\\/ When another RTE is configured, do not replace #ta \\u2014 MODX.loadRTE or plain textarea handles it.\\n        if (!$modx->controller || empty($modx->controller->resourceArray)) {\\n            return;\\n        }\\n        $useEditor = aceGetEffectiveUseEditor($modx);\\n        $field = \'ta\';\\n        $mimeType = $modx->getObject(\'modContentType\', $modx->controller->resourceArray[\'content_type\'])->get(\'mime_type\');\\n\\n        if ($mimeType == \'text\\/html\') {\\n            $mimeType = $html_elements_mime;\\n        }\\n\\n        if ($useEditor) {\\n            $richText = $modx->controller->resourceArray[\'richtext\'];\\n            $classKey = $modx->controller->resourceArray[\'class_key\'];\\n            if ($richText || in_array($classKey, array(\'modStaticResource\', \'modSymLink\', \'modWebLink\', \'modXMLRPCResource\'))) {\\n                $field = false;\\n            } elseif (aceIsNonAceRichTextEditor($modx)) {\\n                $field = false;\\n            }\\n        }\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnManagerPageBeforeRender\':\\n        \\/\\/ Resource overview cache tab: buffer loads asynchronously after panel render (#28).\\n        if (!aceIsResourceDataPage($modx)) {\\n            return;\\n        }\\n        $field = \'modx-rdata-buffer\';\\n        $mimeType = $html_elements_mime;\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnTVInputRenderList\':\\n        $modx->event->output($corePath . \'elements\\/tv\\/input\\/\');\\n        break;\\n    default:\\n        return;\\n}\\n\\n$modxTags = (int) $modxTags;\\n$script = \'\';\\nif (!empty($field)) {\\n    $script .= \\"MODx.ux.Ace.replaceComponent(\'$field\', \'$mimeType\', $modxTags);\\";\\n}\\n\\nif ($modx->event->name == \'OnDocFormPrerender\' && $useEditor === false) {\\n    $script .= \\"MODx.ux.Ace.replaceTextAreas(Ext.query(\'.modx-richtext\'));\\";\\n}\\n\\nif ($script) {\\n    $modx->controller->addHtml(\'<script>Ext.onReady(function() {\' . $script . \'});<\\/script>\');\\n}","locked":0,"properties":null,"disabled":0,"moduleguid":"","static":0,"static_file":"ace\\/elements\\/plugins\\/ace.plugin.php","content":"\\/**\\n * Ace Source Editor Plugin\\n *\\n * Events: OnManagerPageBeforeRender, OnRichTextEditorRegister, OnSnipFormPrerender,\\n * OnTempFormPrerender, OnChunkFormPrerender, OnPluginFormPrerender,\\n * OnFileCreateFormPrerender, OnFileEditFormPrerender, OnDocFormPrerender (incl. resource\\/data cache tab)\\n *\\n * @author Danil Kostin <danya.postfactum(at)gmail.com>\\n *\\n * @package ace\\n *\\n * @var array $scriptProperties\\n * @var Ace $ace\\n *\\/\\nif ($modx->event->name == \'OnRichTextEditorRegister\') {\\n    $modx->event->output(\'Ace\');\\n    return;\\n}\\n\\nif ($modx->getOption(\'which_element_editor\', null, \'Ace\') !== \'Ace\') {\\n    return;\\n}\\n\\n$corePath = $modx->getOption(\'ace.core_path\', null, $modx->getOption(\'core_path\') . \'components\\/ace\\/\');\\n$ace = $modx->getService(\'ace\', \'Ace\', $corePath . \'model\\/ace\\/\');\\n$ace->initialize();\\n\\nrequire_once $corePath . \'includes\\/helpers.php\';\\n\\n$extensionMap = array(\\n    \'tpl\'   => \'text\\/x-smarty\',\\n    \'htm\'   => \'text\\/html\',\\n    \'html\'  => \'text\\/html\',\\n    \'css\'   => \'text\\/css\',\\n    \'scss\'  => \'text\\/x-scss\',\\n    \'less\'  => \'text\\/x-less\',\\n    \'svg\'   => \'image\\/svg+xml\',\\n    \'xml\'   => \'application\\/xml\',\\n    \'xsl\'   => \'application\\/xml\',\\n    \'js\'    => \'application\\/javascript\',\\n    \'json\'  => \'application\\/json\',\\n    \'php\'   => \'application\\/x-php\',\\n    \'sql\'   => \'text\\/x-sql\',\\n    \'md\'    => \'text\\/x-markdown\',\\n    \'txt\'   => \'text\\/plain\',\\n    \'twig\'  => \'text\\/x-twig\'\\n);\\n\\n\\/\\/ Define default mime for html elements(templates, chunks and html resources)\\n$html_elements_mime = $modx->getOption(\'ace.html_elements_mime\', null, false);\\nif (!$html_elements_mime) {\\n    \\/\\/ this may deprecated in future because components may set ace.html_elements_mime option now\\n    switch (true) {\\n        case $modx->getOption(\'twiggy_class\'):\\n            $html_elements_mime = \'text\\/x-twig\';\\n            break;\\n        case $modx->getOption(\'pdotools_fenom_parser\'):\\n            $html_elements_mime = \'text\\/x-smarty\';\\n            break;\\n        default:\\n            $html_elements_mime = \'text\\/html\';\\n    }\\n}\\n\\n\\/\\/ Defines wether we should highlight modx tags\\n$modxTags = false;\\n$useEditor = null;\\nswitch ($modx->event->name) {\\n    case \'OnSnipFormPrerender\':\\n        $field = \'modx-snippet-snippet\';\\n        $mimeType = \'application\\/x-php\';\\n        break;\\n    case \'OnTempFormPrerender\':\\n        $field = \'modx-template-content\';\\n        $mimeType = $html_elements_mime;\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnChunkFormPrerender\':\\n        $field = \'modx-chunk-snippet\';\\n        if ($modx->controller->chunk && $modx->controller->chunk->isStatic()) {\\n            $extension = pathinfo($modx->controller->chunk->name, PATHINFO_EXTENSION);\\n            if (!$extension || !isset($extensionMap[$extension])) {\\n                $extension = pathinfo($modx->controller->chunk->getSourceFile(), PATHINFO_EXTENSION);\\n            }\\n            $mimeType = isset($extensionMap[$extension]) ? $extensionMap[$extension] : \'text\\/plain\';\\n        } else {\\n            $mimeType = $html_elements_mime;\\n        }\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnPluginFormPrerender\':\\n        $field = \'modx-plugin-plugincode\';\\n        $mimeType = \'application\\/x-php\';\\n        break;\\n    case \'OnFileCreateFormPrerender\':\\n        $field = \'modx-file-content\';\\n        $mimeType = \'text\\/plain\';\\n        break;\\n    case \'OnFileEditFormPrerender\':\\n        $field = \'modx-file-content\';\\n        $extension = pathinfo($scriptProperties[\'file\'], PATHINFO_EXTENSION);\\n        $mimeType = isset($extensionMap[$extension])\\n            ? $extensionMap[$extension]\\n            : (\'@FILE:\' . pathinfo($scriptProperties[\'file\'], PATHINFO_BASENAME));\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnDocFormPrerender\':\\n        \\/\\/ Resource content: respect per-context use_editor (#35) and which_editor (#30).\\n        \\/\\/ When another RTE is configured, do not replace #ta \\u2014 MODX.loadRTE or plain textarea handles it.\\n        if (!$modx->controller || empty($modx->controller->resourceArray)) {\\n            return;\\n        }\\n        $useEditor = aceGetEffectiveUseEditor($modx);\\n        $field = \'ta\';\\n        $mimeType = $modx->getObject(\'modContentType\', $modx->controller->resourceArray[\'content_type\'])->get(\'mime_type\');\\n\\n        if ($mimeType == \'text\\/html\') {\\n            $mimeType = $html_elements_mime;\\n        }\\n\\n        if ($useEditor) {\\n            $richText = $modx->controller->resourceArray[\'richtext\'];\\n            $classKey = $modx->controller->resourceArray[\'class_key\'];\\n            if ($richText || in_array($classKey, array(\'modStaticResource\', \'modSymLink\', \'modWebLink\', \'modXMLRPCResource\'))) {\\n                $field = false;\\n            } elseif (aceIsNonAceRichTextEditor($modx)) {\\n                $field = false;\\n            }\\n        }\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnManagerPageBeforeRender\':\\n        \\/\\/ Resource overview cache tab: buffer loads asynchronously after panel render (#28).\\n        if (!aceIsResourceDataPage($modx)) {\\n            return;\\n        }\\n        $field = \'modx-rdata-buffer\';\\n        $mimeType = $html_elements_mime;\\n        $modxTags = aceMimeSupportsModxTags($mimeType);\\n        break;\\n    case \'OnTVInputRenderList\':\\n        $modx->event->output($corePath . \'elements\\/tv\\/input\\/\');\\n        break;\\n    default:\\n        return;\\n}\\n\\n$modxTags = (int) $modxTags;\\n$script = \'\';\\nif (!empty($field)) {\\n    $script .= \\"MODx.ux.Ace.replaceComponent(\'$field\', \'$mimeType\', $modxTags);\\";\\n}\\n\\nif ($modx->event->name == \'OnDocFormPrerender\' && $useEditor === false) {\\n    $script .= \\"MODx.ux.Ace.replaceTextAreas(Ext.query(\'.modx-richtext\'));\\";\\n}\\n\\nif ($script) {\\n    $modx->controller->addHtml(\'<script>Ext.onReady(function() {\' . $script . \'});<\\/script>\');\\n}"}',
+);

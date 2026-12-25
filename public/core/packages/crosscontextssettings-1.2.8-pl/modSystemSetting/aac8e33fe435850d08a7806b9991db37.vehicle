@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'crosscontextssettings',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'a0d6468e7f804721f2acf8abdf9c47c4',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'aac8e33fe435850d08a7806b9991db37',
+  'native_key' => 'crosscontextssettings.debug',
+  'object' => '{"key":"crosscontextssettings.debug","value":"0","xtype":"combo-boolean","namespace":"crosscontextssettings","area":"system","editedon":null}',
+);

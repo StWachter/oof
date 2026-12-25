@@ -1,0 +1,12 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '0cff765c86c9f2defb6c82083c2546d8',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'd013849cc4717ef93c0ef65e45d861a4',
+  'native_key' => 'seosuite.tab_social.og_types',
+  'object' => '{"key":"seosuite.tab_social.og_types","value":"website","xtype":"textfield","namespace":"seosuite","area":"seosuite_tab_social","editedon":null}',
+);

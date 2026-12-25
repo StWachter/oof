@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'ace',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '999b08ee97e7e3453744361dcd9e28e0',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '03883598cdfe3a5b26e6fbd220dcc86e',
+  'native_key' => 'ace.auto_close_tags',
+  'object' => '{"key":"ace.auto_close_tags","value":"1","xtype":"combo-boolean","namespace":"ace","area":"general","editedon":null}',
+);

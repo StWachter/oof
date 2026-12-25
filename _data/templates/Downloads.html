@@ -1,77 +1,42 @@
 id: 5
 templatename: Downloads
-description: ''
+description: 'Design Pop: Ausmalbilder (Freebies) zum Herunterladen, Bilder aus der MIGX-TV „downloads“.'
 icon: icon-file
 properties: 'a:0:{}'
 
 -----
 
 [[$htmlHeader]]
-                
-        [[$header]]
-        
-        <!-- text -->
-        [[*content:notempty=`
-        <div class="pt2">   
-            <div class="text content">
-                [[*content]]
-            </div>
-        </div>
-        `]]
-        
-        <style>
-            .downloads {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-gap: 2rem;
-                max-width: 1100px;
-                margin: 0 auto;
-            }
-            
-            @media (max-width:700px) {
-                .downloads {
-                    grid-template-columns: 1fr;
-                }
-            } 
-            
-            .downloads__image {
-                display: block;
-                width: 100%;
-                height: auto;
-            }
-        </style>
-        
-        <div class="pt4">
-            <div class="container">
-                <ul class="downloads">
-                     [[getImageList?
-        			    &tvname=`downloads`
-        			    &tpl=`downloadsTpl`
-        			]]
-                </ul>
-            </div>
-        </div>
-        
-        
-        [[*megaImage:notempty=`
-        <!-- megaImage -->
-        <div class="pt3">
-            <div class="container">
-                <img src="[[*megaImage]]" alt="Mega-Image" class="megaImage">
-            </div>
-        </div>
-        `]]
-        
-        [[*centredButton:notempty=`
-        <div class="centredButton__wrapper">
-            <a href="[[*centredButton]]" class="centredButton">
-                [[*centredButtonText]]
-            </a>
-        </div>
-        `]]
-        
-        [[$footer]]
-                
-        [[$scripts]]
 
+<section class="hero">
+    <div class="hero__deco hide-m" aria-hidden="true">
+        [[$popStar? &c=`#ced34c` &s=`56` &a=`tw1` &pos=`right:12%;top:60px`]]
+        [[$popStar? &c=`#ff8e24` &s=`36` &a=`tw3` &pos=`right:26%;top:170px`]]
+        [[$popStar? &c=`#fec4ef` &s=`28` &a=`tw2` &pos=`right:6%;top:230px`]]
+    </div>
+    <div class="wrap">
+        <p class="eyebrow a-rise1">[[%oo.free.eyebrow]]</p>
+        <div class="prose prose--hero a-rise2">[[*content:popClean]]</div>
+    </div>
+</section>
+
+<section class="section section--cream section--line section--tight">
+    <div class="wrap wrap--s stack stack--l">
+        <div class="steps">
+            <div class="step rv-pop"><span class="step__num" style="background:var(--color4)" aria-hidden="true">1</span><span><strong>[[%oo.free.step1]]</strong><span>[[%oo.free.step1.sub]]</span></span></div>
+            <div class="step rv-pop d2"><span class="step__num" style="background:var(--color8)" aria-hidden="true">2</span><span><strong>[[%oo.free.step2]]</strong><span>[[%oo.free.step2.sub]]</span></span></div>
+            <div class="step rv-pop d3"><span class="step__num" style="background:var(--color9)" aria-hidden="true">3</span><span><strong>[[%oo.free.step3]]</strong></span></div>
+        </div>
+        <ul class="grid grid--2 grid--free">
+            [[getImageList?
+                &tvname=`downloads`
+                &tpl=`downloadsTpl`
+            ]]
+        </ul>
+        [[*megaImage:notempty=`<img class="page__img" src="[[*megaImage]]" alt="" loading="lazy">`]]
+        [[*centredButton:notempty=`<p class="stack--center"><a class="btn btn--accent" href="[[*centredButton]]">[[*centredButtonText]]</a></p>`]]
+    </div>
+</section>
+
+[[$footer]]
 [[$htmlFooter]]

@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitefeedback',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '72df55d51ccb038c0e2cf0d2a6e3765b',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'efa6bc7322a85bb2bafdea226d566c33',
+  'native_key' => 'sitefeedback.button_color',
+  'object' => '{"key":"sitefeedback.button_color","value":"#1a1a1a","xtype":"textfield","namespace":"sitefeedback","area":"sitefeedback_3_button","editedon":null}',
+);

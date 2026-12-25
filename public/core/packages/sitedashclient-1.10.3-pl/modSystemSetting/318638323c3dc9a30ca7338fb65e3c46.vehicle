@@ -1,0 +1,16 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'sitedashclient',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => 'f6f3b6be4ef478aa681b839bd5e13cfc',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => '318638323c3dc9a30ca7338fb65e3c46',
+  'native_key' => 'sitedashclient.mysqldump_disable_no_tablespaces',
+  'object' => '{"key":"sitedashclient.mysqldump_disable_no_tablespaces","value":false,"xtype":"modx-combo-boolean","namespace":"sitedashclient","area":"backup","editedon":1797885395}',
+);
