@@ -460,6 +460,8 @@ html.menu-open { overflow: hidden; }
     font: inherit; font-size: 17px; color: var(--ink);
 }
 .search__input::placeholder { color: rgba(45, 36, 56, .6); }
+/* Wunsch 2026-12-25: kein oranger Rahmen beim Klick ins Suchfeld; Fokus bleibt als dunklerer, dickerer Rand sichtbar (Tastatur) */
+.search__input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ink); }
 .search__icon { position: absolute; left: 18px; top: 50%; translate: 0 -50%; pointer-events: none; }
 .shop-status { font-size: 16px; font-weight: 700; }
 .empty {
@@ -476,7 +478,7 @@ html.menu-open { overflow: hidden; }
 .product__frame {
     display: block; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in;
     background: var(--card-bg, var(--color6)); border: 2px solid var(--ink); border-radius: 28px;
-    box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg);
+    box-shadow: 10px 10px 0 var(--ink); /* Wunsch 2026-12-25: Produktfoto gerade statt -1,5° */
 }
 .product__frame img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .product__ring { right: -24px; top: -28px; --size: 136px; }
