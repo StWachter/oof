@@ -392,6 +392,9 @@ html.menu-open { overflow: hidden; }
 /* ---------- Produktkarten und Shop ---------- */
 .grid { display: grid; margin: 0; padding: 0; list-style: none; }
 .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 48px; }
+/* Feedback #17: bei 1–2 Kacheln mittig, gleiche Breite wie im 3er-Raster (Spalten/Abstand je Breakpoint unten) */
+.grid--center { display: flex; flex-wrap: wrap; justify-content: center; --cols: 3; --gap-x: 48px; }
+.grid--center > li { flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); min-width: 0; }
 .grid--shop { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 56px; }
 .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
 .grid > li { display: flex; flex-direction: column; min-width: 0; }
@@ -944,6 +947,7 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 /* ---------- Responsiv ---------- */
 @media (max-width: 1100px) {
     .grid--shop, .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 36px; }
+    .grid--center { --cols: 2; --gap-x: 36px; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work-grid > li:nth-child(3n+2) { margin-top: 0; }
     .work-grid > li:nth-child(even) { margin-top: 48px; }
@@ -967,6 +971,7 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .hide-m, .section > .star { display: none; }
     /* Wunsch: im Shop mobil nur 1 Kachel pro Zeile */
     .grid--shop, .grid--3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .grid--center { --cols: 1; --gap-x: 40px; }
     .grid--2 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .work-grid { gap: 40px 18px; }
     .work-grid > li:nth-child(even) { margin-top: 32px; }
