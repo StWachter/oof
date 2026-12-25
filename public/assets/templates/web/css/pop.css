@@ -810,6 +810,8 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 .cb .imageGallery { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
 .cb .imageGallery--grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cb .imageGallery--grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Einspaltig schmaler: Zuschnitte sind 1200 px breit, bei 1176 px wirkten sie auf Retina-Bildschirmen unscharf */
+.cb .imageGallery--grid1 { max-width: 720px; margin-inline: auto; }
 .cb .imageGallery__item { margin: 0; }
 .cb .imageGallery__item > a { display: block; padding: 10px; background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); cursor: zoom-in; transition: transform .35s var(--spring); }
 /* Wunsch 2026-12-25: Projektbilder gerade, nicht geneigt */
