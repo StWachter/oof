@@ -55,24 +55,25 @@ properties: 'a:0:{}'
     [[$popStar? &c=`#ced34c` &s=`40` &a=`tw3` &pos=`left:5%;top:120px`]]
     [[$popStar? &c=`#ff8e24` &s=`30` &a=`tw1` &pos=`right:7%;top:200px`]]
     <div class="wrap wrap--s stack stack--l">
-        <div class="head-block">
+        [[- Feedback #14: nur Produkte mit Etikett „Neu“ (TV productButton b-new-*), höchstens 3; ohne Treffer entfällt der Block (tplWrapper wird nur mit Inhalt ausgegeben) ]]
+        [[pdoResources?
+            &parents=`[[++site_shop]]`
+            &depth=`0`
+            &limit=`3`
+            &where=`{"hidemenu:=":"1"}`
+            &tvFilters=`productButton==b-new%`
+            &sortby=`{"publishedon":"DESC","createdon":"DESC"}`
+            &includeTVs=`productVariants,productImage,productPrice,productMarketingPrice,productOverlayColor,productOverlay,productButton,productCategory,productCategorySecond`
+            &processTVs=`1`
+            &tvPrefix=``
+            &tpl=`galleryTpl`
+            &tplWrapper=`@INLINE <div class="head-block">
             <p class="eyebrow rv-pop">[[%oo.shop.eyebrow]]</p>
             <h2 class="display display--l rv">[[%oo.home.shop.title]]</h2>
             <p class="lead rv d3">[[%oo.home.shop.sub]]</p>
         </div>
-        <ul class="grid grid--3">
-            [[pdoResources?
-                &parents=`[[++site_shop]]`
-                &depth=`0`
-                &limit=`3`
-                &where=`{"hidemenu:=":"1"}`
-                &sortby=`{"publishedon":"DESC","createdon":"DESC"}`
-                &includeTVs=`productVariants,productImage,productPrice,productMarketingPrice,productOverlayColor,productOverlay,productButton,productCategory,productCategorySecond`
-                &processTVs=`1`
-                &tvPrefix=``
-                &tpl=`galleryTpl`
-            ]]
-        </ul>
+        <ul class="grid grid--3">[[+output]]</ul>`
+        ]]
         <nav class="rows" aria-label="[[%oo.home.cats]]">
             <a class="row rv-l" href="[[~[[++site_shop]]]]#cards"><span class="row__title">[[%product.category.2]]</span><span class="row__meta">[[%oo.home.cat.cards]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
             <a class="row rv-l d2" href="[[~[[++site_shop]]]]#prints"><span class="row__title">[[%product.category.1]]</span><span class="row__meta">[[%oo.home.cat.prints]]</span><span class="row__go">[[%oo.home.cat.go]]</span></a>
