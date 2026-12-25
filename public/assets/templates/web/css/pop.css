@@ -3,7 +3,7 @@
  * Reines CSS ohne Build-Schritt. Ersetzt main.css (alte Gulp-Styles bleiben im Repo, werden nicht mehr geladen).
  * Farben = Palette der alten Seite ($color1–14 aus _build/scss/main.scss).
  * Bewegung: Einblenden beim Laden (.a-*), beim Scrollen (.rv*), Dauerschleifen (.a-spin, .a-bob …).
- * Scroll-Effekte per CSS view()/scroll()-Timeline, wo der Browser das kann; sonst setzt pop.js .is-in (IntersectionObserver).
+ * Scroll-Einblendungen: pop.js setzt .is-in (IntersectionObserver); nur die Ring-Drehung nutzt die CSS-Scroll-Timeline.
  * prefers-reduced-motion schaltet alles ab.
  */
 
@@ -872,36 +872,26 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 @keyframes rv-spin { from { rotate: -120deg; } to { rotate: 120deg; } }
 @keyframes head-line { to { box-shadow: 0 2px 0 var(--ink); } }
 
+/* Feedback #3/#6/#7/#8: Einblenden einmal beim Erreichen des Sichtbereichs (pop.js setzt .is-in), nicht an die
+   Scrollposition gekoppelt – sonst bleiben Elemente halb durchsichtig oder schief, sobald man nicht weiterscrollt */
+.js .rv, .js .rv-pop, .js .rv-l, .js .rv-tilt, .js .rv-fly1, .js .rv-fly2, .js .rv-fly3, .js .rv-fly4 { opacity: 0; }
+.js .rv.is-in { animation: rv-up .8s var(--ease-out) both; }
+.js .rv-pop.is-in { animation: rv-pop .8s var(--ease-out) both; }
+.js .rv-l.is-in { animation: rv-l .8s var(--ease-out) both; }
+.js .rv-tilt.is-in { animation: rv-tilt .9s var(--ease-out) both; }
+.js .rv-fly1.is-in { animation: rv-fly1 1s var(--ease-out) both; }
+.js .rv-fly2.is-in { animation: rv-fly2 1s var(--ease-out) both; }
+.js .rv-fly3.is-in { animation: rv-fly3 1s var(--ease-out) both; }
+.js .rv-fly4.is-in { animation: rv-fly4 1s var(--ease-out) both; }
+.js .d2.is-in { animation-delay: .1s; }
+.js .d3.is-in { animation-delay: .2s; }
+.js .d4.is-in { animation-delay: .3s; }
+
+/* Drehung des Rings bleibt an die Scrollposition gekoppelt, wo der Browser das kann */
 @supports (animation-timeline: view()) {
-    .rv { animation: rv-up linear both; }
-    .rv-pop { animation: rv-pop linear both; }
-    .rv-l { animation: rv-l linear both; }
-    .rv-tilt { animation: rv-tilt linear both; }
-    .rv-fly1 { animation: rv-fly1 linear both; }
-    .rv-fly2 { animation: rv-fly2 linear both; }
-    .rv-fly3 { animation: rv-fly3 linear both; }
-    .rv-fly4 { animation: rv-fly4 linear both; }
-    .rv, .rv-pop, .rv-l, .rv-tilt, .rv-fly1, .rv-fly2, .rv-fly3, .rv-fly4 { animation-timeline: view(); animation-range: entry 0% cover 26%; }
-    .d2 { animation-range: entry 8% cover 32%; }
-    .d3 { animation-range: entry 16% cover 38%; }
-    .d4 { animation-range: entry 24% cover 44%; }
     .rv-spin { animation: rv-spin linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
 }
-
-/* Rückfall ohne Scroll-Timeline (Firefox): pop.js setzt .is-in beim Erreichen des Sichtbereichs */
 @supports not (animation-timeline: view()) {
-    .js .rv, .js .rv-pop, .js .rv-l, .js .rv-tilt, .js .rv-fly1, .js .rv-fly2, .js .rv-fly3, .js .rv-fly4 { opacity: 0; }
-    .js .rv.is-in { animation: rv-up .8s var(--ease-out) both; }
-    .js .rv-pop.is-in { animation: rv-pop .8s var(--ease-out) both; }
-    .js .rv-l.is-in { animation: rv-l .8s var(--ease-out) both; }
-    .js .rv-tilt.is-in { animation: rv-tilt .9s var(--ease-out) both; }
-    .js .rv-fly1.is-in { animation: rv-fly1 1s var(--ease-out) both; }
-    .js .rv-fly2.is-in { animation: rv-fly2 1s var(--ease-out) both; }
-    .js .rv-fly3.is-in { animation: rv-fly3 1s var(--ease-out) both; }
-    .js .rv-fly4.is-in { animation: rv-fly4 1s var(--ease-out) both; }
-    .js .d2.is-in { animation-delay: .1s; }
-    .js .d3.is-in { animation-delay: .2s; }
-    .js .d4.is-in { animation-delay: .3s; }
     .rv-spin { animation: a-spin 24s linear infinite; }
 }
 

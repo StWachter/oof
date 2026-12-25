@@ -56,9 +56,8 @@
         onScroll();
     }
 
-    // ---------- Scroll-Einblendungen ohne CSS-Scroll-Timeline ----------
-    var hasTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    if (!hasTimeline) {
+    // ---------- Scroll-Einblendungen (einmal beim Erreichen des Sichtbereichs, Feedback #7) ----------
+    {
         var reveal = $$('.rv, .rv-pop, .rv-l, .rv-tilt, .rv-fly1, .rv-fly2, .rv-fly3, .rv-fly4');
         if (reduced || !('IntersectionObserver' in window)) {
             reveal.forEach(function (el) { el.classList.add('is-in'); });
