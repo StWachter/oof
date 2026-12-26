@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '700e3288e50a084a683ecc9fbc617589',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '740805fe830ba7efc0fdd6126bb92397',
+  'native_key' => 'OnChunkBeforeSave',
+  'object' => '{"name":"OnChunkBeforeSave","service":1,"groupname":"Chunks"}',
+);

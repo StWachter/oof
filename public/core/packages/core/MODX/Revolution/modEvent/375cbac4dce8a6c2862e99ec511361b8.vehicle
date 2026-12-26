@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '29dbdbcfb65168495bdb98354fb6d1de',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '375cbac4dce8a6c2862e99ec511361b8',
+  'native_key' => 'OnBeforePluginFormSave',
+  'object' => '{"name":"OnBeforePluginFormSave","service":1,"groupname":"Plugins"}',
+);

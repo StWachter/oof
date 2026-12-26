@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'b83868321efda11f685399ef0c2e3c79',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '21db56975d61a715836d312944f57578',
+  'native_key' => 'OnMediaSourceFormDelete',
+  'object' => '{"name":"OnMediaSourceFormDelete","service":1,"groupname":"Media Sources"}',
+);

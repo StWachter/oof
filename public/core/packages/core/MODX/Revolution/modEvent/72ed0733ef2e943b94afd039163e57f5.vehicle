@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'ee182d05c1aed302a3191ea906c24e46',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '72ed0733ef2e943b94afd039163e57f5',
+  'native_key' => 'OnMODXInit',
+  'object' => '{"name":"OnMODXInit","service":5,"groupname":"System"}',
+);

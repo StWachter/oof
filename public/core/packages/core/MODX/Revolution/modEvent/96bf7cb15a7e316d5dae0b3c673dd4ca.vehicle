@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'bd84e1f049d422eeef2dfc594b9bc435',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '96bf7cb15a7e316d5dae0b3c673dd4ca',
+  'native_key' => 'OnTempFormSave',
+  'object' => '{"name":"OnTempFormSave","service":1,"groupname":"Templates"}',
+);

@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '1d41569d15610e4b2ed42f9774232639',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '901acfd6deeffd304dbde986dbf89cc5',
+  'native_key' => 'OnDocUnPublished',
+  'object' => '{"name":"OnDocUnPublished","service":5,"groupname":"Resources"}',
+);

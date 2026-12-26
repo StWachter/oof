@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '7ef1632f8820cb44ce6d5a7ca737c3f6',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '063e1ebdb8b6e78e01fa7a5ba9815739',
+  'native_key' => 'mail_dkim_identity',
+  'object' => '{"key":"mail_dkim_identity","value":"","xtype":"textfield","namespace":"core","area":"mail","editedon":null}',
+);

@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '41d90dcd9a3921282e197be71b86c78b',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'befb3629ad17930c6ed70c639547b9fb',
+  'native_key' => 'password_min_length',
+  'object' => '{"key":"password_min_length","value":12,"xtype":"numberfield","namespace":"core","area":"authentication","editedon":null}',
+);

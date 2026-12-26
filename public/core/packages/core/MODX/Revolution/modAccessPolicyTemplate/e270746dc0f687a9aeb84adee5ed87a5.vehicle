@@ -1,0 +1,139 @@
+<?php return array (
+  'preserve_keys' => false,
+  'unique_key' => 
+  array (
+    0 => 'name',
+  ),
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Permissions' => 
+    array (
+      'fea079ea291d447c45c96caad38b2021' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"load","description":"perm.load_desc","value":1}',
+        'guid' => '5277340dcc7f69f4fcc0c252533d34c5',
+        'native_key' => NULL,
+        'signature' => '79227f193b98c41d8b590fe246d6f651',
+      ),
+      '5e56c023c40fb91d268208831aeffae6' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"list","description":"perm.list_desc","value":1}',
+        'guid' => '41e857c56922ab34637c62ac4c61e58c',
+        'native_key' => NULL,
+        'signature' => '9c9bf234c26ccdbbae07821c18025cc2',
+      ),
+      '7ef05fd8f3f46083b1666c853c2c079d' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"view","description":"perm.view_desc","value":1}',
+        'guid' => '633a0be6d4c8c31c097c52ff0ad30f7a',
+        'native_key' => NULL,
+        'signature' => '8e290f602622dfdbc91b9f207abc49b7',
+      ),
+      'de97c2c0f480218b22c1b5837fe2fede' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"save","description":"perm.save_desc","value":1}',
+        'guid' => 'a8b60625ca17c47b51e6bda7d5a15648',
+        'native_key' => NULL,
+        'signature' => '3cb5e23f5e3b67801a0ad719203235af',
+      ),
+      'ab4d7918a2e91887abf5bfd8630676a0' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"remove","description":"perm.remove_desc","value":1}',
+        'guid' => 'dce3cd10b61f6e9470288ccd649a4987',
+        'native_key' => NULL,
+        'signature' => 'c9f865e8032eadef175586cbf515dd2b',
+      ),
+      '7bcf7bc293aa766cf424b4a1f34e9c74' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"view_unpublished","description":"perm.view_unpublished_desc","value":1}',
+        'guid' => 'b8d8f9560be6968b2f5d54e8dd5d5d38',
+        'native_key' => NULL,
+        'signature' => '054327948ad523f582a460a012d941fb',
+      ),
+      '74d57939571f91052d71761498a6b591' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 
+        array (
+          0 => 'template',
+          1 => 'name',
+        ),
+        'class' => 'MODX\\Revolution\\modAccessPermission',
+        'object' => '{"id":null,"template":0,"name":"copy","description":"perm.copy_desc","value":1}',
+        'guid' => '1d28d086046a1f6d3349d8e692ef39b8',
+        'native_key' => NULL,
+        'signature' => 'e56d4ffcfd51de73a53afb3770d57f51',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Permissions' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 
+      array (
+        0 => 'template',
+        1 => 'name',
+      ),
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '8fe0f9f223ffa371866fec6f9f6b1f4c',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modAccessPolicyTemplate',
+  'signature' => 'e270746dc0f687a9aeb84adee5ed87a5',
+  'native_key' => NULL,
+  'object' => '{"id":null,"template_group":0,"name":"ContextTemplate","description":"policy_template_context_desc","lexicon":"permissions"}',
+);

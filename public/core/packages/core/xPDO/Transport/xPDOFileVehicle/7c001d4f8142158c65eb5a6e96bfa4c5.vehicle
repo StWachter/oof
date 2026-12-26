@@ -1,0 +1,14 @@
+<?php return array (
+  'class' => 'xPDO\\Transport\\xPDOFileVehicle',
+  'object' => 
+  array (
+    'source' => 'core/xPDO/Transport/xPDOFileVehicle/7c001d4f8142158c65eb5a6e96bfa4c5/',
+    'target' => 'return MODX_CONNECTORS_PATH;',
+    'name' => 'system',
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOFileVehicle',
+  'guid' => '77bfd98ae79b70cd567d0d3b2150675e',
+  'package' => '',
+  'signature' => '7c001d4f8142158c65eb5a6e96bfa4c5',
+  'native_key' => '77bfd98ae79b70cd567d0d3b2150675e',
+);

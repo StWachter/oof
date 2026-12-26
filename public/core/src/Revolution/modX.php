@@ -1420,8 +1420,13 @@ class modX extends xPDO {
         }
         if ($contextKey && isset ($_SESSION['modx.user.contextTokens'][$contextKey])) {
             /** @var modUser $user */
-            $user= $this->getObject(modUser::class, intval($_SESSION['modx.user.contextTokens'][$contextKey]), true);
+            // Skip the object cache so a password change is visible on the next request.
+            $user = $this->getObject(modUser::class, intval($_SESSION['modx.user.contextTokens'][$contextKey]), false);
             if ($user) {
+                if (!$user->isSessionTokenValid($contextKey)) {
+                    $user->removeSessionContext($contextKey);
+                    return null;
+                }
                 $user->getSessionContexts();
             }
         }
@@ -2691,6 +2696,13 @@ class modX extends xPDO {
         if (!empty($_SESSION['cultureKey'])) $cultureKey = $_SESSION['cultureKey'];
         if (!empty($_REQUEST['cultureKey'])) $cultureKey = $_REQUEST['cultureKey'];
         $cultureKey = self::sanitizeCultureKey($cultureKey, $defaultCultureKey);
+        if (
+            $cultureKey !== $defaultCultureKey
+            && !is_dir($this->getOption('core_path', null, MODX_CORE_PATH) . 'lexicon/' . $cultureKey)
+            && !$this->getCount(modLexiconEntry::class, ['language' => $cultureKey])
+        ) {
+            $cultureKey = $defaultCultureKey;
+        }
         $this->cultureKey = $cultureKey;
         $this->setOption('cultureKey', $cultureKey);
 

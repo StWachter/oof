@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '401982132be66d1d5847b53665ece474',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '74d155cb136c83ff4d8e60a2e7e72165',
+  'native_key' => 'OnUserBeforeRemoveFromGroup',
+  'object' => '{"name":"OnUserBeforeRemoveFromGroup","service":1,"groupname":"User Groups"}',
+);

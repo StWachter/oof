@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'fa5cf6236b4aad0928b1601225c3a936',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '902f067e97172881ba1fc27d938cd5e9',
+  'native_key' => 'OnWebAuthentication',
+  'object' => '{"name":"OnWebAuthentication","service":3,"groupname":"Security"}',
+);

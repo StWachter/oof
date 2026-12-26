@@ -1,0 +1,15 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 
+  array (
+    0 => 'id',
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'fa999b0046efa505d244904c146bbe32',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modDashboard',
+  'signature' => '5a68d5b27b1cb5daf2bb22ae496c897b',
+  'native_key' => 1,
+  'object' => '{"id":1,"name":"Default","description":"","hide_trees":0,"customizable":1}',
+);

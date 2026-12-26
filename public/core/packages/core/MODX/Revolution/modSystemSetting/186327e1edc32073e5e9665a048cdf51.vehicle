@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '711bea4cef13a8807bd68abdba84b8dd',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '186327e1edc32073e5e9665a048cdf51',
+  'native_key' => 'cache_db_expires',
+  'object' => '{"key":"cache_db_expires","value":0,"xtype":"numberfield","namespace":"core","area":"caching","editedon":null}',
+);

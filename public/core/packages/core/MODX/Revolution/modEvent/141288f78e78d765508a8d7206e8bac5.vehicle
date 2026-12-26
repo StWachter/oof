@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'f731f911c945ed4bbc3ce1ee462e8a16',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '141288f78e78d765508a8d7206e8bac5',
+  'native_key' => 'OnBeforeEmptyTrash',
+  'object' => '{"name":"OnBeforeEmptyTrash","service":1,"groupname":"Resources"}',
+);

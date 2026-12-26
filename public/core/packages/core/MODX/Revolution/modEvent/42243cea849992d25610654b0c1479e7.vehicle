@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '2b983167df23d7037373b88618a3fb69',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '42243cea849992d25610654b0c1479e7',
+  'native_key' => 'OnPluginEventBeforeRemove',
+  'object' => '{"name":"OnPluginEventBeforeRemove","service":1,"groupname":"Plugin Events"}',
+);

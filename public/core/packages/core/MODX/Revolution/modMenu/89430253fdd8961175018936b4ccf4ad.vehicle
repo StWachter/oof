@@ -1,0 +1,194 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_objects' => 
+  array (
+    'Children' => 
+    array (
+      '8ac7af1202f59c2ab2977e4d858517ab' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"site","parent":"topnav","action":"","description":"","icon":"<i class=\\"icon-file-text-o icon\\"><\\/i>","menuindex":0,"params":"","handler":"","permissions":"menu_site","namespace":"core"}',
+        'guid' => '0a4dca37045d041859d5d22c401820ff',
+        'native_key' => 'site',
+        'signature' => '2da05a1bba1f79e0481ff7b871aa7f79',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            'ed3b423c4e546016d61e1f62edc0b2a1' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"new_resource","parent":"site","action":"resource\\/create","description":"new_resource_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"new_document","namespace":"core"}',
+              'guid' => 'c431a5475138b337519609d19b065116',
+              'native_key' => 'new_resource',
+              'signature' => '95630a56ca86e7cff7710d1f42bed787',
+            ),
+            'f869b46970b777f147d4ea29819f02cd' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"refresh_site","parent":"site","action":"","description":"refresh_site_desc","icon":"","menuindex":1,"params":"","handler":"MODx.clearCache(); return false;","permissions":"empty_cache","namespace":"core"}',
+              'guid' => '418aaabcf3082fb0c633dd7d9e5de25c',
+              'native_key' => 'refresh_site',
+              'signature' => 'd1777d95caf9454375753c4e9b220e08',
+              'related_objects' => 
+              array (
+                'Children' => 
+                array (
+                  'd1228c8417bc2352fd36c613e23bdc1f' => 
+                  array (
+                    'preserve_keys' => true,
+                    'update_object' => true,
+                    'unique_key' => 'text',
+                    'class' => 'MODX\\Revolution\\modMenu',
+                    'object' => '{"text":"refreshuris","parent":"refresh_site","action":"","description":"refreshuris_desc","icon":"","menuindex":0,"params":"","handler":"MODx.refreshURIs(); return false;","permissions":"empty_cache","namespace":"core"}',
+                    'guid' => '437fc27f5e9764c24cb9e4016367b0f2',
+                    'native_key' => 'refreshuris',
+                    'signature' => '248e42934b6b59b5a6c814a0d192d6eb',
+                  ),
+                ),
+              ),
+            ),
+            '13b60ab47027942390582cf9b9fab167' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"remove_locks","parent":"site","action":"","description":"remove_locks_desc","icon":"","menuindex":2,"params":"","handler":"MODx.removeLocks();return false;","permissions":"remove_locks","namespace":"core"}',
+              'guid' => '6d6f7854994d8e276a2aaa7a6cc6ebb1',
+              'native_key' => 'remove_locks',
+              'signature' => '05cc7205c83a54e069a945c42a961eb9',
+            ),
+            '42a7fc7d372c8372ecbd8675d03dbe15' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"site_schedule","parent":"site","action":"resource\\/site_schedule","description":"site_schedule_desc","icon":"","menuindex":3,"params":"","handler":"","permissions":"view_document","namespace":"core"}',
+              'guid' => '961dbc45e1100547e7f8c38e2c0f04d3',
+              'native_key' => 'site_schedule',
+              'signature' => '9319cef7e275f514e657372edb06a15f',
+            ),
+            '41b8607b23beeccf97fda9e3fef571cf' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"content_types","parent":"site","action":"system\\/contenttype","description":"content_types_desc","icon":"","menuindex":4,"params":"","handler":"","permissions":"content_types","namespace":"core"}',
+              'guid' => '01b3c1e4ed209a5a2249d736d0792e45',
+              'native_key' => 'content_types',
+              'signature' => '817e3cb71128cfe97d82886916f7bebb',
+            ),
+            '8a1cb11fe0157061da37504df833b85e' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"trash","parent":"site","action":"resource\\/trash","description":"trash_desc","icon":"","menuindex":5,"params":"","handler":"","permissions":"menu_trash","namespace":"core"}',
+              'guid' => 'ae83768c19e33e43458d89551a550a85',
+              'native_key' => 'trash',
+              'signature' => '382996f8db5fa44c847ce1c641f8f655',
+            ),
+          ),
+        ),
+      ),
+      'c892377c1ecf18ada794e048aeb4e988' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"media","parent":"topnav","action":"","description":"","icon":"<i class=\\"icon-file-image-o icon\\"><\\/i>","menuindex":1,"params":"","handler":"","permissions":"file_manager","namespace":"core"}',
+        'guid' => '0ee35168eacf078f2cfd903c4bbfae40',
+        'native_key' => 'media',
+        'signature' => '00c90b54ab0fe5e9cc7e6e75e55989f3',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            'c421f10ed96ae3872d4cd664d25a31d9' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"file_browser","parent":"media","action":"media\\/browser","description":"file_browser_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"file_manager","namespace":"core"}',
+              'guid' => '7ba9cf65580fe4603bbac41aab63527d',
+              'native_key' => 'file_browser',
+              'signature' => 'cfb511886dc20fda7d3bcb6db85e383e',
+            ),
+            '773562ba80b10496c8ce541d2c0dfc9d' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"sources","parent":"media","action":"source","description":"sources_desc","icon":"","menuindex":1,"params":"","handler":"","permissions":"sources","namespace":"core"}',
+              'guid' => '5f1e61c700a4cede694642015ad5468e',
+              'native_key' => 'sources',
+              'signature' => 'c79215ec87c05a260b4ca5330f87b767',
+            ),
+          ),
+        ),
+      ),
+      '5e141eb850a0a9766fe5ebc068737e20' => 
+      array (
+        'preserve_keys' => true,
+        'update_object' => true,
+        'unique_key' => 'text',
+        'class' => 'MODX\\Revolution\\modMenu',
+        'object' => '{"text":"components","parent":"topnav","action":"","description":"","icon":"<i class=\\"icon-cube icon\\"><\\/i>","menuindex":2,"params":"","handler":"","permissions":"components","namespace":"core"}',
+        'guid' => '235564e2c50fd3b926b936b91ce04054',
+        'native_key' => 'components',
+        'signature' => '633d665998dd88fdf3d8ffde754e99de',
+        'related_objects' => 
+        array (
+          'Children' => 
+          array (
+            'fe822bb1563593e7b76e413ad7b301ee' => 
+            array (
+              'preserve_keys' => true,
+              'update_object' => true,
+              'unique_key' => 'text',
+              'class' => 'MODX\\Revolution\\modMenu',
+              'object' => '{"text":"installer","parent":"components","action":"workspaces","description":"installer_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"packages","namespace":"core"}',
+              'guid' => '1f5f75daac47e2ac7cf7d025d94ae083',
+              'native_key' => 'installer',
+              'signature' => '5269483403744ac39f2bb589155817cf',
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Children' => 
+    array (
+      'preserve_keys' => true,
+      'update_object' => true,
+      'unique_key' => 'text',
+    ),
+  ),
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '5f2169ca48f69a30533d5756195eede0',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modMenu',
+  'signature' => '89430253fdd8961175018936b4ccf4ad',
+  'native_key' => 'topnav',
+  'object' => '{"text":"topnav","parent":"","action":"","description":"topnav_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"","namespace":"core"}',
+);

@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '3cf2efea8b633b00966390ccea9f7910',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '42d022b44a05bcb81646af82067fa3a3',
+  'native_key' => 'OnInitCulture',
+  'object' => '{"name":"OnInitCulture","service":1,"groupname":"Internationalization"}',
+);

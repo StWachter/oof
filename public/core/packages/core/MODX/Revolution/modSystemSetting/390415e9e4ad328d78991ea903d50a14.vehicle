@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '92aeef89dce91f9271bf522d173a34d2',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '390415e9e4ad328d78991ea903d50a14',
+  'native_key' => 'password_generated_length',
+  'object' => '{"key":"password_generated_length","value":16,"xtype":"numberfield","namespace":"core","area":"authentication","editedon":null}',
+);

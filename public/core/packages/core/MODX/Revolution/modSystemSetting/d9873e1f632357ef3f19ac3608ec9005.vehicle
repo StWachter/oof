@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => false,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '722122bee9ff29f1627d1170d9068b14',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'd9873e1f632357ef3f19ac3608ec9005',
+  'native_key' => 'manager_datetime_separator',
+  'object' => '{"key":"manager_datetime_separator","value":", ","xtype":"textfield","namespace":"core","area":"manager","editedon":null}',
+);

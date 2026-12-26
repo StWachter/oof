@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '0ae35069d8610307de6d9ceb237b9134',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '195fd828eaaefa00e301f0b1ede49f91',
+  'native_key' => 'OnTemplateVarBeforeSave',
+  'object' => '{"name":"OnTemplateVarBeforeSave","service":1,"groupname":"Template Variables"}',
+);

@@ -1,0 +1,11 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '34381c23604c932234b127843a7fd999',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modEvent',
+  'signature' => '40d69e1c3bc661059032b6d8a196ea5f',
+  'native_key' => 'OnResourceCacheUpdate',
+  'object' => '{"name":"OnResourceCacheUpdate","service":1,"groupname":"Resources"}',
+);
