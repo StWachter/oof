@@ -335,12 +335,11 @@ html.menu-open { overflow: hidden; }
 /* Schneeflocken über dem Startbild (Chunk popSnow, Deko „Schneeflocken“). Fallen von oben nach unten und pendeln leicht;
    bei reduzierter Bewegung stehen sie verteilt (top: --y). */
 .snow { position: absolute; inset: -4% -4% 0; z-index: 2; overflow: hidden; pointer-events: none; }
-.snow__dot, .snow__flake {
+.snow__dot {
     position: absolute; left: var(--x); top: var(--y); display: block; width: var(--s); height: var(--s);
+    border-radius: 50%; background: #fff;
     animation: a-snow var(--d) linear var(--t) infinite;
 }
-.snow__dot { border-radius: 50%; background: #fff; }
-.snow__flake path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
 @keyframes a-snow {
     0% { top: -6%; opacity: 0; transform: translateX(0) rotate(0deg); }
     8% { opacity: 1; }
