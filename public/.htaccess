@@ -124,3 +124,8 @@ RewriteRule ^(.*)$ index.php?q=$1 [L,QSA]
 		SetOutputFilter DEFLATE
 	</FilesMatch>
 </IfModule>
+
+# Nutzungsvorbehalt für Text- und Data-Mining (KI-Training), maschinenlesbar nach TDMRep, siehe /.well-known/tdmrep.json
+<IfModule mod_headers.c>
+    Header set tdm-reservation "1"
+</IfModule>
