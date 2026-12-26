@@ -7,7 +7,12 @@ content_desc: null
 sortorder: 5
 category: 5
 icon: chunk_A
-template: "<li class=\"imageGallery__item animateIn animateIn--toTop\" data-animation-delay=\".1\">\n    <a href=\"[[+image]]\" data-caption=\"[[+caption]]\" data-fancybox=\"imageGallery-[[+id]]\">\n        <img class=\"imageGallery__image\" src=\"[[+image]]\" alt=\"[[+caption:htmlent]]\">\n    </a>\n    <div class=\"imageGallery__caption\">[[+caption]]</div>\n</li>"
+template: "<li class=\"imageGallery__item animateIn animateIn--toTop\" data-animation-delay=\".1\">
+    <a href=\"[[+image]]\" data-caption=\"[[+caption]]\" data-fancybox=\"imageGallery-[[+id]]\" aria-label=\"[[+caption:htmlent:default=`[[*pagetitle:htmlent]] [[+idx]]`]]\">
+        <img class=\"imageGallery__image\" src=\"[[+image:pThumb=`w=1200&f=webp`]]\" srcset=\"[[+image:pThumb=`w=700&f=webp`]] 700w, [[+image:pThumb=`w=1200&f=webp`]] 1200w\" sizes=\"(max-width: 700px) 100vw, 720px\" alt=\"[[+caption:htmlent]]\" loading=\"[[+idx:is=`1`:then=`eager`:else=`lazy`]]\" decoding=\"async\">
+    </a>
+    <div class=\"imageGallery__caption\">[[+caption]]</div>
+</li>"
 properties: '{"wrapper_template":"[[+rows]]","row_separator":"","max_items":"0","min_items":"0","add_first_item":"true","manager_columns":"2","layout_style":"default"}'
 availability: '[]'
 layouts: '3'

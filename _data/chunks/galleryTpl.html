@@ -18,7 +18,7 @@ properties: 'a:0:{}'
         [[+productOverlay:notempty=`<span class="card__overlay" aria-hidden="true">[[+productOverlay]]</span>`]]
         [[+productButton:popBadge=`[[+productMarketingPrice]]`]]
         <span class="card__body">
-            <span class="card__title">[[+pagetitle]]</span>
+            <span class="card__title">[[+pagetitle:htmlent]]</span>
             <span class="card__price">[[getImageList:notempty=`[[%oo.from]] `?
                 &tvname=`productVariants`
                 &tpl=`productTestTpl`
