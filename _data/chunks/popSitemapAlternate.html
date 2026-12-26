@@ -1,0 +1,9 @@
+id: 70
+name: popSitemapAlternate
+description: 'Design Pop: Sprachverweis in der Sitemap (SeoSuiteSitemap &alternateTpl). Gibt für den Zusatz-Eintrag der Standardsprache x-default aus statt eines zweiten hreflang="de".'
+category: Template
+properties: 'a:0:{}'
+
+-----
+
+<xhtml:link rel="alternate" hreflang="[[+locale:is=`x-default`:then=`x-default`:else=`[[+cultureKey]]`]]" href="[[+url]]"/>

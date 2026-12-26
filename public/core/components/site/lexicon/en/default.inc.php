@@ -250,3 +250,6 @@ $_lang['oo.inquiry.done.text'] = 'Your message has reached me. I will get back t
 $_lang['oo.inquiry.mail.subject'] = 'Thanks for your request at Oh Ofi!';
 $_lang['oo.inquiry.mail.text'] = 'thank you for your request! It has reached me, and I will get back to you as soon as I can.';
 $_lang['oo.inquiry.mail.bye'] = 'Best wishes';
+
+// Link preview (popMeta) when a page has no description
+$_lang['oo.meta.description'] = 'Oh Ofi! – illustrations by Sophie Kuhn from Karlsruhe, Germany: prints, postcards and small goods in the shop, plus commissions for editorial, packaging and more.';

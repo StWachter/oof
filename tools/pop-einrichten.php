@@ -93,7 +93,7 @@ $chunks = ['htmlHeader', 'htmlHeaderLanding', 'header', 'navigation', 'footer', 
     'popStar', 'galleryTpl', 'portfolioTpl', 'collageTpl', 'productImageTpl', 'downloadsTpl', 'infoStrip', 'guaranteeNotice',
     'ringNewTpl', 'popLightbox', 'popFaceTpl', 'popBandImgTpl', 'popHeroTpl',
     'widerrufForm', 'widerrufFormular', 'widerrufBestaetigen', 'widerrufEingang', 'widerrufMailShop', 'widerrufMailKunde',
-    'anfrageForm', 'anfrageFormular', 'anfrageDanke', 'anfrageMailShop', 'anfrageMailKunde'];
+    'anfrageForm', 'anfrageFormular', 'anfrageDanke', 'anfrageMailShop', 'anfrageMailKunde', 'popSitemapAlternate'];
 foreach ($chunks as $name) {
     $c = $lese("$data/chunks/$name.html");
     $setze('modChunk', ['id' => $c['id'], 'name' => $c['name'], 'description' => $c['description'],
@@ -101,24 +101,30 @@ foreach ($chunks as $name) {
 }
 $snippets = ['popIcon', 'popRing', 'popBand', 'popBadge', 'popClean', 'popHreflang',
     'widerruf', 'widerrufVorbelegen', 'widerrufMerken', 'widerrufLaden', 'widerrufAbschluss',
-    'anfrage', 'anfrageVorbelegen', 'anfrageWeiter'];
+    'anfrage', 'anfrageVorbelegen', 'anfrageWeiter', 'popMeta'];
 foreach ($snippets as $name) {
     $s = $lese("$data/snippets/$name.php");
     $setze('modSnippet', ['id' => $s['id'], 'name' => $s['name'], 'description' => $s['description'],
         'category' => $katId($s['category']), 'snippet' => $s['_inhalt'], 'static' => 0], 'name');
 }
-$p = $lese("$data/plugins/popLexicon.php");
-$setze('modPlugin', ['id' => $p['id'], 'name' => $p['name'], 'description' => $p['description'],
-    'category' => $katId($p['category']), 'plugincode' => $p['_inhalt'], 'static' => 0, 'disabled' => 0], 'name');
-$ev = $modx->getObject('modPluginEvent', ['pluginid' => (int)$p['id'], 'event' => 'OnLoadWebDocument']);
-if ($ev) {
-    $log('Plugin popLexicon: Event OnLoadWebDocument vorhanden');
-} else {
-    $log('Plugin popLexicon: Event OnLoadWebDocument verknüpfen');
-    if ($apply) {
-        $ev = $modx->newObject('modPluginEvent');
-        $ev->fromArray(['pluginid' => (int)$p['id'], 'event' => 'OnLoadWebDocument', 'priority' => 0, 'propertyset' => 0], '', true, true);
-        $ev->save() or $fail('Plugin-Event konnte nicht gespeichert werden');
+// Plugins mit Event und Priorität
+foreach (['popLexicon' => ['OnLoadWebDocument', 0], 'popHead' => ['OnWebPagePrerender', 10]] as $plugName => $plugEv) {
+    $p = $lese("$data/plugins/$plugName.php");
+    $setze('modPlugin', ['id' => $p['id'], 'name' => $p['name'], 'description' => $p['description'],
+        'category' => $katId($p['category']), 'plugincode' => $p['_inhalt'], 'static' => 0, 'disabled' => 0], 'name');
+    $ev = $modx->getObject('modPluginEvent', ['pluginid' => (int)$p['id'], 'event' => $plugEv[0]]);
+    if ($ev && (int)$ev->get('priority') === $plugEv[1]) {
+        $log("Plugin $plugName: Event {$plugEv[0]} vorhanden");
+    } else {
+        $log("Plugin $plugName: Event {$plugEv[0]} (Priorität {$plugEv[1]}) verknüpfen");
+        if ($apply) {
+            if (!$ev) {
+                $ev = $modx->newObject('modPluginEvent');
+                $ev->fromArray(['pluginid' => (int)$p['id'], 'event' => $plugEv[0], 'propertyset' => 0], '', true, true);
+            }
+            $ev->set('priority', $plugEv[1]);
+            $ev->save() or $fail('Plugin-Event konnte nicht gespeichert werden');
+        }
     }
 }
 
@@ -224,6 +230,10 @@ $settings = [
     'site_agb' => ['de' => 130, 'en' => 38],
     'site_revocation' => isset($ids['site_revocation']) ? $ids['site_revocation'] : [],
     'site_guarantee' => isset($ids['site_guarantee']) ? $ids['site_guarantee'] : [],
+    // Cookie-Banner: Link zur Datenschutzerklärung (ohne Wert zeigte er auf die Startseite)
+    'consentfriend.privacy_policy_id' => ['de' => 126, 'en' => 17],
+    // Titel-Zusatz (SeoSuite [[++site_name]]) im englischen Kontext auf Englisch
+    'site_name' => ['en' => 'Oh Ofi | Illustrations & Shop'],
 ];
 // Kontext web leitet auf /de/ um, zeigt aber die 404-Seite für Adressen ohne Sprachpfad: Links wie in de
 foreach ($settings as $key => $werte) {
@@ -242,6 +252,50 @@ foreach ($settings as $key => $werte) {
         }
         $s->set('value', (string)$wert);
         $s->save() or $fail("Kontext-Einstellung $ctx.$key nicht gespeichert");
+    }
+}
+
+// 8. Sitemap (SeoSuite): Startseiten hinein, Bestellbestätigungen (auch noindex) und Katalog-Weblink hinaus,
+//    Sprachverweise mit x-default über den Chunk popSitemapAlternate
+$ssKlasse = 'Sterc\\SeoSuite\\Model\\SeoSuiteResource';
+if (class_exists($ssKlasse)) {
+    foreach ([132 => ['sitemap' => 1], 71 => ['sitemap' => 1], 129 => ['sitemap' => 0, 'index_type' => 0], 31 => ['sitemap' => 0, 'index_type' => 0], 383 => ['sitemap' => 0]] as $rid => $werte) {
+        if (!$modx->getObject('modResource', $rid)) { $log("SeoSuite: Ressource $rid fehlt, übersprungen"); continue; }
+        $ss = $modx->getObject($ssKlasse, ['resource_id' => $rid]);
+        $neu = !$ss;
+        if ($neu) { $ss = $modx->newObject($ssKlasse); $ss->set('resource_id', $rid); }
+        $diff = [];
+        foreach ($werte as $k => $v) { if ($neu || (int)$ss->get($k) !== $v) { $diff[] = "$k=$v"; $ss->set($k, $v); } }
+        if (!$diff) { $log("SeoSuite $rid: vorhanden"); continue; }
+        $log("SeoSuite $rid: " . implode(', ', $diff));
+        if ($apply) $ss->save() or $fail("SeoSuite $rid nicht gespeichert");
+    }
+} else {
+    $log('SeoSuite nicht installiert, Sitemap-Einstellungen übersprungen');
+}
+$sm = $modx->getObject('modResource', 6);
+$smInhalt = '[[!SeoSuiteSitemap? &contexts=`de,en` &alternateTpl=`popSitemapAlternate`]]';
+if ($sm && trim($sm->get('content')) !== $smInhalt) {
+    $log('Sitemap-Ressource 6: Aufruf mit alternateTpl');
+    if ($apply) { $sm->set('content', $smInhalt); $sm->save() or $fail('Sitemap-Ressource nicht gespeichert'); }
+} elseif ($sm) {
+    $log('Sitemap-Ressource 6: vorhanden');
+}
+
+// 9. Babel-Verknüpfungen korrigieren (TV babelLanguageLinks): DE-Portfolio-Seiten waren Kopien der EN-Seiten
+//    und zeigten auf sich selbst; Blueberries EN zeigte auf die Dublette 343
+$babelTv = $modx->getObject('modTemplateVar', ['name' => 'babelLanguageLinks']);
+if ($babelTv) {
+    $babel = [295 => 'de:295;en:285', 285 => 'de:295;en:285', 297 => 'de:297;en:287', 287 => 'de:297;en:287',
+        298 => 'de:298;en:291', 291 => 'de:298;en:291', 299 => 'de:299;en:289', 289 => 'de:299;en:289',
+        300 => 'de:300;en:290', 290 => 'de:300;en:290', 301 => 'de:301;en:292', 292 => 'de:301;en:292',
+        302 => 'de:302;en:288', 288 => 'de:302;en:288', 78 => 'de:78;en:21', 21 => 'de:78;en:21', 343 => 'de:343'];
+    foreach ($babel as $rid => $wert) {
+        if (!$modx->getObject('modResource', $rid)) { $log("Babel $rid: Ressource fehlt, übersprungen"); continue; }
+        $alt = (string)$babelTv->getValue($rid);
+        if ($alt === $wert) { $log("Babel $rid: vorhanden"); continue; }
+        $log("Babel $rid: $wert (war $alt)");
+        if ($apply) { $babelTv->setValue($rid, $wert); $babelTv->save() or $fail("Babel $rid nicht gespeichert"); }
     }
 }
 

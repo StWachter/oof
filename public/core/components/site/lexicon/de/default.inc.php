@@ -251,3 +251,6 @@ $_lang['oo.inquiry.done.text'] = 'Deine Nachricht ist bei mir angekommen. Ich me
 $_lang['oo.inquiry.mail.subject'] = 'Danke für deine Anfrage bei Oh Ofi!';
 $_lang['oo.inquiry.mail.text'] = 'danke für deine Anfrage! Sie ist gut bei mir angekommen, und ich melde mich so bald wie möglich bei dir.';
 $_lang['oo.inquiry.mail.bye'] = 'Liebe Grüße';
+
+// Linkvorschau (popMeta), wenn eine Seite keine Beschreibung hat
+$_lang['oo.meta.description'] = 'Oh Ofi! – Illustrationen von Sophie Kuhn aus Karlsruhe: Prints, Postkarten und kleine Dinge im Shop, dazu Auftragsarbeiten für Editorial, Packaging und mehr.';
