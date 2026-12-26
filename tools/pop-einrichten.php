@@ -93,7 +93,8 @@ $chunks = ['htmlHeader', 'htmlHeaderLanding', 'header', 'navigation', 'footer', 
     'popStar', 'galleryTpl', 'portfolioTpl', 'collageTpl', 'productImageTpl', 'downloadsTpl', 'infoStrip', 'guaranteeNotice',
     'ringNewTpl', 'popLightbox', 'popFaceTpl', 'popBandImgTpl', 'popHeroTpl',
     'widerrufForm', 'widerrufFormular', 'widerrufBestaetigen', 'widerrufEingang', 'widerrufMailShop', 'widerrufMailKunde',
-    'anfrageForm', 'anfrageFormular', 'anfrageDanke', 'anfrageMailShop', 'anfrageMailKunde', 'popSitemapAlternate'];
+    'anfrageForm', 'anfrageFormular', 'anfrageDanke', 'anfrageMailShop', 'anfrageMailKunde', 'popSitemapAlternate',
+    'popIntroStars', 'popSnow'];
 foreach ($chunks as $name) {
     $c = $lese("$data/chunks/$name.html");
     $setze('modChunk', ['id' => $c['id'], 'name' => $c['name'], 'description' => $c['description'],
@@ -101,7 +102,7 @@ foreach ($chunks as $name) {
 }
 $snippets = ['popIcon', 'popRing', 'popBand', 'popBadge', 'popClean', 'popHreflang',
     'widerruf', 'widerrufVorbelegen', 'widerrufMerken', 'widerrufLaden', 'widerrufAbschluss',
-    'anfrage', 'anfrageVorbelegen', 'anfrageWeiter', 'popMeta'];
+    'anfrage', 'anfrageVorbelegen', 'anfrageWeiter', 'popMeta', 'popImageAlt'];
 foreach ($snippets as $name) {
     $s = $lese("$data/snippets/$name.php");
     $setze('modSnippet', ['id' => $s['id'], 'name' => $s['name'], 'description' => $s['description'],
@@ -297,6 +298,34 @@ if ($babelTv) {
         $log("Babel $rid: $wert (war $alt)");
         if ($apply) { $babelTv->setValue($rid, $wert); $babelTv->save() or $fail("Babel $rid nicht gespeichert"); }
     }
+}
+
+// 10. Startbild je Jahreszeit: Auswahl „Deko beim Startbild“ (Sterne/Schneeflocken) an der Startseite (Template 1),
+//     Alt-Text direkt am Bild (Image+ altTag, Snippet popImageAlt). Die Werte je Seite setzt tools/startbild.php
+//     bzw. die Redaktion im Manager – dieses Skript ändert sie nie.
+$bildTv = $modx->getObject('modTemplateVar', ['name' => 'backgroundImage']);
+if (!$bildTv) $fail('TV backgroundImage fehlt');
+$setze('modTemplateVar', ['id' => 32, 'name' => 'introDeko', 'caption' => 'Deko beim Startbild',
+    'description' => 'Sterne oder fallende Schneeflocken um das Bild oben rechts (z. B. Schneeflocken zum Wintermotiv)',
+    'type' => 'listbox', 'elements' => 'Sterne==sterne||Schneeflocken==schnee', 'default_text' => 'sterne',
+    'category' => (int)$bildTv->get('category'), 'rank' => 1], 'name');
+if ($modx->getCount('modTemplateVarTemplate', ['templateid' => 1, 'tmplvarid' => 32])) {
+    $log('Template 1: TV introDeko vorhanden');
+} else {
+    $log('Template 1: TV introDeko zuweisen');
+    if ($apply) {
+        $n = $modx->newObject('modTemplateVarTemplate');
+        $n->fromArray(['tmplvarid' => 32, 'templateid' => 1, 'rank' => 1], '', true, true);
+        $n->save() or $fail('TV introDeko konnte Template 1 nicht zugewiesen werden');
+    }
+}
+$ip = $bildTv->get('input_properties');
+if (!is_array($ip)) $ip = [];
+if (($ip['allowAltTag'] ?? '') === 'true') {
+    $log('TV backgroundImage: Alt-Text-Feld vorhanden');
+} else {
+    $log('TV backgroundImage: Alt-Text-Feld einschalten');
+    if ($apply) { $ip['allowAltTag'] = 'true'; $bildTv->set('input_properties', $ip); $bildTv->save() or $fail('TV backgroundImage nicht gespeichert'); }
 }
 
 if ($apply) {
