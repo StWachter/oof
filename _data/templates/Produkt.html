@@ -43,15 +43,17 @@ properties: 'a:0:{}'
                     <button class="product__frame js-gallery-main" type="button" data-large="[[*productImage:pThumb=`w=2000&f=webp`]]" aria-label="[[%oo.product.zoom]]">
                         <picture>
                             <source type="image/webp" srcset="[[*productImage:pThumb=`w=500&f=webp`]] 500w, [[*productImage:pThumb=`w=800&f=webp`]] 800w, [[*productImage:pThumb=`w=1200&f=webp`]] 1200w" sizes="(max-width: 900px) 100vw, 560px">
-                            <img src="[[*productImage:pThumb=`w=1000`]]" width="1000" height="1000" alt="[[*productCaption:default=`[[*pagetitle]]`:htmlent]]" fetchpriority="high">
+                            <img src="[[*productImage:pThumb=`w=1000`]]" width="1000" height="1000" alt="[[*pagetitle:htmlent]]" fetchpriority="high">
                         </picture>
                     </button>
+                    [[- Bild-Unterschrift = Bildnachweis des Mockups (z. B. „Mockup via www.free-mockup.com“): klein unter dem Bild, Alt-Text ist der Produktname ]]
+                    [[*productCaption:notempty=`<p class="product__credit">[[*productCaption:htmlent]]</p>`]]
                     [[*productButton:is=`b-new-p`:or:is=`b-new-o`:or:is=`b-new-y`:then=`[[popRing? &text=`[[%oo.ring.newshort]]` &href=`[[~[[*parent]]]]` &label=`[[%oo.new.label]]` &core=`[[%oo.new]]` &size=`136` &font=`15` &cls=`product__ring a-pop`]]`:else=``]]
                 </div>
                 [[+thumbs:notempty=`
                 <ul class="thumbs a-rise3" aria-label="[[%oo.product.images]]">
                     <li>
-                        <button class="thumb js-thumb" type="button" aria-pressed="true" aria-label="[[%oo.product.image]]" data-src="[[*productImage:pThumb=`w=1000&f=webp`]]" data-large="[[*productImage:pThumb=`w=2000&f=webp`]]" data-alt="[[*productCaption:default=`[[*pagetitle]]`:htmlent]]">
+                        <button class="thumb js-thumb" type="button" aria-pressed="true" aria-label="[[%oo.product.image]]" data-src="[[*productImage:pThumb=`w=1000&f=webp`]]" data-large="[[*productImage:pThumb=`w=2000&f=webp`]]" data-alt="[[*pagetitle:htmlent]]">
                             <img src="[[*productImage:pThumb=`w=200&h=200&zc=1&f=webp`]]" width="84" height="84" alt="" loading="lazy">
                         </button>
                     </li>
