@@ -1,20 +1,10 @@
+# ohofi.de – Stand 26.12.2026
+# Regeln für KI-Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended, CCBot …) stehen noch aus, bis entschieden ist.
 User-agent: *
+Disallow: /modx/
+Disallow: /modx-connectors/
+Disallow: /setup/
+Disallow: /*?anfrage=
+Allow: /
 
-
-Sitemap: https://ohofi.de/sitemap.xml
-
-
-Allow: /*.htm$
-Allow: /index.php
-
-Disallow: /assets/components/
-
-Disallow: /.cgi$
-Disallow: /.scss$
-Disallow: /.gz$
-Disallow: /.inc$
-Disallow: /.php$
-Disallow: /.php*
-Disallow: /.tpl$
-Disallow: /.wmv$
-Disallow: /*.xhtml$
+Sitemap: https://www.ohofi.de/sitemap.xml
