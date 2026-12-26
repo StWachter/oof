@@ -6,7 +6,8 @@
  *   php tools/pop-einrichten.php --apply    schreibt
  *
  * Quelle der Elemente ist _data/ (Gitify 2.0.0-alpha läuft unter MODX 2.8 nicht zuverlässig).
- * - Templates (alle), Chunks/Snippets/Plugin des Designs und der Widerrufsfunktion, Kategorie Widerruf
+ * - Templates (alle), Chunks/Snippets/Plugin des Designs, der Widerrufsfunktion und der Auftragsanfrage, Kategorien Widerruf/Anfrage
+ *   (die Anfrage braucht das Extra altchaCaptcha)
  * - neue Templates Ueber/Kontakt/Danke/Fehler bekommen die TVs von Standard (2) und werden den Seiten zugewiesen
  * - Kontext-Einstellungen site_* für de/en (Links in Templates und Chunks)
  * - Seiten „Vertrag widerrufen“ und „Gesetzliche Gewährleistung“ (de/en, Babel-Verknüpfung)
@@ -76,27 +77,31 @@ $katId = function ($name) use ($modx, $fail) {
     return (int)$k->get('id');
 };
 
-// 1. Kategorie Widerruf
-$k = $lese("$data/categories/Widerruf.yaml");
-$setze('modCategory', ['id' => $k['id'], 'category' => $k['category'], 'parent' => 0], 'category');
-if (!$apply && !$modx->getObject('modCategory', ['category' => 'Widerruf'])) {
-    // im Trockenlauf gibt es die Kategorie noch nicht
-    $katIdAlt = $katId;
-    $katId = function ($name) use ($katIdAlt, $k) { return $name === 'Widerruf' ? (int)$k['id'] : $katIdAlt($name); };
+// 1. Kategorien Widerruf und Anfrage
+foreach (['Widerruf', 'Anfrage'] as $katName) {
+    $k = $lese("$data/categories/$katName.yaml");
+    $setze('modCategory', ['id' => $k['id'], 'category' => $k['category'], 'parent' => 0], 'category');
+    if (!$apply && !$modx->getObject('modCategory', ['category' => $katName])) {
+        // im Trockenlauf gibt es die Kategorie noch nicht
+        $katIdAlt = $katId;
+        $katId = function ($name) use ($katIdAlt, $k, $katName) { return $name === $katName ? (int)$k['id'] : $katIdAlt($name); };
+    }
 }
 
 // 2. Chunks, Snippets, Plugin
 $chunks = ['htmlHeader', 'htmlHeaderLanding', 'header', 'navigation', 'footer', 'htmlFooter', 'languageTpl', 'langMenuTpl',
     'popStar', 'galleryTpl', 'portfolioTpl', 'collageTpl', 'productImageTpl', 'downloadsTpl', 'infoStrip', 'guaranteeNotice',
     'ringNewTpl', 'popLightbox', 'popFaceTpl', 'popBandImgTpl', 'popHeroTpl',
-    'widerrufForm', 'widerrufFormular', 'widerrufBestaetigen', 'widerrufEingang', 'widerrufMailShop', 'widerrufMailKunde'];
+    'widerrufForm', 'widerrufFormular', 'widerrufBestaetigen', 'widerrufEingang', 'widerrufMailShop', 'widerrufMailKunde',
+    'anfrageForm', 'anfrageFormular', 'anfrageDanke', 'anfrageMailShop', 'anfrageMailKunde'];
 foreach ($chunks as $name) {
     $c = $lese("$data/chunks/$name.html");
     $setze('modChunk', ['id' => $c['id'], 'name' => $c['name'], 'description' => $c['description'],
         'category' => $katId($c['category']), 'snippet' => $c['_inhalt'], 'static' => 0], 'name');
 }
 $snippets = ['popIcon', 'popRing', 'popBand', 'popBadge', 'popClean', 'popHreflang',
-    'widerruf', 'widerrufVorbelegen', 'widerrufMerken', 'widerrufLaden', 'widerrufAbschluss'];
+    'widerruf', 'widerrufVorbelegen', 'widerrufMerken', 'widerrufLaden', 'widerrufAbschluss',
+    'anfrage', 'anfrageVorbelegen', 'anfrageWeiter'];
 foreach ($snippets as $name) {
     $s = $lese("$data/snippets/$name.php");
     $setze('modSnippet', ['id' => $s['id'], 'name' => $s['name'], 'description' => $s['description'],

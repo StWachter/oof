@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'altchacaptcha',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '631b53f7e71bbc108f9d293b8cbc5c76',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => 'f2db9111e13d08aa02b3c0b28050f521',
+  'native_key' => 'altchacaptcha.challenge_url',
+  'object' => '{"key":"altchacaptcha.challenge_url","value":"","xtype":"textfield","namespace":"altchacaptcha","area":"altchacaptcha_2_challenge","editedon":null}',
+);

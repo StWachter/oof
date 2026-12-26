@@ -1,0 +1,89 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Chunks' => 
+    array (
+      '90594cf4281328efff87cbffee6e4256' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => false,
+        'class' => 'MODX\\Revolution\\modChunk',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"altchaCaptchaWidget","description":"Markup of the ALTCHA widget with status line; copy it for own markup and pass it via &tpl.","editor_type":0,"category":0,"cache_type":0,"snippet":"<div class=\\"altcha-captcha\\" data-altcha-captcha data-msg-waiting=\\"[[+msgWaiting]]\\" data-msg-error=\\"[[+msgError]]\\">\\n    <altcha-widget challenge=\\"[[+challengeUrl]]\\" name=\\"[[+name]]\\" display=\\"[[+display]]\\" auto=\\"off\\" data-altcha-auto=\\"[[+auto]]\\" workers=\\"[[+workers]]\\" language=\\"[[+language]]\\" configuration=\\"[[+configuration]]\\"><\\/altcha-widget>\\n    <p class=\\"altcha-captcha__status\\" data-altcha-captcha-status aria-live=\\"polite\\" hidden><\\/p>\\n<\\/div>\\n","locked":0,"properties":null,"static":0,"static_file":"","content":"<div class=\\"altcha-captcha\\" data-altcha-captcha data-msg-waiting=\\"[[+msgWaiting]]\\" data-msg-error=\\"[[+msgError]]\\">\\n    <altcha-widget challenge=\\"[[+challengeUrl]]\\" name=\\"[[+name]]\\" display=\\"[[+display]]\\" auto=\\"off\\" data-altcha-auto=\\"[[+auto]]\\" workers=\\"[[+workers]]\\" language=\\"[[+language]]\\" configuration=\\"[[+configuration]]\\"><\\/altcha-widget>\\n    <p class=\\"altcha-captcha__status\\" data-altcha-captcha-status aria-live=\\"polite\\" hidden><\\/p>\\n<\\/div>\\n"}',
+        'guid' => '3df3ec40fdd97e7655d25d1289285f27',
+        'native_key' => NULL,
+        'signature' => 'b49a6c2d7a35d41eeb2b0fd8951b57e4',
+      ),
+    ),
+    'Snippets' => 
+    array (
+      '0b79766b33c4ab771899d98c007b5e7b' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'class' => 'MODX\\Revolution\\modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"altchaCaptcha","description":"FormIt hook: verifies the ALTCHA solution (put it first in &hooks). Error in fi.error.altcha.","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * altchaCaptcha \\u2013 FormIt hook: verifies the ALTCHA solution of the form\\n *\\n * [[!FormIt? &hooks=`altchaCaptcha,email,redirect` \\u2026]]\\n * In the form: [[altchaCaptchaWidget]], error message: [[!+fi.error.altcha]]\\n *\\n * Put the hook first in the hook list: FormIt validates the fields before (&validate),\\n * so the solution is only used once the form is otherwise valid.\\n *\\n * Properties (optional):\\n * - altchaCaptchaField: name of the field with the solution (default: setting altchacaptcha.field)\\n * - altchaCaptchaErrorKey: key of the error message (default: altcha \\u2192 fi.error.altcha)\\n *\\n * Own snippets without FormIt call the service directly:\\n * $result = $modx->services->get(\'altchacaptcha\')->verify($_POST[\'altcha\'] ?? \'\');\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n * @var \\\\Sterc\\\\FormIt\\\\Hook $hook\\n * @var array $scriptProperties\\n * @package altchacaptcha\\n *\\/\\n\\n\\/** @var \\\\AltchaCaptcha\\\\Service $service *\\/\\n$service = $modx->services->get(\'altchacaptcha\');\\n$field = $modx->getOption(\'altchaCaptchaField\', $scriptProperties, $service->getOption(\'field\'), true);\\n$errorKey = $modx->getOption(\'altchaCaptchaErrorKey\', $scriptProperties, \'altcha\', true);\\n\\n$value = $hook->getValue($field);\\nif ($value === null || $value === \'\') {\\n    $value = $_POST[$field] ?? \'\';\\n}\\n$source = \'FormIt\' . ($modx->resource ? \' (resource \' . $modx->resource->get(\'id\') . \')\' : \'\');\\n$result = $service->verify(is_string($value) ? $value : \'\', $source);\\n\\nif ($result->ok) {\\n    return true;\\n}\\n$hook->addError($errorKey, $result->message);\\n\\nreturn false;","locked":0,"properties":null,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * altchaCaptcha \\u2013 FormIt hook: verifies the ALTCHA solution of the form\\n *\\n * [[!FormIt? &hooks=`altchaCaptcha,email,redirect` \\u2026]]\\n * In the form: [[altchaCaptchaWidget]], error message: [[!+fi.error.altcha]]\\n *\\n * Put the hook first in the hook list: FormIt validates the fields before (&validate),\\n * so the solution is only used once the form is otherwise valid.\\n *\\n * Properties (optional):\\n * - altchaCaptchaField: name of the field with the solution (default: setting altchacaptcha.field)\\n * - altchaCaptchaErrorKey: key of the error message (default: altcha \\u2192 fi.error.altcha)\\n *\\n * Own snippets without FormIt call the service directly:\\n * $result = $modx->services->get(\'altchacaptcha\')->verify($_POST[\'altcha\'] ?? \'\');\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n * @var \\\\Sterc\\\\FormIt\\\\Hook $hook\\n * @var array $scriptProperties\\n * @package altchacaptcha\\n *\\/\\n\\n\\/** @var \\\\AltchaCaptcha\\\\Service $service *\\/\\n$service = $modx->services->get(\'altchacaptcha\');\\n$field = $modx->getOption(\'altchaCaptchaField\', $scriptProperties, $service->getOption(\'field\'), true);\\n$errorKey = $modx->getOption(\'altchaCaptchaErrorKey\', $scriptProperties, \'altcha\', true);\\n\\n$value = $hook->getValue($field);\\nif ($value === null || $value === \'\') {\\n    $value = $_POST[$field] ?? \'\';\\n}\\n$source = \'FormIt\' . ($modx->resource ? \' (resource \' . $modx->resource->get(\'id\') . \')\' : \'\');\\n$result = $service->verify(is_string($value) ? $value : \'\', $source);\\n\\nif ($result->ok) {\\n    return true;\\n}\\n$hook->addError($errorKey, $result->message);\\n\\nreturn false;"}',
+        'guid' => 'ff24c0c4639fb71c0896c99fbf0e61c3',
+        'native_key' => NULL,
+        'signature' => '0b608ab17c6ac166114bccaa090ca5d4',
+      ),
+      '60e747d368689ff0864ceae814c083ec' => 
+      array (
+        'unique_key' => 'name',
+        'preserve_keys' => false,
+        'update_object' => true,
+        'class' => 'MODX\\Revolution\\modSnippet',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"altchaCaptchaWidget","description":"Outputs the ALTCHA widget in the form (invisible by default); properties override the system settings.","editor_type":0,"category":0,"cache_type":0,"snippet":"\\/**\\n * altchaCaptchaWidget \\u2013 outputs the ALTCHA widget for a form (put it inside the <form>)\\n *\\n * [[altchaCaptchaWidget]]\\n * [[altchaCaptchaWidget? &display=`standard` &tpl=`myAltchaChunk`]]\\n *\\n * Properties (empty = system setting altchacaptcha.*):\\n * - display: invisible | standard | floating | bar | overlay\\n * - auto: onfocus | onsubmit | onload | off\\n * - workers, language (default: cultureKey), name (field name), configuration (JSON for the widget)\\n * - load: lazy (script on the first focus into the form), eager (right away), none (the project includes\\n *   assets\\/components\\/altchacaptcha\\/js\\/altchacaptcha.js itself, e.g. for forms loaded via AJAX)\\n * - tpl: chunk (default altchaCaptchaWidget)\\n * - msgWaiting, msgError: status texts instead of the lexicon (e.g. other form of address or language)\\n * - all other properties are available in the chunk as placeholders (e.g. &error, &id for own markup)\\n *\\n * The output contains no challenge and may be cached. Without an HMAC key it outputs nothing.\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n * @var array $scriptProperties\\n * @package altchacaptcha\\n *\\/\\n\\n\\/** @var \\\\AltchaCaptcha\\\\Service $service *\\/\\n$service = $modx->services->get(\'altchacaptcha\');\\n\\nreturn $service->getWidget($scriptProperties);","locked":0,"properties":null,"moduleguid":"","static":0,"static_file":"","content":"\\/**\\n * altchaCaptchaWidget \\u2013 outputs the ALTCHA widget for a form (put it inside the <form>)\\n *\\n * [[altchaCaptchaWidget]]\\n * [[altchaCaptchaWidget? &display=`standard` &tpl=`myAltchaChunk`]]\\n *\\n * Properties (empty = system setting altchacaptcha.*):\\n * - display: invisible | standard | floating | bar | overlay\\n * - auto: onfocus | onsubmit | onload | off\\n * - workers, language (default: cultureKey), name (field name), configuration (JSON for the widget)\\n * - load: lazy (script on the first focus into the form), eager (right away), none (the project includes\\n *   assets\\/components\\/altchacaptcha\\/js\\/altchacaptcha.js itself, e.g. for forms loaded via AJAX)\\n * - tpl: chunk (default altchaCaptchaWidget)\\n * - msgWaiting, msgError: status texts instead of the lexicon (e.g. other form of address or language)\\n * - all other properties are available in the chunk as placeholders (e.g. &error, &id for own markup)\\n *\\n * The output contains no challenge and may be cached. Without an HMAC key it outputs nothing.\\n *\\n * @var \\\\MODX\\\\Revolution\\\\modX $modx\\n * @var array $scriptProperties\\n * @package altchacaptcha\\n *\\/\\n\\n\\/** @var \\\\AltchaCaptcha\\\\Service $service *\\/\\n$service = $modx->services->get(\'altchacaptcha\');\\n\\nreturn $service->getWidget($scriptProperties);"}',
+        'guid' => '88431890cf10d90111bf8f996f6f0512',
+        'native_key' => NULL,
+        'signature' => 'cb80afcbdf66de0e94f0af8c283a744c',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Snippets' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => true,
+    ),
+    'Chunks' => 
+    array (
+      'unique_key' => 'name',
+      'preserve_keys' => false,
+      'update_object' => false,
+    ),
+  ),
+  'namespace' => 'altchacaptcha',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"altchacaptcha-1.0.1-pl\\/MODX\\/Revolution\\/modCategory\\/e40fd1c1664c526490f7b44f2835d855\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"altchacaptcha"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"altchacaptcha-1.0.1-pl\\/MODX\\/Revolution\\/modCategory\\/e40fd1c1664c526490f7b44f2835d855\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"altchacaptcha"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"altchacaptcha-1.0.1-pl\\/MODX\\/Revolution\\/modCategory\\/e40fd1c1664c526490f7b44f2835d855.resolve.setup.resolver","type":"php","name":"resolve.setup"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '96e65840dd01bf8407f069617d874b3f',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modCategory',
+  'signature' => 'e40fd1c1664c526490f7b44f2835d855',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"altchaCaptcha","rank":0}',
+);

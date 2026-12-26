@@ -1,0 +1,17 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => true,
+  'update_object' => true,
+  'resolve_files' => true,
+  'resolve_php' => true,
+  'namespace' => 'altchacaptcha',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '7df208e577582e4f9368de0df7d7a698',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modNamespace',
+  'signature' => '0fcf5cf6835da0973a3cac6d8554d203',
+  'native_key' => 'altchacaptcha',
+  'object' => '{"name":"altchacaptcha","path":"{core_path}components\\/altchacaptcha\\/","assets_path":"{assets_path}components\\/altchacaptcha\\/"}',
+);

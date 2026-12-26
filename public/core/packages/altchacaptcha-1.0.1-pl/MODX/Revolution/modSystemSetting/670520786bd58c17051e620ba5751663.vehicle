@@ -1,0 +1,15 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'namespace' => 'altchacaptcha',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '53dbd74c25e194b787e95f44126fccb9',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modSystemSetting',
+  'signature' => '670520786bd58c17051e620ba5751663',
+  'native_key' => 'altchacaptcha.cost',
+  'object' => '{"key":"altchacaptcha.cost","value":"1000","xtype":"numberfield","namespace":"altchacaptcha","area":"altchacaptcha_2_challenge","editedon":null}',
+);

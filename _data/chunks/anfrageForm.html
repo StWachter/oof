@@ -1,0 +1,18 @@
+id: 60
+name: anfrageForm
+description: 'Auftragsanfrage auf der Kontaktseite (Template Kontakt): Rahmen mit Anker #anfrage, Inhalt unkached aus dem Snippet anfrage.'
+category: Anfrage
+properties: 'a:0:{}'
+
+-----
+
+<section class="section section--pink section--line">
+    <div class="wrap wrap--s stack">
+        <p class="eyebrow rv">[[%oo.inquiry.eyebrow]]</p>
+        <h2 class="display display--m rv d2">[[%oo.inquiry.title]]</h2>
+        <p class="lead rv d2">[[%oo.inquiry.text]]</p>
+        <div class="form-wrap form-wrap--full" id="anfrage">
+            [[!anfrage]]
+        </div>
+    </div>
+</section>

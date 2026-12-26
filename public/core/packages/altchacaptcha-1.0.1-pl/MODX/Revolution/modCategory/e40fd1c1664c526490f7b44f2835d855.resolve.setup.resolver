@@ -1,0 +1,59 @@
+<?php
+/**
+ * altchaCaptcha – setup on install and upgrade
+ *
+ * - create a random HMAC key if empty (an existing one is kept)
+ * - set the areas of the settings (they would keep the old ones on an upgrade)
+ * - clear the lexicon cache so new texts apply right away
+ *
+ * @var xPDO\Transport\xPDOTransportVehicle $object
+ * @var array $options
+ */
+
+use MODX\Revolution\modSystemSetting;
+use MODX\Revolution\modX;
+use xPDO\Transport\xPDOTransport;
+
+if (!$object->xpdo) {
+    return true;
+}
+/** @var modX $modx */
+$modx = $object->xpdo;
+
+switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+    case xPDOTransport::ACTION_INSTALL:
+    case xPDOTransport::ACTION_UPGRADE:
+        $key = $modx->getObject(modSystemSetting::class, ['key' => 'altchacaptcha.hmac_key']);
+        if ($key && trim((string) $key->get('value')) === '') {
+            $key->set('value', bin2hex(random_bytes(32)));
+            $key->save();
+            $modx->log(modX::LOG_LEVEL_INFO, 'altchaCaptcha: HMAC key created.');
+        }
+
+        $areas = [
+            'altchacaptcha_1_widget' => ['display', 'auto', 'workers', 'widget_config', 'load', 'field'],
+            'altchacaptcha_2_challenge' => ['hmac_key', 'expires', 'cost', 'counter', 'min_seconds', 'challenge_url'],
+        ];
+        foreach ($areas as $area => $keys) {
+            foreach ($keys as $name) {
+                $setting = $modx->getObject(modSystemSetting::class, ['key' => 'altchacaptcha.' . $name]);
+                if ($setting && $setting->get('area') !== $area) {
+                    $setting->set('area', $area);
+                    $setting->save();
+                }
+            }
+        }
+
+        // Files of older versions that no longer exist (1.0.0: docs/readme.md, now docs/documentation.md)
+        foreach (['docs/readme.md'] as $file) {
+            $path = MODX_CORE_PATH . 'components/altchacaptcha/' . $file;
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
+
+        $modx->cacheManager->refresh(['system_settings' => [], 'lexicon_topics' => []]);
+        break;
+}
+
+return true;

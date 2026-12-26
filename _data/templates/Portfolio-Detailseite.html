@@ -25,7 +25,7 @@ properties: 'a:0:{}'
         <h2 class="display display--m rv">[[%oo.project.cta.title]]</h2>
         <p class="lead rv d2">[[%oo.project.cta.text]]</p>
         <div class="actions rv d3">
-            <a class="btn btn--accent" href="mailto:[[++contactEmail:default=`hej@ohofi.de`]]?subject=[[*pagetitle:urlencode]]">[[popIcon? &i=`mail` &size=`20`]] [[%oo.work.ask]]</a>
+            <a class="btn btn--accent" href="[[~[[++site_contact]]? &projekt=`[[*pagetitle]]`]]#anfrage">[[%oo.work.ask]] [[popIcon? &i=`arrow`]]</a>
             <a class="btn" href="[[~[[*parent]]]]">[[%oo.work.all]]</a>
         </div>
     </div>

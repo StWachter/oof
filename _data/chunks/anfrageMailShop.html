@@ -1,0 +1,30 @@
+id: 63
+name: anfrageMailShop
+description: 'Auftragsanfrage: Mail an den Shop (FormIt emailTpl). Antworten gehen direkt an die anfragende Person.'
+category: Anfrage
+properties: 'a:0:{}'
+
+-----
+
+<p>Über das Anfrageformular auf ohofi.de ist eine neue Auftragsanfrage eingegangen.</p>
+
+<p>
+    <strong>Von:</strong> [[+name]]<br>
+    <strong>E-Mail:</strong> [[+email]]
+</p>
+
+[[+bezug:notempty=`<p><strong>Anfrage zu:</strong> [[+bezug]]</p>`]]
+
+<p>
+    <strong>Art des Auftrags:</strong> [[+art:default=`–`]]<br>
+    <strong>Wunschtermin:</strong> [[+termin:default=`–`]]<br>
+    <strong>Budgetrahmen:</strong> [[+budget:default=`–`]]<br>
+    <strong>Link:</strong> [[+link:default=`–`]]
+</p>
+
+<p>
+    <strong>Worum geht es?</strong><br>
+    [[+beschreibung:nl2br]]
+</p>
+
+<p>Die Anfrage ist zusätzlich im Manager unter „Extras → FormIt“ (Formular „Auftragsanfrage“) gespeichert. Antworten auf diese Mail gehen direkt an [[+name]].</p>

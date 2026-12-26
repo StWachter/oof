@@ -1,0 +1,111 @@
+id: 61
+name: anfrageFormular
+description: 'Auftragsanfrage: Formular (FormIt, ALTCHA-Spamschutz, Mail an den Shop, Eingangsbestätigung, Speicherung als „Auftragsanfrage“).'
+category: Anfrage
+properties: 'a:0:{}'
+
+-----
+
+[[!FormIt?
+    &submitVar=`anfrage-senden`
+    &preHooks=`anfrageVorbelegen`
+    &hooks=`altchaCaptcha,email,FormItAutoResponder,FormItSaveForm,anfrageWeiter`
+    &validate=`nospam:blank,name:required:maxLength=^120^,email:email:required,beschreibung:required:maxLength=^5000^,termin:maxLength=^80^,link:maxLength=^300^,bezug:maxLength=^200^`
+    &validationErrorMessage=`[[%oo.inquiry.err.form]]`
+    &vTextRequired=`[[%oo.inquiry.err.required]]`
+    &vTextEmail=`[[%oo.inquiry.err.email]]`
+    &vTextMaxLength=`[[%oo.inquiry.err.long]]`
+    &emailTpl=`anfrageMailShop`
+    &emailSubject=`Neue Auftragsanfrage über ohofi.de`
+    &emailTo=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &emailFrom=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &emailFromName=`Oh Ofi! Anfrage`
+    &emailHtml=`1`
+    &fiarTpl=`anfrageMailKunde`
+    &fiarSubject=`[[%oo.inquiry.mail.subject]]`
+    &fiarToField=`email`
+    &fiarFrom=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &fiarFromName=`Oh Ofi! – Sophie Kuhn`
+    &fiarReplyTo=`[[++contactEmail:default=`hej@ohofi.de`]]`
+    &fiarHtml=`1`
+    &formName=`Auftragsanfrage`
+    &formFields=`name,email,bezug,art,beschreibung,termin,budget,link`
+]]
+
+<div class="revoke inquiry">
+    [[!+fi.validation_error_message:notempty=`<p class="form__error form__error--top" role="alert">[[!+fi.validation_error_message]]</p>`]]
+
+    <form class="form" action="[[~[[*id]]]]#anfrage" method="post" novalidate>
+        <div class="hp" aria-hidden="true">
+            <label>Bitte leer lassen <input type="text" name="nospam" value="" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        [[!+fi.bezug:notempty=`<p class="steps-label">[[%oo.inquiry.ref]]: [[!+fi.bezug]]</p>
+        <input type="hidden" name="bezug" value="[[!+fi.bezug]]">`]]
+
+        <div class="form__grid">
+            <div class="field[[!+fi.error.name:notempty=` field--error`]]">
+                <label class="field__label" for="a-name">[[%oo.inquiry.name]] *</label>
+                <input class="field__input" id="a-name" type="text" name="name" value="[[!+fi.name]]" autocomplete="name" required[[!+fi.error.name:notempty=` aria-invalid="true" aria-describedby="a-name-err"`]]>
+                [[!+fi.error.name:notempty=`<p class="field__error" id="a-name-err">[[!+fi.error.name]]</p>`]]
+            </div>
+            <div class="field[[!+fi.error.email:notempty=` field--error`]]">
+                <label class="field__label" for="a-email">[[%oo.inquiry.email]] *</label>
+                <input class="field__input" id="a-email" type="email" name="email" value="[[!+fi.email]]" autocomplete="email" required[[!+fi.error.email:notempty=` aria-invalid="true" aria-describedby="a-email-err"`]]>
+                [[!+fi.error.email:notempty=`<p class="field__error" id="a-email-err">[[!+fi.error.email]]</p>`]]
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="a-art">[[%oo.inquiry.type]] <span class="field__hint">([[%oo.inquiry.optional]])</span></label>
+            <select class="field__input field__input--select" id="a-art" name="art">
+                <option value="">[[%oo.inquiry.type.choose]]</option>
+                <option[[!+fi.art:FormItIsSelected=`[[%oo.inquiry.type.1]]`]]>[[%oo.inquiry.type.1]]</option>
+                <option[[!+fi.art:FormItIsSelected=`[[%oo.inquiry.type.2]]`]]>[[%oo.inquiry.type.2]]</option>
+                <option[[!+fi.art:FormItIsSelected=`[[%oo.inquiry.type.3]]`]]>[[%oo.inquiry.type.3]]</option>
+                <option[[!+fi.art:FormItIsSelected=`[[%oo.inquiry.type.4]]`]]>[[%oo.inquiry.type.4]]</option>
+                <option[[!+fi.art:FormItIsSelected=`[[%oo.inquiry.type.5]]`]]>[[%oo.inquiry.type.5]]</option>
+            </select>
+        </div>
+
+        <div class="field[[!+fi.error.beschreibung:notempty=` field--error`]]">
+            <label class="field__label" for="a-beschreibung">[[%oo.inquiry.message]] * <span class="field__hint">([[%oo.inquiry.message.hint]])</span></label>
+            <textarea class="field__input field__input--area" id="a-beschreibung" name="beschreibung" rows="5" required[[!+fi.error.beschreibung:notempty=` aria-invalid="true" aria-describedby="a-beschreibung-err"`]]>[[!+fi.beschreibung]]</textarea>
+            [[!+fi.error.beschreibung:notempty=`<p class="field__error" id="a-beschreibung-err">[[!+fi.error.beschreibung]]</p>`]]
+        </div>
+
+        <div class="form__grid">
+            <div class="field[[!+fi.error.termin:notempty=` field--error`]]">
+                <label class="field__label" for="a-termin">[[%oo.inquiry.date]] <span class="field__hint">([[%oo.inquiry.optional]])</span></label>
+                <input class="field__input" id="a-termin" type="text" name="termin" value="[[!+fi.termin]]">
+                [[!+fi.error.termin:notempty=`<p class="field__error">[[!+fi.error.termin]]</p>`]]
+            </div>
+            <div class="field">
+                <label class="field__label" for="a-budget">[[%oo.inquiry.budget]] <span class="field__hint">([[%oo.inquiry.optional]])</span></label>
+                <select class="field__input field__input--select" id="a-budget" name="budget">
+                    <option value="">[[%oo.inquiry.type.choose]]</option>
+                    <option[[!+fi.budget:FormItIsSelected=`[[%oo.inquiry.budget.1]]`]]>[[%oo.inquiry.budget.1]]</option>
+                    <option[[!+fi.budget:FormItIsSelected=`[[%oo.inquiry.budget.2]]`]]>[[%oo.inquiry.budget.2]]</option>
+                    <option[[!+fi.budget:FormItIsSelected=`[[%oo.inquiry.budget.3]]`]]>[[%oo.inquiry.budget.3]]</option>
+                    <option[[!+fi.budget:FormItIsSelected=`[[%oo.inquiry.budget.4]]`]]>[[%oo.inquiry.budget.4]]</option>
+                    <option[[!+fi.budget:FormItIsSelected=`[[%oo.inquiry.budget.5]]`]]>[[%oo.inquiry.budget.5]]</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field[[!+fi.error.link:notempty=` field--error`]]">
+            <label class="field__label" for="a-link">[[%oo.inquiry.link]] <span class="field__hint">([[%oo.inquiry.optional]], [[%oo.inquiry.link.hint]])</span></label>
+            <input class="field__input" id="a-link" type="url" name="link" value="[[!+fi.link]]" inputmode="url" placeholder="https://">
+            [[!+fi.error.link:notempty=`<p class="field__error">[[!+fi.error.link]]</p>`]]
+        </div>
+
+        <p class="form__hint">[[%oo.inquiry.required]]. [[%oo.inquiry.privacy]]</p>
+
+        [[!altchaCaptchaWidget]]
+        [[!+fi.error.altcha:notempty=`<p class="form__error" role="alert">[[!+fi.error.altcha]]</p>`]]
+
+        <div class="form__actions">
+            <button class="btn btn--accent" type="submit" name="anfrage-senden" value="1">[[%oo.inquiry.send]] [[popIcon? &i=`arrow`]]</button>
+        </div>
+    </form>
+</div>
