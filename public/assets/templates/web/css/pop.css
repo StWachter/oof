@@ -295,6 +295,13 @@ html.menu-open { overflow: hidden; }
 
 .head-block { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
 .head-block .lead { max-width: 620px; }
+/* Startseite „Neu im Shop“: Bei genau einem neuen Produkt stehen Karte und Kategorien nebeneinander,
+   damit der Shop nicht so viel Höhe einnimmt. Bei 0, 2 oder 3 Produkten bleibt alles untereinander. */
+.shop-teaser:has(> .grid > li:only-child) {
+    display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; column-gap: 64px;
+}
+.shop-teaser:has(> .grid > li:only-child) > .head-block { grid-column: 1 / -1; }
+.shop-teaser:has(> .grid > li:only-child) > .grid > li { flex-basis: 100%; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px 72px; align-items: center; }
 .split--top { align-items: start; }
@@ -946,6 +953,11 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work-grid > li:nth-child(3n+2) { margin-top: 0; }
     .work-grid > li:nth-child(even) { margin-top: 48px; }
+    /* Kategorien neben der Karte: Beschreibung unter den Titel, sonst bricht sie in schmale Zeilen */
+    .shop-teaser:has(> .grid > li:only-child) { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 40px; }
+    .shop-teaser:has(> .grid > li:only-child) .row { grid-template-columns: minmax(0, 1fr) auto; }
+    .shop-teaser:has(> .grid > li:only-child) .row__meta { grid-column: 1; grid-row: 2; font-size: 15px; }
+    .shop-teaser:has(> .grid > li:only-child) .row__go { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 @media (max-width: 900px) {
@@ -953,6 +965,8 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .menu-btn { display: inline-flex; }
     .product__grid, .split { grid-template-columns: minmax(0, 1fr); }
     .product__media { position: static; }
+    .shop-teaser:has(> .grid > li:only-child) { display: flex; }
+    .shop-teaser:has(> .grid > li:only-child) > .grid > li { flex-basis: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); }
 }
 
 @media (max-width: 760px) {
