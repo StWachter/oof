@@ -330,7 +330,8 @@ html.menu-open { overflow: hidden; }
     background: var(--color8); border: 3px solid var(--ink); border-radius: 999px;
     font-size: .62em; letter-spacing: -0.04em; box-shadow: var(--shadow);
 }
-.intro__art { position: relative; display: flex; justify-content: center; align-self: end; }
+/* Bildunterkante auf Höhe der Buttons (Abstand unten wie .intro__text, abzüglich Button-Schatten), Wunsch 26.12. */
+.intro__art { position: relative; display: flex; justify-content: center; align-self: end; margin-bottom: 92px; }
 .intro__art img { position: relative; display: block; width: 100%; max-width: 540px; }
 /* Schneeflocken über dem Startbild (Chunk popSnow, Deko „Schneeflocken“). Fallen von oben nach unten und pendeln leicht;
    bei reduzierter Bewegung stehen sie verteilt (top: --y). */
@@ -994,6 +995,7 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .head__tools { gap: 10px; }
     .intro__grid { padding: 16px 20px 0; }
     .intro__text { padding-bottom: 0; }
+    .intro__art { margin-bottom: 0; }
     .hide-m, .section > .star { display: none; }
     /* Wunsch: im Shop mobil nur 1 Kachel pro Zeile */
     .grid--shop, .grid--3 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
