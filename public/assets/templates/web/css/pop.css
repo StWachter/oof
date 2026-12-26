@@ -942,7 +942,7 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 }
 
 @media (max-width: 900px) {
-    .nav, .head__tools .lang { display: none; }
+    .nav { display: none; }
     .menu-btn { display: inline-flex; }
     .product__grid, .split { grid-template-columns: minmax(0, 1fr); }
     .product__media { position: static; }
