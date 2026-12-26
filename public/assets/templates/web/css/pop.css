@@ -483,7 +483,7 @@ html.menu-open { overflow: hidden; }
 .product__media { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 22px; }
 .product__main { position: relative; }
 /* Bildnachweis des Mockups (TV productCaption) */
-.product__credit { margin: 18px 0 0; font-size: 13px; line-height: 1.4; opacity: .7; overflow-wrap: anywhere; }
+.product__credit { margin: -8px 0 0; font-size: 13px; line-height: 1.4; opacity: .7; overflow-wrap: anywhere; }
 .product__frame {
     display: block; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in;
     background: var(--card-bg, var(--color6)); border: 2px solid var(--ink); border-radius: 28px;

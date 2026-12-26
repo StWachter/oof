@@ -46,8 +46,6 @@ properties: 'a:0:{}'
                             <img src="[[*productImage:pThumb=`w=1000`]]" width="1000" height="1000" alt="[[*pagetitle:htmlent]]" fetchpriority="high">
                         </picture>
                     </button>
-                    [[- Bild-Unterschrift = Bildnachweis des Mockups (z. B. „Mockup via www.free-mockup.com“): klein unter dem Bild, Alt-Text ist der Produktname ]]
-                    [[*productCaption:notempty=`<p class="product__credit">[[*productCaption:htmlent]]</p>`]]
                     [[*productButton:is=`b-new-p`:or:is=`b-new-o`:or:is=`b-new-y`:then=`[[popRing? &text=`[[%oo.ring.newshort]]` &href=`[[~[[*parent]]]]` &label=`[[%oo.new.label]]` &core=`[[%oo.new]]` &size=`136` &font=`15` &cls=`product__ring a-pop`]]`:else=``]]
                 </div>
                 [[+thumbs:notempty=`
@@ -60,6 +58,8 @@ properties: 'a:0:{}'
                     [[+thumbs]]
                 </ul>
                 `]]
+                [[- Bild-Unterschrift = Bildnachweis des Mockups (z. B. „Mockup via www.free-mockup.com“): klein unter den Vorschaubildern, Alt-Text ist der Produktname ]]
+                [[*productCaption:notempty=`<p class="product__credit">[[*productCaption:htmlent]]</p>`]]
             </div>
 
             <div class="product__info">
