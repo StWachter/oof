@@ -1008,7 +1008,8 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .row { grid-template-columns: minmax(0, 1fr) auto; }
     .row__meta { grid-column: 1; grid-row: 2; font-size: 15px; }
     .row__go { grid-column: 2; grid-row: 1 / span 2; padding: 0 16px; }
-    .hello-ring { right: 20px; top: auto; bottom: 36px; --size: 112px; }
+    /* Feedback #20: Ring mobil im Fluss unter den Buttons, überdeckte vorher „Mehr über mich“ bzw. Instagram */
+    .hello-ring { position: relative; right: auto; top: auto; bottom: auto; margin: 32px 20px 0 auto; --size: 112px; }
     .thumb { width: 70px; height: 70px; }
     .product { padding: 16px 20px 72px; }
     .product__ring { right: -8px; top: -20px; --size: 112px; }
