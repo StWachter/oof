@@ -69,13 +69,13 @@ properties: 'a:0:{}'
 
                 <form class="buy a-rise4" action="[[~[[*id]]]]" method="post">
                     <input type="hidden" name="add_to_cart" value="1">
+                    [[- Varianten nicht in den Filter schreiben: ein Backtick im Namen (z. B. bei „to do (or don’t)“) beendet ihn sonst, das select fehlt ]]
                     [[+variants:notempty=`
                     <label class="buy__label" for="variante">[[%oo.product.variant]]</label>
                     <select class="select" id="variante" name="variant" required>
-                        <option value="" disabled selected hidden>[[%oo.product.choose]]</option>
-                        [[+variants]]
-                    </select>
-                    `]]
+                        <option value="" disabled selected hidden>[[%oo.product.choose]]</option>`]]
+                    [[+variants]]
+                    [[+variants:notempty=`</select>`]]
                     <div class="buy__row">
                         <p class="buy__label">[[*productLabel:default=`[[*pagetitle]]`]][[+variants:is=``:then=` <span>· [[*productPrice:formatPrice]] €</span>`:else=``]]</p>
                         <div class="qty js-qty" role="group" aria-label="[[%oo.product.qty]]">
