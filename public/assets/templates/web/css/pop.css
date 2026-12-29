@@ -842,14 +842,11 @@ textarea.field__input { min-height: 120px; resize: vertical; }
 .cb .imageGallery { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
 .cb .imageGallery--grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cb .imageGallery--grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* Einspaltig schmaler: Zuschnitte sind 1200 px breit, bei 1176 px wirkten sie auf Retina-Bildschirmen unscharf */
-.cb .imageGallery--grid1 { max-width: 720px; margin-inline: auto; }
+/* Wunsch 29.12.: Projektbilder wie vor dem Redesign – volle Breite, ohne Rahmen und Schatten */
 .cb .imageGallery__item { margin: 0; }
-.cb .imageGallery__item > a { display: block; padding: 10px; background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); cursor: zoom-in; transition: transform .35s var(--spring); }
-/* Wunsch 2026-12-25: Projektbilder gerade, nicht geneigt */
-.cb .imageGallery__item > a:hover { transform: scale(1.02); }
+.cb .imageGallery__item > a { display: block; cursor: zoom-in; }
 .cb .imageGallery__image { display: block; width: 100%; height: auto; }
-.cb .imageGallery__caption { margin-top: 10px; font-size: 15px; font-weight: 700; }
+.cb .imageGallery__caption { margin-top: 20px; font-size: 15px; font-weight: 700; }
 .cb .imageGallery__caption:empty { display: none; }
 .lightbox__nav[hidden] { display: none; }
 .callout > svg { flex: 0 0 auto; margin-top: 2px; }
@@ -859,6 +856,11 @@ textarea.field__input { min-height: 120px; resize: vertical; }
     .cb .imageGallery--grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+    /* Wunsch 29.12.: Shop-Kacheln mobil gerade, am Desktop weiter geneigt */
+    .card--t1, .card--t2, .card--t3, .card--t4 { transform: none; }
+    /* Work-Titel mobil in voller Kartenbreite, Umbruch nur zwischen Wörtern (vorher z. B. „SKATEBO|ARD“) */
+    .work-card__title { font-size: clamp(14px, 3.7vw, 16px); overflow-wrap: break-word; }
+    .work-card__go { display: none; }
     .cb { padding: 0 20px; }
     .project > .wrap { padding: 0 20px; }
     .cb .imageGallery--grid2, .cb .imageGallery--grid3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
