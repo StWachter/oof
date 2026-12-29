@@ -109,7 +109,7 @@ foreach ($snippets as $name) {
         'category' => $katId($s['category']), 'snippet' => $s['_inhalt'], 'static' => 0], 'name');
 }
 // Plugins mit Event und Priorität
-foreach (['popLexicon' => ['OnLoadWebDocument', 0], 'popHead' => ['OnWebPagePrerender', 10]] as $plugName => $plugEv) {
+foreach (['popLexicon' => ['OnLoadWebDocument', 0], 'popHead' => ['OnWebPagePrerender', 10], 'popWarmup' => ['OnCacheUpdate', 0]] as $plugName => $plugEv) {
     $p = $lese("$data/plugins/$plugName.php");
     $setze('modPlugin', ['id' => $p['id'], 'name' => $p['name'], 'description' => $p['description'],
         'category' => $katId($p['category']), 'plugincode' => $p['_inhalt'], 'static' => 0, 'disabled' => 0], 'name');

@@ -19,12 +19,7 @@ properties: 'a:0:{}'
         [[+productButton:popBadge=`[[+productMarketingPrice]]`]]
         <span class="card__body">
             <span class="card__title">[[+pagetitle:htmlent]]</span>
-            <span class="card__price">[[getImageList:notempty=`[[%oo.from]] `?
-                &tvname=`productVariants`
-                &tpl=`productTestTpl`
-                &limit=`1`
-                &docid=`[[+id]]`
-            ]][[+productMarketingPrice:notempty=`<s>[[+productMarketingPrice:formatPrice]] €</s> `]][[+productPrice:formatPrice]] €</span>
+            <span class="card__price">[[+productVariants:notempty=`[[%oo.from]] `]][[+productMarketingPrice:notempty=`<s>[[+productMarketingPrice:formatPrice]] €</s> `]][[+productPrice:formatPrice]] €</span>
         </span>
     </a>
 </li>
