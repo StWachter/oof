@@ -357,6 +357,11 @@ html.menu-open { overflow: hidden; }
     transition: background-size .35s ease;
 }
 .row:hover { background-size: 100% 100%; }
+/* Touch (Safari): Wisch-Effekt blieb beim Antippen halb stehen, weil die Seite sofort wechselt – dort ohne Animation, Wunsch 29.12. */
+@media (hover: none) {
+    .row { transition: none; }
+    .row:active { background-size: 100% 100%; }
+}
 .row__title { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
 .row__meta { font-size: 17px; text-align: left; }
 .row__go {
